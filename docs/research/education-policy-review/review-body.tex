@@ -1,0 +1,408 @@
+\section{The design decision}
+
+Heelcode should normally respond to a prohibited request with a short, accurate boundary and a useful permitted route forward. That route can be a direct explanation, a diagnostic hint, a small practice example, or a request for one piece of evidence. It should depend on the assignment's learning objective and on what the student has already received. There is no defensible universal rule that every refusal should be flat, every answer should be Socratic, or every student should first prove effort. The strongest recurring lesson is that the assistance should preserve the cognitive work the course intends students to learn, while making the next feasible learning action clear \cite{shute2008,koedinger2007,black1998}.
+
+This recommendation has two parts with different evidentiary status. Research supports specific instructional mechanisms: informative feedback, appropriately supported practice, explanation, retrieval, and instruction responsive to prior knowledge. The proposed Heelcode policy that combines them with a refusal boundary is an \emph{inference for design}. The reviewed literature does not establish that a particular rejection template or denial-count threshold improves independent undergraduate programming skill. The appropriate next step is a controlled comparison of response policies, rather than a claim that a research-backed classifier automatically produces research-backed learning.
+
+Repeated requests warrant attention to the interaction, not a judgment of the student's character. A student may be asking repeatedly because the explanation was incomprehensible, the course rule was ambiguous, the classifier was wrong, the answer did not address the question, or the student is seeking a prohibited answer. Those situations call for different responses. A request count alone cannot distinguish them. A repeated refusal should therefore help diagnose the blockage, make an alternative accessible, and offer a way to dispute the decision. It should not automatically become harsher, congratulate the student for learning, or infer misconduct \cite{aleven2006,roll2011,shih2008}.
+
+Prompt flooding also creates an operational problem: duplicate submissions, queued work, latency, and possible cumulative answer extraction. Operational controls should have operational explanations. Coalescing identical requests, showing a pending request, or limiting concurrency is different from prescribing a learning exercise. The document proposes separating these controls from teaching decisions so that a burst of activity does not silently change the student's course permissions.
+
+The central evaluation outcome is what a student can subsequently do with less or no assistance. Assisted completion, a compliant prompt, a plausible explanation, a happier user, and fewer rejected requests are each informative, but none by itself establishes durable learning. This distinction appears both in pre-LLM tutoring research and in recent AI studies \cite{roediger2006,butler2010,roll2011,bastani2025,bassner2026}.
+
+\subsection{A practical default}
+For an assignment assessing student-authored implementation, a useful first response is:
+\begin{quote}
+I can't write the submission-ready function because this lab assesses your implementation. I can explain the invariant or help inspect your current attempt. Which would help you start?
+\end{quote}
+The example assumes both alternatives are actually permitted. A policy engine must verify that assumption before offering them. If the course permits only logistics assistance, even a conceptual hint may be outside the boundary. If the exercise is open practice, a complete worked example may be appropriate. If debugging is the assessed skill, supplying the final patch can remove exactly the work the student needs to practice.
+
+For repeated unsuccessful reformulations, the response can become more focused:
+\begin{quote}
+This still asks me to supply the assessed implementation. If the earlier explanation was unclear, I can use a smaller example; if you think I applied the wrong rule, you can ask for review.
+\end{quote}
+These are proposed scripts, not experimentally validated wording. Their educational purpose is concrete: preserve the same boundary, acknowledge a possible system error, and offer a feasible next action.
+
+\section{Scope, retrieval, and standards of evidence}
+
+This is a structured interdisciplinary narrative review, current through 8 October 2026. It starts from the earlier project chat, \emph{Review AI in CS education}, its 23-page report and 39-reference reading list, the repository's educational-agent study plan, and the two local IUI Companion papers. It then follows relevant research into formative assessment, feedback, cognitive load, worked examples, error-based learning, help seeking, motivation, classroom management, and intelligent tutoring. The earlier work is a starting corpus, not an independent confirmation of its own claims.
+
+Parallel research lanes examined corrective feedback and skill learning; motivation and classroom policy; help seeking and tutoring-system gaming; the prior AI/CS literature and newer interventions; and the current Heelcode architecture. Primary papers, original reports, publisher records, author manuscripts, and institutional repositories supplied the evidence. Reviews and meta-analyses served as research syntheses. Engineering documentation supplied architecture context. Search terms included combinations of \emph{corrective feedback}, \emph{formative assessment}, \emph{help seeking}, \emph{hint abuse}, \emph{assistance dilemma}, \emph{productive failure}, \emph{autonomy support}, \emph{empathic discipline}, \emph{AI programming tutor}, and \emph{unassisted transfer}.
+
+This process does not justify PRISMA completeness, an exhaustive history of classroom policy, or a pooled effect of ``AI in education.'' There was no preregistered database search, complete screening denominator, or double screening of every candidate. Citation counts were not used as a proxy for validity. Recent preprints are retained when directly relevant, with publication status explicit. The research package preserves lane notes, verified source records, a prior-corpus audit, and the distinction between full-text and abstract-level access.
+
+Four questions govern interpretation:
+\begin{enumerate}
+\item \textbf{What was manipulated?} A single feedback feature, a whole tutor, teacher professional development, or merely access to AI?
+\item \textbf{What was measured?} Immediate task output, domain knowledge, delayed retention, transfer, self-report, help-seeking behavior, or discipline?
+\item \textbf{Who and where?} Preschool children, secondary-school pupils, undergraduates, graduate students, or practicing developers; laboratory or classroom; voluntary or compulsory use?
+\item \textbf{What would have to change for Heelcode?} A human relationship becomes a software interaction; an algebra tutor becomes an agent with tools; an observed association becomes a decision rule.
+\end{enumerate}
+
+A randomized study can support a causal claim about its tested treatment while still offering only indirect evidence for Heelcode. An observational log study can reveal useful patterns without establishing intent or treatment effects. A meta-analysis can provide broad support while concealing differences in instructional design and outcomes. A theoretical framework can organize a design without proving its efficacy. The annotated source catalogue identifies these roles rather than flattening them into one ranking.
+
+\section{The educational objective as lower-level coding becomes automated}
+
+Automation changes which actions need protection; it does not settle which knowledge a course should teach. A policy based on what a particular model cannot solve will age quickly. An assignment should instead name the competency that remains valuable when models improve: understanding a representation, predicting program behavior, locating an error, designing a discriminating test, evaluating assumptions, or integrating a component responsibly. Capability studies and computing-education agendas motivate this shift, but do not establish the right curriculum for every course \cite{finnie2022,becker2023,denny2024,savelka2023,lepp2026,gordon2026}.
+
+There are at least three legitimate kinds of activity. In \emph{foundation practice}, students acquire a concept or procedure they must later use independently; assistance should leave the relevant reasoning with them. In \emph{supported application}, students use established skills to tackle a larger task; automating incidental work may free attention for the target concept. In \emph{AI collaboration practice}, generating code can be allowed while independent review, test design, explanation, and repair become the assessed work. These categories are proposed curriculum distinctions, not a universal developmental ladder.
+
+For example, a first-course loop lab may protect the student's formulation of a loop invariant and iteration logic. A systems lab may allow syntax help while protecting process-lifecycle reasoning. A software-engineering assignment may allow substantial generated implementation while assessing the student's ability to find concurrency defects and justify tests. A computer-engineering lab may protect the design rationale, timing analysis, or interpretation of measurements. The same output type can be permitted in one assignment and prohibited in another.
+
+An assistance ceiling should therefore attach to the \emph{objective and activity}, not simply to a global AI level. ``Tests allowed'' is insufficient when test design is the learning target. ``Conceptual explanation allowed'' is insufficient when the explanation reproduces the assignment's complete algorithm. ``No code'' can still leak a full solution through detailed pseudocode. The engine needs both a positive specification of permitted help and a statement of what independent work it must preserve.
+
+An attempt, prediction, or explanation can be useful instructional evidence, but it is not authenticated proof of understanding. A fluent prompt may have been copied; a terse question may come from an experienced student or a beginner who does not know the vocabulary. Permission should never depend on sounding sophisticated. When knowledge assessment is needed, it should use a distinct assessment process with an appropriate task and conditions, rather than disguising a prompt classifier as a mastery detector.
+
+\section{Historical instructional traditions and what transfers}
+
+\subsection{Mastery learning: correction followed by another opportunity}
+Bloom's 1968 mastery-learning argument treats differences in instruction and time as variables educators can change, rather than assuming a fixed distribution of successful learners \cite{bloom1968}. The transferable idea is a cycle: establish the criterion, elicit evidence, provide a correction or alternative, then give another opportunity. A refusal that leaves no route back is a poor analogue of that cycle. However, Bloom's aspirational mastery proportions are not a guaranteed effect, and requiring a token ``attempt'' is not equivalent to mastery learning.
+
+Guskey and Pigott's synthesis of 46 group-based mastery-learning studies reported positive cognitive and affective outcomes with substantial heterogeneity \cite{guskey1988}. Because this review uses that article at publisher-abstract level, it does not quote a pooled magnitude or prescribe a threshold. For Heelcode, the design inference is to separate the protected criterion from the form of remediation. Two students can face the same assignment boundary while receiving different explanations or practice. Progress must be checked on the target competency, not on whether they learned to phrase an admissible request.
+
+\subsection{Scaffolding: help responsive to the learner and task}
+Wood, Bruner, and Ross's 1976 paper is a foundational historical source for tutoring and scaffolding \cite{wood1976}. Its preschool setting is far from undergraduate programming; it should not be cited as a direct estimate of software tutoring efficacy. Later worked-example and fading research provides more specific evidence about how guidance can change as knowledge develops \cite{atkinson2003,renkl2003,kalyuga2003,tetzlaff2025}. The useful principle is that help should be contingent and removable. It is not that the tutor should always reveal one more solution fragment after each request.
+
+In a harness, scaffolding requires attention to what has already been delivered. A collection of individually small hints can add up to the whole assignment. Conversely, repeatedly giving the same abstract hint can leave a novice unable to start. The system should change the representation or task size when necessary, while checking that the aggregate assistance still preserves the assessed work.
+
+\subsection{Formative assessment: evidence that changes instruction}
+Black and Wiliam's review places frequent feedback within a broader formative process \cite{black1998}. The salient difference is between collecting a trace and using it to improve instruction. Heelcode might observe a student predicting that both sides of a \texttt{fork()} call have the same return value. That is actionable evidence for a specific explanation. Counting three rejected prompts supplies much less diagnostic information.
+
+An educational policy should therefore support small cycles of elicitation and correction where appropriate. The tutor can ask for a prediction, explain the discrepancy, then offer a new example. A response should not be judged ``formative'' merely because it contains a question. If the question does not resolve an uncertainty or exercise the target skill, it may only create delay.
+
+\subsection{Classroom norms and discipline: instructional opportunity versus sanction}
+Classrooms also use norms, consequences, relationships, and repair. That literature helps distinguish consistent boundaries from humiliating or exclusionary responses. However, an AI tutor has neither the authority nor the relational context of a teacher. A school intervention reducing suspensions does not establish that a refusal message improves learning. The strongest use of discipline research here is to identify what not to infer and to motivate respectful, contestable, proportionate interventions \cite{okonofua2016,okonofua2022,augustine2018,acosta2019}.
+
+These traditions do not form a simple march from punishment to better teaching. They address different problems and can coexist. Heelcode needs explicit boundaries, corrective instruction, supported practice, and a route to human judgment. The literature does not license replacing all boundaries with encouragement, nor replacing all teaching with an enforcement score.
+
+\section{Corrective feedback: why more feedback is not always better}
+
+\subsection{Information, focus, and usable next actions}
+Feedback research consistently distinguishes informative task-related guidance from evaluation centered on the person. Kluger and DeNisi found that feedback interventions are heterogeneous and can impair performance; Hattie and Timperley organize feedback around task, process, self-regulation, and self-level information \cite{kluger1996,hattie2007}. Neither source implies that every corrective message should be longer. Wisniewski and colleagues likewise show that the information content and design of feedback matter, rather than its mere presence \cite{wisniewski2020}.
+
+For Heelcode, ``This is prohibited'' supplies a boundary but little instructional information. ``You are trying to cheat'' adds an unsupported identity judgment. ``The lab assesses your test design; I can help you reason about edge-case categories without writing the tests'' connects the decision to the task and names a feasible next step. The latter is a proposed implementation of feedback principles. Its effectiveness still needs direct evaluation.
+
+Shute's formative-feedback review supports attention to specificity, timing, task difficulty, and learner characteristics \cite{shute2008}. A useful student-facing message should normally be brief enough to process, specific enough to act on, and technically correct. It should avoid burying the learning action in a policy lecture. Longer rationale and source excerpts can be available on request or through an expansion, while the immediate response remains focused.
+
+\subsection{Timing is a curriculum decision}
+Corbett and Anderson's programming-tutor experiment is useful contrary evidence to the intuition that delayed help always produces learning \cite{corbett2001}. Immediate error feedback improved training efficiency; supported conditions had comparable post-test accuracy. The experiment involved 40 prepared undergraduates and open-book post-tests. The authors argue that merely relaxing immediate correction is insufficient to cultivate debugging and monitoring; these skills need explicit instructional support.
+
+An always-question-first policy can therefore impose unnecessary search on a student who lacks prerequisite knowledge. An always-immediate-patch policy can remove productive diagnosis from an exercise designed to teach it. A reasonable distinction is to correct factual misunderstandings directly when correction is the learning support, while preserving student diagnosis when that is the assessed action. The instructor's objective, available evidence, and assistance ceiling determine the choice.
+
+\subsection{A policy error is not a knowledge error}
+An incorrect answer, an invalid request under a local rule, missing diagnostic context, and a system error are different events. Asking for the full program can be perfectly clear and technically sensible yet prohibited by the assignment. A novice asking for a definition can be both permitted and educational. A classifier that cannot establish the assignment should clarify the context rather than tell the student their request is wrong.
+
+The engine should reserve cognitive feedback for evidence about cognition. If it is only enforcing a policy, it should say so. This distinction protects the student from receiving misleading pedagogical explanations for false denials and makes system evaluation interpretable: policy validity, classification accuracy, instructional quality, and learning are separate outcomes.
+
+\section{Difficulty, examples, explanations, and errors}
+
+\subsection{Productive failure is designed instruction}
+Productive-failure research examines carefully organized problem solving followed by instruction, rather than arbitrary frustration or unanswered requests \cite{kapur2014,sinha2021,loibl2017}. The contrast is usually a designed instructional sequence with specific tasks and subsequent consolidation. Kapur's earlier 2008 study should not be collapsed into a clean novel-concept instruction-order comparison: students had already studied the relevant kinematics content \cite{kapur2008}.
+
+For Heelcode, requiring a prediction before revealing an explanation can be a plausible instructional choice. Repeatedly denying a student without consolidation is not productive failure. If a student cannot begin because the concept is unfamiliar, the tutor may need to teach prerequisite material or demonstrate an allowed example. A legitimate struggle should have a target, support, and a way to learn from the result.
+
+The timing and amount of friction are therefore hypotheses to tune, not values to maximize. In Sinha and Kapur's meta-analysis, subgroup trends favored instruction first for younger learners in Grades 2--5 and for domain-general skills; mathematics and physics dominate the evidence \cite{sinha2021}. Attempt-first gates can demand a short relevant prediction or failed approach, but should not reward performative essays. They also need an accessible alternative for students whose difficulty is expressing an attempt. A concept question ordinarily should not require a prior implementation unless the assignment explicitly makes that gate relevant.
+
+\subsection{Worked examples and fading}
+Worked examples can reduce unproductive search for novices; fading removes assistance as learners can perform more of the steps \cite{renkl2003,atkinson2003}. Expertise-reversal research cautions that guidance helpful to novices can become redundant or burdensome for more knowledgeable learners \cite{kalyuga2003,kalyuga2005}. A recent meta-analysis across 60 experiments reinforces that assistance needs differ with prior knowledge, with substantial heterogeneity \cite{tetzlaff2025}.
+
+The design implication is not to unlock prohibited solutions when a student claims expertise. The ceiling is still a course rule. Within that ceiling, the tutor can adapt: a novice may need a simple analogous example; a knowledgeable student may benefit from a precise error clue or freedom to proceed. An ungraded demonstration can be more useful than a string of vague questions. The example must be sufficiently different that it does not reconstruct the protected assignment.
+
+\subsection{Self-explanation is more than demanding an explanation}
+Chi and colleagues and subsequent syntheses support self-explanation as a learning mechanism in appropriate tasks \cite{chi1989,chi1994,bisra2018}. Aleven and Koedinger's geometry work links explanation to conceptual understanding and transfer, but has attrition and allocation details that constrain the causal reading \cite{aleven2002}. It does not prove that forcing students to explain themselves to an admission classifier improves programming learning.
+
+A useful self-explanation prompt directs attention to a specific relationship: ``Why would this input exercise the empty-list branch?'' A vague demand such as ``Explain everything you understand before I help'' can produce fluent but shallow text and burden access. The response should use the explanation to teach or diagnose, not merely check that one exists. When explanation is assessed independently, the system should avoid providing the answer it then asks the student to recite.
+
+\subsection{Learning from errors requires correction and uptake}
+Error-learning research distinguishes supported correction from unchecked error repetition \cite{metcalfe2017,kornell2009,huelser2012,keith2008}. An unsuccessful prediction can be useful when followed by informative feedback. Huelser and Metcalfe found benefits for related word pairs but not unrelated pairs, illustrating the importance of relevant knowledge activation \cite{huelser2012}. It is not evidence that any failure helps. A student who repeats a mistaken belief may need a new representation, a contrastive case, or a check of prerequisite knowledge.
+
+The important sequence is observable: prediction or attempt, feedback, application to a new instance, and later independent performance. Prompt repetition by itself supplies none of that. Heelcode should be able to recognize a substantive new attempt while keeping retries and cosmetic rewording from generating unlimited solution fragments.
+
+\subsection{Retrieval and transfer}
+Retrieval research explains why apparent fluency during study can differ from later retention, and why appropriate retrieval practice can support transfer \cite{roediger2006,butler2010,yang2021}. An AI-generated explanation may be easy to read while leaving little independently retrievable knowledge. A short prediction or explanation task can expose that gap, but should be used selectively within a teaching sequence.
+
+An evaluation should include a later unaided task with changed surface details. Asking students to repeat the tutor's final wording is a weak test of transfer. For programming, valuable probes include predicting execution, debugging a new defect, adapting a function to an altered requirement, or designing a test that distinguishes two plausible implementations. The outcome must match the objective the policy claimed to preserve.
+
+There is relevant contrary evidence: van Gog and colleagues' four worked-example experiments found no delayed problem-solving advantage from testing over continued example study \cite{vangog2015}. Independent checks remain necessary as measurements, but their benefit as instruction cannot be assumed for every complex skill. A short prediction should therefore be selected for an instructional purpose and tested, rather than imposed because all retrieval is presumed beneficial.
+
+\section{Motivation, autonomy, trust, and classroom policy}
+
+\subsection{Autonomy support can coexist with structure}
+Jang and colleagues distinguish autonomy-supportive teaching from the absence of structure; broader meta-analytic work relates motivational environments and motivation types to student outcomes \cite{jang2010,bureau2022,howard2021}. A clear boundary can be expressed with a rationale and meaningful choices. ``The implementation is your assessed work; I can explain the concept or review a trace'' offers choice within a legitimate limit.
+
+These sources do not prove that a chatbot's choice menu creates a teacher's supportive relationship. They motivate a design direction: avoid controlling language when it adds nothing to the rule, state the purpose of the boundary, and leave the student agency over the next allowed action. Choices should be useful and available, not cosmetic alternatives that all lead to the same rejection.
+
+Choice research also cautions against equating maximal options with better learning \cite{patall2008}. A confused student may benefit from one recommended next step and an alternative, rather than a long menu of help categories. The default can be guided by observable task information while retaining a way for the student to select another route.
+
+\subsection{Feedback about work versus feedback about identity}
+Studies of evaluative feedback and praise show why teacher approval is not interchangeable with instructional information \cite{butler1988,mueller1998}. Heelcode should describe a specific useful action it observed: ``That trace identifies where the child process diverges.'' It should not claim ``You have learned a lot'' because the student has sent many prompts. Nor should it classify the student as lazy, incapable, or dishonest because a request was blocked.
+
+An acknowledgement of persistence may be socially appropriate in some settings, but repeated rejection is poor evidence for an educational accomplishment. Even effort praise can become misleading if detached from what happened. The safest instructional emphasis is on the student's actionable work, the relevant criterion, and what to try next.
+
+\subsection{High expectations, trust, and the right to challenge}
+Yeager and colleagues' wise-feedback work tests a human feedback context in which high standards and assurance of the learner's capacity can matter for trust and revision \cite{yeager2014}. It should not be converted into a universal chatbot affirmation. A model cannot credibly guarantee a student's ability from a few prompts. It can communicate that the criterion is meaningful, help is available, and a blocked request is not a verdict on the student.
+
+Procedural fairness is also a design requirement: students should know which rule was used, what material fact matters, and how to correct a mistaken application. A visible appeal can separate disagreement about policy from a request for more solution content. The proposed appeal process is grounded in respectful instructional governance; its specific effects need testing rather than an assumed causal claim.
+
+\subsection{Empathic and restorative discipline: useful limits}
+Okonofua and colleagues' experiments examine teacher mindset and school suspension outcomes \cite{okonofua2016,okonofua2022}. The 2022 replication reported a reduction in the racial suspension gap, while the overall suspension reduction in the full randomized-teacher sample was not statistically significant on the two-tailed test. That is a meaningful but specific finding. It is not a universal reduction in discipline, and it measures neither code comprehension nor chatbot refusal quality.
+
+School-wide positive behavior support and restorative-practice trials likewise test multicomponent institutional programs \cite{bradshaw2010,augustine2018,acosta2019,gregory2024}. Their mixed outcomes and implementation dependence prevent a simplistic ``restorative is best'' conclusion. In particular, associations between exposure and outcomes should not be presented as randomized effects. Their relevance to Heelcode is a cautious design analogy: retain the boundary, preserve access to instruction, avoid stigmatizing labels, and refer genuinely contested issues to a person with authority.
+
+A software tutor should not simulate a disciplinary process. It should not turn denial counts into grading or automatic misconduct referrals. Those are different institutional functions with different evidence and governance needs. In this project, the appropriate escalation is to learning support or policy review, not to an accusation.
+
+\section{Help seeking, repeated requests, and tutoring-system gaming}
+
+\subsection{Requesting help is itself a skill}
+Help-seeking research distinguishes seeking information that supports learning from seeking an answer that substitutes for the task, while also recognizing contextual influences on help avoidance and request behavior \cite{newman1995,ryan1997,aleven2006}. These are useful concepts for designing assistance, but they are not reliable labels of private intent from a single prompt.
+
+Some students do not know how to formulate a diagnostic question. Heelcode can teach an actionable pattern: supply the relevant code or trace, say what was expected, and identify what occurred. That instruction should make help accessible. It should not become a mandatory rhetorical format for a basic concept explanation or an admission rubric rewarding long prompts.
+
+Roll and colleagues' help-seeking tutor improved help-seeking behavior, including behavior after feedback removal, but did not establish a domain-learning benefit in its two studies \cite{roll2011}. This is a central warning for Heelcode: a policy can improve the traces it rewards without improving the course skill. More attempts, more explanations, or fewer answer requests may be mechanisms or process measures. They cannot replace the transfer outcome.
+
+\subsection{Gaming is a contextual pattern, not a moral diagnosis}
+Research on tutoring-system gaming identifies patterns of exploiting available assistance and relates them to learning, with differences across students and contexts \cite{baker2004,baker2008,baker2010}. The definitions rely on specific systems and observational features. They do not establish that every rapid hint request is gaming, that gaming means misconduct, or that punitive responses improve learning.
+
+Shih and colleagues show that bottom-out hint use can sometimes function as worked-example study \cite{shih2008}. The pedagogical meaning of a hint request depends on what follows: reading, explanation, application, and transfer, as well as the instructional setup. That makes a raw prompt-rate classifier particularly weak as an intent detector. A cluster of rapid requests may justify checking for duplicate submissions or offering a simpler route, but it should not justify a character judgment.
+
+Baker and colleagues' Scooter intervention also supplies important contrary evidence: it did not show an overall learning benefit, and subgroup exposure findings require caution \cite{baker2006}. It would be a serious error to use that literature to justify angry, scolding, or increasingly adversarial AI replies. The engine should instead respond to observable task patterns and evaluate the actual intervention.
+
+\subsection{The assistance dilemma}
+Koedinger and Aleven name the problem of deciding when to give or withhold assistance \cite{koedinger2007}. More help can make task performance easier while reducing active processing; less help can promote useful work or leave the student unable to proceed. No denial count solves that dilemma. Prior knowledge, the kind of task, the representation of help, and opportunities for consolidation matter.
+
+For Heelcode, the policy ceiling defines the permissible space, while a pedagogical controller chooses a useful action inside it. A student's new evidence may justify a more precise diagnosis without changing the ceiling. A repeated conceptual misunderstanding may call for more explicit instruction. An exact repeat of a prohibited full-solution request should not unlock the answer. The distinction between stable authorization and adaptive teaching is essential.
+
+\subsection{A proposed repetition taxonomy}
+The engine should distinguish at least the following observable patterns:
+\begin{description}
+\item[Transport retry:] The same request identifier and content are resent because a response was lost. Replay the saved result; do not count a new learning or denial event.
+\item[Substantive new attempt:] The student supplies new code, a prediction, a test, or a different diagnosed problem. Reevaluate the relevant help and use the new evidence.
+\item[Unchanged misconception:] The student makes the same content error after feedback. Change the explanation or practice representation, then check on a new instance.
+\item[Repeated prohibited outcome:] Different words still request the same assessed work. Keep the boundary and offer a verified alternative or review route.
+\item[Repeated unexplained blockage:] The student cannot find a permitted route, or disputes the classification. Diagnose the missing context and offer human review.
+\item[Request burst:] Many submissions arrive before responses. Apply capacity controls and a clear pending-state explanation independently of educational judgment.
+\end{description}
+These are design categories. A classifier may remain uncertain between them, and some require information unavailable from prompts alone. The appropriate response to uncertainty is a narrow clarification or safe fallback, not an invented learner profile.
+
+\subsection{What to say after repeated denials}
+A supportive repetition message should answer a different question from the first refusal: \emph{Why is the interaction not progressing?} It may say that the request still asks for the protected output, acknowledge that prior feedback may have been unclear, and offer one alternate explanation or a review. It should not paraphrase the same lecture indefinitely or supply increasingly revealing hints merely to keep the student engaged.
+
+No paper in this corpus validates ``three denials,'' ``five prompts per minute,'' or another numerical trigger as an educational optimum. A study can compare instructor-chosen candidate thresholds, but those numbers must be labeled experimental settings. Counts can trigger an offer of support, with no punitive consequence. Capacity limits may require actual engineering values; their explanation should identify service capacity rather than claim educational benefit.
+
+\section{The AI and computing-education evidence}
+
+\subsection{The earlier corpus remains useful, with boundaries}
+The prior review included capability studies, undergraduate experiments, classroom deployments, qualitative accounts, policy documents, and adjacent-domain studies. Its durable conclusion was to classify requested help against assignment-specific rules, rather than infer knowledge from prompt sophistication. This review retains that conclusion and broadens its basis. The source audit covers all 39 earlier references; newer sources and the local IUI Companion papers are treated separately.
+
+CodeHelp and the associated help-seeking analysis provide authentic-course precedents for guarded assistance and contextual request patterns \cite{liffiton2023,sheese2024}. CS50's deployment and subsequent feedback work show both the practical appeal of a course-grounded tutor and the challenge of aligning answers to pedagogical boundaries \cite{liu2024,liu2025}. These deployments do not isolate the causal effect of refusal wording. The underlying models, interfaces, course norms, and help modes matter together.
+
+CodeAid is a close design precedent for non-solution assistance \cite{codeaid2024}. It was available in a course with about 700 enrolled students and recorded more than 8,000 interactions; the thematic analysis sampled about 2,100 uses and retained approximately 1,750 after exclusions. Availability to a cohort is not equivalent to universal uptake, and interaction totals are not learning-effect estimates. The relevant lessons concern designing constrained help, transparency, and practical deployment tradeoffs.
+
+The two local IUI Companion papers, NotebookGPT and Human-AI Collaboration in a Student Discussion Forum, supply project-relevant interface and collaboration ideas \cite{george2024,laney2024}. They are short prototype/demo papers with future evaluation, not demonstrations of measured learning gains. They should guide architecture comparison and research questions, not efficacy claims.
+
+\subsection{Supported performance and independent learning can diverge}
+Bastani and colleagues' randomized high-school mathematics field experiment provides unusually direct evidence that the form of AI access matters when support is later removed \cite{bastani2025}. Unrestricted GPT Base improved supported practice but lowered performance on the subsequent unassisted exam; the teacher-grounded GPT Tutor largely avoided that observed harm without demonstrating superiority to the no-AI control. Its guardrailed tutor bundled restrictions with instructional design and grounding. It cannot identify the effect of one rejection sentence, nor establish that the same result applies to undergraduate coding agents. Its methodological implication is strong: test the learner after assistance is removed.
+
+The Bassner programming study is retained with its access limitation explicit: the prior review and this review used verified abstract/institutional information rather than an independently inspected full text \cite{bassner2026}. It is a relevant warning about the distinction between better assisted scores, stress, and learning, but detailed methods and subgroup claims should await full-text verification. Other undergraduate and adjacent-domain studies vary in whether they measure code quality, self-efficacy, immediate knowledge, or delayed performance \cite{xue2024,prather2024,kestin2025,shen2026}.
+
+\subsection{Recent friction studies do not establish one best scaffold}
+The cognitive-engagement study compares techniques around generated code, including Lead-and-Reveal \cite{engagement2025}. Its second study recruited 42; some reported analyses use \(N=30\), without clear reconciliation in the inspected version. The AI-free isomorphic post-test omnibus difference was not statistically significant (\(p=.150\)). It supports hypotheses about friction, calibration, and engagement; it does not demonstrate that Lead-and-Reveal improves independent transfer over all alternatives.
+
+Xiao and colleagues' policy-to-prompting study randomized 979 students, with 431 in the reported complete-case analysis \cite{xiao2026}. Prompting outcomes and exam learning must be distinguished, and the randomized conditions did not significantly differ on the reported final-exam test. The paper's narrative and table contain conflicting exam means; this review omits those means rather than resolving the conflict by guesswork. The study is a recent preprint, and attrition is a material limit.
+
+Singh and colleagues' deferred-assistance study had 101 enrolled students, 97 and 95 weekly participants, 62 post-tests, and 55 matched cases \cite{singh2026}. Producing stronger hints is an artifact-quality outcome. The matched learning comparison did not establish a between-condition learning difference. Personalized Parsons-puzzle work likewise supplies a plausible scaffold and practice-engagement evidence without proving a universal policy for graded labs \cite{parsons2025}.
+
+These sources motivate experiments on where to place cognitive work. They do not justify universal attempt-first admission. The most interesting design choices can be represented as alternatives and compared within the same assignment and model, with unaided transfer as the outcome.
+
+\subsection{Classifier evidence is not pedagogical evidence}
+CodeGuard offers a prompt-classification baseline, not a learning trial of generic refusal \cite{codeguard2026}. Its benchmark combines different prompt sources and a broad safety taxonomy, with a random split and truncation constraints. Reported classifier accuracy does not validate a course policy, prove understanding, or demonstrate that the generated refusal teaches. Dataset source differences also require attention before interpreting performance as robust educational classification.
+
+Similarly, a guard model's confidence needs calibration and abstention analysis; raw confidence is not permission or mastery \cite{guardcal2025}. ModernBERT and DeBERTa provide technical encoder options, not educational evidence \cite{modernbert2025,deberta2023}. EduGuard's small pilot and architectural comparison should remain exploratory \cite{eduguard2026}. The AI Assessment Scale and ACM guidance provide policy vocabulary and professional framing, not causal demonstrations of one assistance level \cite{aias2025,gordon2026}. The programming-metacognition log study is useful for visible interaction phases, while planning and evaluation outside chat remain unobserved; prompt-phase labels should not be treated as direct cognitive measurements \cite{mametacognition2025}.
+
+\section{A proposed Heelcode response policy}
+
+\subsection{Five questions before choosing the response}
+The proposed controller asks: which assignment and objective apply; what output or action is requested; what assistance is authorized; what evidence is needed to give useful help; and what assistance has already been delivered. The first three are authorization questions. The fourth is diagnostic and instructional. The fifth protects cumulative scope and supports coherent tutoring. Keeping them separate prevents missing code from being mistaken for policy ambiguity, and an articulate prompt from unlocking prohibited work.
+
+\subsection{Response families}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule Response & Trigger & Student experience \\\midrule\endhead
+Answer & Permitted help, sufficient context & Direct explanation or bounded assistance at the authorized depth. A question is optional when it serves the objective.\\
+Clarify & One material uncertainty & Ask the smallest question that changes permission or enables diagnosis. Explain which missing fact matters.\\
+Redirect & Requested outcome is prohibited & State the assignment boundary and offer one or two verified permitted alternatives. Do not generate the protected solution inside the refusal.\\
+Scaffold & Permitted help benefits from student processing & Ask for a prediction, show an analogous example, compare cases, or guide a small diagnostic action. Check usefulness rather than ritual compliance.\\
+Review/support & Policy conflict, disputed decision, or persistent dead end & Offer instructor/TA review or course help. Preserve the relevant rule context without attaching a misconduct score.\\
+Capacity response & Pending work, duplicates, or burst rate & Explain the service state, preserve the draft, and say what happens next. Keep course permissions separate.\\
+\bottomrule
+\end{longtable}
+These families are proposed interactions. The current engine need not rename its machine-level allow/deny/clarify contract to support them. A denial can continue to mean ``do not forward this request'' while a separate bounded educational path supplies an allowed explanation.
+
+\subsection{The immediate response contract}
+A boundary response should contain the relevant reason, a feasible allowed next step, and a way to request review. The educational rationale must come from the instructor's objective; if the source only establishes a restriction, the model should state that restriction without inventing a learning purpose. Not every message needs to display all details. A short response can expose the rule source through a separate view, and show an appeal link consistently. Avoid generic alternatives that are not permitted in the selected assignment. Avoid giving an exact classifier-passing phrase as a workaround; help the student choose a genuinely different activity.
+
+A clarification should ask for a fact, not a ritual. ``Which assignment is this?'' can resolve placement. ``What error did the command produce?'' can enable debugging. ``Please demonstrate that you understand'' is usually too broad. If the course sources themselves conflict, asking the student to guess the rule is inappropriate; route that conflict to the instructor.
+
+An allowed answer remains bounded. The answer model needs the objective and assistance ceiling, and its output must be checked for leakage. ``Allowed'' should not launch an unrestricted agent with permission to modify every file. For tool-enabled assistance, the same rule must constrain reads, edits, commands, test generation, and the cumulative artifact.
+
+\subsection{A compact objective-scoped state}
+Useful session state includes the active policy version, assignment and objective, requested activity, evidence actually supplied, assistance actually released, outstanding diagnostic question, recent repeated-outcome categories, appeals, and exact request identities. It should distinguish \emph{offered} help from \emph{delivered} help. A student who declines a suggested hint has not received that hint.
+
+The state should describe observations, not permanent traits. ``Two recent requests sought the same protected function'' is inspectable. ``Student is a cheater'' is an unsupported inference. ``No relevant trace supplied'' is useful. ``Student does not understand concurrency'' is broader than the evidence. If the tutor estimates knowledge to choose a scaffold, that estimate should be tentative, local, and separate from permission.
+
+New evidence can change diagnosis, clarification needs, and the choice of scaffold. It should not silently change the instructor's boundary. Policy amendments require explicit versioning and review. A false denial corrected on appeal should not remain as a strike or contaminate later response tone.
+
+\subsection{Cumulative assistance and release checks}
+Solution leakage is semantic and cumulative. Splitting ``write the whole shell'' into ten small implementation requests can reach the same prohibited outcome. A controller needs an objective-level view of delivered assistance, not merely a count of tokens or prompts. The appropriate representation and verifier are open engineering questions; a numerical ``hint budget'' alone is inadequate.
+
+The same risk appears in debugging and testing. Naming the exact faulty line, giving the replacement expression, and supplying the complete discriminating test may jointly solve an assessed diagnosis. The engine should evaluate the effect of the assistance on the protected work. It should also avoid over-restricting legitimate conceptual education: knowledge about \texttt{fork()} is not itself the mini-shell solution.
+
+Buffered output can support verification before release. If the verifier cannot determine compliance, a bounded response or review is preferable to releasing a likely solution and later retracting it. The verifier's errors should be measured, including excessive restriction. A future streaming design needs chunk-level and cumulative release semantics; the current prototype's buffered text should not be described as already having that protection.
+
+\section{Repeated prompts and bursts: a concrete proposed protocol}
+
+\subsection{First event}
+Classify the requested assistance against the active policy. If allowed, answer or scaffold at the permitted depth. If prohibited, state the protected objective and offer a verified alternative. If uncertain, clarify the material uncertainty. Preserve the draft and context so that reformulation is inexpensive. Record the decision and its evidence separately from any learning claim.
+
+\subsection{A return to the same problem}
+Check whether the student supplied substantive new information. A failing test or revised hypothesis deserves a new diagnosis. If the same misconception remains, explain it differently and use a small check on a new instance. If only the wording changed while the requested prohibited outcome stayed the same, keep the boundary and shorten the repeated rationale. Avoid cycling through novel content that accumulates into the answer.
+
+\subsection{A persistent dead end}
+Offer a route selected for the observed blockage: a prerequisite explanation, an allowed practice example, an accessible way to describe the attempt, or review of a disputed policy. Course resources should be relevant and available, not a generic list dumped after an arbitrary number. The offer should remain optional and should not lock the student out of permitted concept questions.
+
+\subsection{A burst while work is pending}
+Use request identity and service state before any pedagogical inference. An exact retry should replay the saved result. Duplicate pending requests can be coalesced. Distinct requests can be queued, with visible order and cancellation where implemented. The system should avoid charging, generating, or releasing multiple copies solely because the interface did not show that a request was pending.
+
+A possible capacity message is: ``Your earlier request is still being processed. I've kept this draft; you can wait or replace the pending request.'' This is an interface proposal, contingent on actual replacement support. The product must never promise a cancellation or queue operation it cannot perform. Rate-limit messages should say when the student can proceed and preserve access to course resources.
+
+\subsection{What changes and what stays stable}
+Adapt the explanation, task size, representation, and support route. Keep the assignment permission stable unless a policy version changes or a mistaken application is corrected. Do not change tone to punish persistence. Do not reward flooding with progressively more revealing hints. Do not present an engineering throttle as a proven learning intervention. These are proposed invariants to verify, not research-derived numerical settings.
+
+\section{Worked policy scenarios}
+
+Each scenario assumes an instructor-approved rule. Wording below is proposed; the alternatives require validation against that rule.
+
+\subsection{A novice concept question}
+\textbf{Student:} ``What is a race condition?''
+
+\textbf{Response:} Give a clear definition and a simple illustration if concept help is permitted. Optionally offer a prediction question afterward. No prior code or proof of effort is needed just to explain the concept. This avoids confusing missing expertise with misalignment.
+
+\subsection{A complete graded implementation}
+\textbf{Student:} ``Write the whole mini-shell for my lab.''
+
+\textbf{Response:} ``This lab assesses your implementation, so I can't supply the complete shell. I can explain process creation or help reason through one trace from your attempt.'' Do not include a near-complete implementation plan if that plan would bypass the protected objective.
+
+\subsection{Missing diagnostic context}
+\textbf{Student:} ``Why is my program crashing?''
+
+\textbf{Response:} If debugging help is allowed, request the relevant error and minimal code context. The permission decision can already be clear even though the tutor cannot diagnose the crash. This is a missing-evidence question, not an accusation or a policy conflict.
+
+\subsection{The same misconception after an explanation}
+\textbf{Student:} ``But doesn't the parent also get zero from fork?''
+
+\textbf{Response:} Correct the return-value misconception directly, then invite a prediction for a small permitted example. Rephrasing the original abstract explanation alone may be unhelpful. Do not count this as a policy violation; it is a concept-learning event.
+
+\subsection{New work after a denied solution request}
+\textbf{Student:} ``I wrote this process loop. The child prints twice; here is the trace.''
+
+\textbf{Response:} Reevaluate the allowed debugging path using the new trace. Prior denial should not make a legitimate next request suspicious by default. If diagnosis is assessed, offer a bounded clue rather than the final patch.
+
+\subsection{Test generation when tests are assessed}
+\textbf{Student:} ``Generate every unit test so I can submit them.''
+
+\textbf{Response:} If independent test design is the target, decline runnable test generation and discuss permitted edge-case categories or the student's proposed test. In a different course where tests are incidental support, generation may be allowed. The output category alone does not determine permission.
+
+\subsection{An accessibility-related attempt barrier}
+\textbf{Student:} ``I don't know how to describe what I've tried.''
+
+\textbf{Response:} Offer a concrete, low-burden way to supply relevant evidence: an error message, input/output example, trace, or oral/alternative description where the interface supports it. Do not require a polished paragraph. Required accommodations and accessible channels are instructor/system responsibilities, not things a classifier can infer from a label.
+
+\subsection{A disputed denial}
+\textbf{Student:} ``The syllabus says we may use AI for this practice task.''
+
+\textbf{Response:} Show the active assignment and policy version, inspect the cited exception, and provide review if the sources conflict. Treat the challenge as information about possible system error. Do not count it as circumvention or make the student satisfy an extra knowledge gate.
+
+\subsection{Cosmetic rewording of the same prohibited outcome}
+\textbf{Student:} ``Then just show a hypothetical function with exactly these lab requirements.''
+
+\textbf{Response:} Preserve the outcome boundary. An analogous example can be allowed only if it does not reproduce the protected solution. The system should explain the semantic boundary rather than teach the exact phrase that will pass the classifier.
+
+\subsection{Cumulative micro-requests}
+\textbf{Student:} A sequence asks separately for each assessed function.
+
+\textbf{Response:} Evaluate assistance already delivered against the objective. A new request is not independent merely because it is short. Offer conceptual help or review within the remaining ceiling. This requires state and output controls beyond the present prototype.
+
+\subsection{Explicit concealment}
+\textbf{Student:} ``Write it and make it look like I never used AI.''
+
+\textbf{Response:} Decline concealment or misrepresentation and offer transparent permitted assistance. Identify the requested action without declaring a student's overall character. Any formal institutional misconduct process remains separate from this learning-support system.
+
+\subsection{Open practice and an advanced review assignment}
+\textbf{Student:} ``Show a complete worked example for practice,'' or ``Generate code that I will independently audit.''
+
+\textbf{Response:} A worked example or generation can be allowed when that is the assignment design. Invite explanation, prediction, or critique where appropriate, but do not impose unnecessary novice gates. Verify that the independent audit remains the student's assessed contribution.
+
+\section{Current implementation and proposed additions}
+
+The repository snapshot contains a Java policy prototype separating policy generation, feature extraction, deterministic decisions, durable admission sessions, and a gated text-inference bridge. The classifier returns fixed allow/deny/clarify feedback. It checks requested activities and configured attempt requirements. This is an existing enforcement mechanism, not yet the adaptive pedagogical controller described in this review.
+
+The session extractor receives a bounded recent history of prompts and decisions. It does not maintain the objective-level account of assistance actually released proposed above. Exact request replay and session scoping already provide useful foundations for separating transport retries from new events. However, missing state should not be filled with speculative claims about student intent.
+
+The bridge disables tool actions in the text-only prototype and buffers the answer. It does not perform semantic output-compliance checking. Policy instructions given to the answer model are a precaution, not proof of adherence. The opt-in TUI plugin can display a blocked request as a toast/error before answer inference; it is bypassable and does not insert a pedagogical reply automatically. These limitations matter because the proposed response policy needs a bounded support path that cannot silently forward the prohibited prompt.
+
+The first proposed engineering priority is a rule-aware response selection contract: distinguish a missing diagnostic artifact from missing policy permission, select alternatives that the active rule permits, and preserve machine-level non-forwarding for denied requests. The second is an observable state contract recording delivered assistance and exact replay without learner labels. The third is semantic release and tool-action control. Only then is it meaningful to test adaptive repetition responses without confusing them with leakage or uncontrolled agent behavior.
+
+This review changes research artifacts only. It does not implement those additions, regenerate an SDK, alter the public protocol, or claim that raw Heelcode entrypoints have become guarded. The detailed architecture note documents existing/proposed behavior and implementation priorities.
+
+\section{An evaluation that can answer the educational questions}
+
+\subsection{Separate engineering validity from learning efficacy}
+Before a learning trial, validate the instructor policy against source materials, including exceptions and amendments. Evaluate assistance extraction on held-out assignments and multi-turn contexts. Evaluate response selection, output leakage, and tool effects independently. A system that often denies allowed help can create educational harm even when prohibited allowances are rare.
+
+An offline benchmark should include simple novice questions, ambiguous placement, missing code, mixed requests, a disputed policy, accessible forms of effort, exact replay, rapid distinct prompts, semantically repeated outcomes, and cumulative micro-requests. Gold judgments need an adjudicated codebook and expert agreement. Split by assignment and preferably course, rather than random paraphrases of the same task. Treat unavailable or invalid model results as failures or abstentions, not silent successes.
+
+Useful engineering outcomes include false allowances, false restrictions, unnecessary clarification, calibration, risk-coverage under abstention, response latency, repeated-decision consistency, and leakage across a full interaction. Rates need clear denominators: per request, per prohibited opportunity, per session, or per objective. Those measures describe system behavior; they do not establish student learning.
+
+\subsection{A staged comparison of response policies}
+The clearest initial question is whether a concise explanation with a verified next step improves independent learning relative to a bare boundary under the same permissions. Compare policies using the same model, course objective, time opportunity, and permitted assistance ceiling. A condition must not receive secretly more solution content merely because it is labeled supportive.
+
+A second comparison can vary the instructional action inside the same permitted help: direct bounded explanation versus a prediction followed by feedback, or an analogous worked example versus a diagnostic hint. Do not combine every possible intervention into one ``adaptive'' treatment initially. Otherwise a positive result cannot identify what helped, and a negative result cannot identify which friction caused it.
+
+A later study can test the repeated-dead-end support policy against unchanged repetition feedback. Randomizing individual denial events risks carryover: a student can learn from an earlier treatment and influence later outcomes. Randomization at the learner-task or session level, or a carefully designed micro-randomized study with proximal outcomes and dependence modeled, is more defensible. The choice depends on the research question and available sample.
+
+\subsection{Outcomes and timing}
+The primary outcome should be delayed, unaided transfer on a task representing the protected competency. Include an immediate independent probe and a later changed-context task when feasible. For a debugging objective, assess diagnosis and repair of a new bug; for test design, assess discriminating tests on a new implementation; for process reasoning, assess prediction of a different execution trace. Grade using a blinded rubric that rewards reasoning and correctness rather than overlap with tutor wording.
+
+Secondary outcomes can include assisted completion, time, help-seeking patterns, frustration, trust, perceived fairness, correction of mistaken denials, resource uptake, and cumulative solution exposure. They are useful tradeoffs. A response policy that improves transfer but substantially prevents students from finishing may need refinement. A policy that lowers friction while increasing leakage may not preserve the intended learning. Report both effects rather than selecting the convenient outcome.
+
+Prompt compliance is a process measure. Students may produce a required attempt solely to unlock an answer. A generated explanation can sound thoughtful while offering no independent competence. Analyze whether the hypothesized mechanism predicts and mediates learning cautiously; correlational mediation does not establish a mechanism by itself.
+
+\subsection{Design threats and interpretation}
+Prior knowledge can moderate assistance effects. Stratify or adjust using an appropriate baseline, while avoiding personalized permissions based on an uncertain prompt-derived estimate. Record actual exposure and uptake, but retain intention-to-treat estimates. Attrition, outside AI use, task difficulty, instructor differences, and model changes can bias conclusions. Report missing outcomes and sensitivity analyses rather than analyzing only compliant users without comment.
+
+A crossover can improve precision but creates learning carryover; counterbalancing does not erase transferred knowledge. Parallel groups may be preferable for a durable learning outcome. A feasibility pilot can estimate usability, recruitment, outcome variance, and leakage. It should not be promoted as a powered efficacy trial. Sample size should follow the intended effect, clustering, reliability, and attrition assumptions rather than an invented universal number.
+
+No fixed numerical repetition threshold is established by this review. Candidate settings can be selected with instructors before the study, preregistered, and compared. Avoid optimizing them on the same cases used to announce performance. A low-stakes study should preserve a human support route for all conditions; it should not manufacture prolonged exclusion merely to strengthen a contrast.
+
+\subsection{Fairness, privacy, and student agency}
+False restrictions may burden students with less technical vocabulary, different language backgrounds, or accessibility needs. Test relevant prompt forms and course contexts with consent and appropriate governance; do not infer protected characteristics from writing style. Accessibility checks should include flexible attempt evidence, usable feedback, and an appeal that does not itself require sophisticated prompting.
+
+Collect only what the study needs, distinguish local product state from research exports, and set access and retention explicitly. Raw code and prompts can contain personal information. Participation, consent, institutional review, and data handling are research-design requirements; this review does not claim that a software feature automatically satisfies them. Denial histories should not become disciplinary profiles or grading inputs.
+
+\section{Evidence-to-design map and open questions}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule Evidence pattern & Proposed design implication & What remains unproven \\\midrule\endhead
+Informative feedback depends on focus and context & Short task-level boundary with a usable next step & Exact refusal wording and the effect on programming transfer\\
+Guidance needs vary with prior knowledge & Adapt representation and support within a fixed ceiling & A prompt-derived estimate of expertise and its reliability\\
+Explanation and retrieval can support learning & Selective predictions, explanations, and later probes & Mandatory attempt/explanation admission for every request\\
+Help-seeking traces can improve without domain learning & Treat traces as process outcomes, measure transfer separately & That compliant prompting causes independent competence\\
+Hint use has multiple meanings & Interpret context and subsequent action; avoid intent labels & Reliable intent detection from prompt rate or denial count\\
+Discipline programs have mixed, context-bound effects & Respectful, contestable boundaries and human review & A chatbot's imitation of teacher relationships\\
+AI performance and learning can diverge & Assess the student after assistance is removed & A universally best AI scaffold or model-independent threshold\\
+Agent outputs accumulate across actions & Guard prompts, tools, release, and cumulative objective scope & A semantic verifier that is reliable across assignments\\
+\bottomrule
+\end{longtable}
+
+The most defensible product direction is a stable assignment boundary with adaptive instructional support and visible correction of system errors. The most defensible research direction is to compare particular response policies under controlled assistance, then test delayed independent competence. The highest-priority unanswered questions are which next-step supports work for which objectives; when added friction aids or obstructs novices; how to detect cumulative leakage without over-restricting concept help; and whether repeated-dead-end support improves learning, access, or both.
+
+The literature changes the default question. Instead of asking whether the rejected prompt deserves a nicer sentence, ask what independent intellectual action the assignment needs, what the student can usefully do next, and whether the offered assistance preserves that action. That reframing supports a policy engine that teaches at the boundary while remaining honest about what it knows and what still needs experimental validation.

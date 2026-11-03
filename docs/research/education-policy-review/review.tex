@@ -1,0 +1,1971 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{xurl}
+\definecolor{heelblue}{HTML}{176A91}
+\hypersetup{colorlinks=true,linkcolor=heelblue,citecolor=heelblue,urlcolor=heelblue,pdftitle={Teaching at the Policy Boundary: An Interdisciplinary Literature Review for Heelcode},pdfauthor={Prepared for William Keffer}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=3pt,topsep=4pt}
+\setcounter{tocdepth}{1}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Heelcode: education policy review}
+\fancyhead[R]{\small 8 October 2026}
+\fancyfoot[C]{\thepage}
+\emergencystretch=2em
+\begin{document}
+\begin{titlepage}
+\vspace*{1.4in}
+{\color{heelblue}\Large Heelcode research}\par
+\vspace{0.35in}
+{\Huge\bfseries Teaching at the\par Policy Boundary}\par
+\vspace{0.35in}
+{\Large An interdisciplinary literature review\par for an educational coding-agent harness}\par
+\vspace{0.7in}
+{\large Prepared for William Keffer\par 8 October 2026}\par
+\vfill
+\textbf{Reading guide.} The main text develops the educational rationale, response policy, and evaluation. The source catalogue summarizes every included work with design and access limits. The final bibliography supplies primary links. Response scripts and controller rules are proposals to test, not experimentally established optimal behavior.
+\end{titlepage}
+\tableofcontents
+\clearpage
+\section{The design decision}
+
+Heelcode should normally respond to a prohibited request with a short, accurate boundary and a useful permitted route forward. That route can be a direct explanation, a diagnostic hint, a small practice example, or a request for one piece of evidence. It should depend on the assignment's learning objective and on what the student has already received. There is no defensible universal rule that every refusal should be flat, every answer should be Socratic, or every student should first prove effort. The strongest recurring lesson is that the assistance should preserve the cognitive work the course intends students to learn, while making the next feasible learning action clear \cite{shute2008,koedinger2007,black1998}.
+
+This recommendation has two parts with different evidentiary status. Research supports specific instructional mechanisms: informative feedback, appropriately supported practice, explanation, retrieval, and instruction responsive to prior knowledge. The proposed Heelcode policy that combines them with a refusal boundary is an \emph{inference for design}. The reviewed literature does not establish that a particular rejection template or denial-count threshold improves independent undergraduate programming skill. The appropriate next step is a controlled comparison of response policies, rather than a claim that a research-backed classifier automatically produces research-backed learning.
+
+Repeated requests warrant attention to the interaction, not a judgment of the student's character. A student may be asking repeatedly because the explanation was incomprehensible, the course rule was ambiguous, the classifier was wrong, the answer did not address the question, or the student is seeking a prohibited answer. Those situations call for different responses. A request count alone cannot distinguish them. A repeated refusal should therefore help diagnose the blockage, make an alternative accessible, and offer a way to dispute the decision. It should not automatically become harsher, congratulate the student for learning, or infer misconduct \cite{aleven2006,roll2011,shih2008}.
+
+Prompt flooding also creates an operational problem: duplicate submissions, queued work, latency, and possible cumulative answer extraction. Operational controls should have operational explanations. Coalescing identical requests, showing a pending request, or limiting concurrency is different from prescribing a learning exercise. The document proposes separating these controls from teaching decisions so that a burst of activity does not silently change the student's course permissions.
+
+The central evaluation outcome is what a student can subsequently do with less or no assistance. Assisted completion, a compliant prompt, a plausible explanation, a happier user, and fewer rejected requests are each informative, but none by itself establishes durable learning. This distinction appears both in pre-LLM tutoring research and in recent AI studies \cite{roediger2006,butler2010,roll2011,bastani2025,bassner2026}.
+
+\subsection{A practical default}
+For an assignment assessing student-authored implementation, a useful first response is:
+\begin{quote}
+I can't write the submission-ready function because this lab assesses your implementation. I can explain the invariant or help inspect your current attempt. Which would help you start?
+\end{quote}
+The example assumes both alternatives are actually permitted. A policy engine must verify that assumption before offering them. If the course permits only logistics assistance, even a conceptual hint may be outside the boundary. If the exercise is open practice, a complete worked example may be appropriate. If debugging is the assessed skill, supplying the final patch can remove exactly the work the student needs to practice.
+
+For repeated unsuccessful reformulations, the response can become more focused:
+\begin{quote}
+This still asks me to supply the assessed implementation. If the earlier explanation was unclear, I can use a smaller example; if you think I applied the wrong rule, you can ask for review.
+\end{quote}
+These are proposed scripts, not experimentally validated wording. Their educational purpose is concrete: preserve the same boundary, acknowledge a possible system error, and offer a feasible next action.
+
+\section{Scope, retrieval, and standards of evidence}
+
+This is a structured interdisciplinary narrative review, current through 8 October 2026. It starts from the earlier project chat, \emph{Review AI in CS education}, its 23-page report and 39-reference reading list, the repository's educational-agent study plan, and the two local IUI Companion papers. It then follows relevant research into formative assessment, feedback, cognitive load, worked examples, error-based learning, help seeking, motivation, classroom management, and intelligent tutoring. The earlier work is a starting corpus, not an independent confirmation of its own claims.
+
+Parallel research lanes examined corrective feedback and skill learning; motivation and classroom policy; help seeking and tutoring-system gaming; the prior AI/CS literature and newer interventions; and the current Heelcode architecture. Primary papers, original reports, publisher records, author manuscripts, and institutional repositories supplied the evidence. Reviews and meta-analyses served as research syntheses. Engineering documentation supplied architecture context. Search terms included combinations of \emph{corrective feedback}, \emph{formative assessment}, \emph{help seeking}, \emph{hint abuse}, \emph{assistance dilemma}, \emph{productive failure}, \emph{autonomy support}, \emph{empathic discipline}, \emph{AI programming tutor}, and \emph{unassisted transfer}.
+
+This process does not justify PRISMA completeness, an exhaustive history of classroom policy, or a pooled effect of ``AI in education.'' There was no preregistered database search, complete screening denominator, or double screening of every candidate. Citation counts were not used as a proxy for validity. Recent preprints are retained when directly relevant, with publication status explicit. The research package preserves lane notes, verified source records, a prior-corpus audit, and the distinction between full-text and abstract-level access.
+
+Four questions govern interpretation:
+\begin{enumerate}
+\item \textbf{What was manipulated?} A single feedback feature, a whole tutor, teacher professional development, or merely access to AI?
+\item \textbf{What was measured?} Immediate task output, domain knowledge, delayed retention, transfer, self-report, help-seeking behavior, or discipline?
+\item \textbf{Who and where?} Preschool children, secondary-school pupils, undergraduates, graduate students, or practicing developers; laboratory or classroom; voluntary or compulsory use?
+\item \textbf{What would have to change for Heelcode?} A human relationship becomes a software interaction; an algebra tutor becomes an agent with tools; an observed association becomes a decision rule.
+\end{enumerate}
+
+A randomized study can support a causal claim about its tested treatment while still offering only indirect evidence for Heelcode. An observational log study can reveal useful patterns without establishing intent or treatment effects. A meta-analysis can provide broad support while concealing differences in instructional design and outcomes. A theoretical framework can organize a design without proving its efficacy. The annotated source catalogue identifies these roles rather than flattening them into one ranking.
+
+\section{The educational objective as lower-level coding becomes automated}
+
+Automation changes which actions need protection; it does not settle which knowledge a course should teach. A policy based on what a particular model cannot solve will age quickly. An assignment should instead name the competency that remains valuable when models improve: understanding a representation, predicting program behavior, locating an error, designing a discriminating test, evaluating assumptions, or integrating a component responsibly. Capability studies and computing-education agendas motivate this shift, but do not establish the right curriculum for every course \cite{finnie2022,becker2023,denny2024,savelka2023,lepp2026,gordon2026}.
+
+There are at least three legitimate kinds of activity. In \emph{foundation practice}, students acquire a concept or procedure they must later use independently; assistance should leave the relevant reasoning with them. In \emph{supported application}, students use established skills to tackle a larger task; automating incidental work may free attention for the target concept. In \emph{AI collaboration practice}, generating code can be allowed while independent review, test design, explanation, and repair become the assessed work. These categories are proposed curriculum distinctions, not a universal developmental ladder.
+
+For example, a first-course loop lab may protect the student's formulation of a loop invariant and iteration logic. A systems lab may allow syntax help while protecting process-lifecycle reasoning. A software-engineering assignment may allow substantial generated implementation while assessing the student's ability to find concurrency defects and justify tests. A computer-engineering lab may protect the design rationale, timing analysis, or interpretation of measurements. The same output type can be permitted in one assignment and prohibited in another.
+
+An assistance ceiling should therefore attach to the \emph{objective and activity}, not simply to a global AI level. ``Tests allowed'' is insufficient when test design is the learning target. ``Conceptual explanation allowed'' is insufficient when the explanation reproduces the assignment's complete algorithm. ``No code'' can still leak a full solution through detailed pseudocode. The engine needs both a positive specification of permitted help and a statement of what independent work it must preserve.
+
+An attempt, prediction, or explanation can be useful instructional evidence, but it is not authenticated proof of understanding. A fluent prompt may have been copied; a terse question may come from an experienced student or a beginner who does not know the vocabulary. Permission should never depend on sounding sophisticated. When knowledge assessment is needed, it should use a distinct assessment process with an appropriate task and conditions, rather than disguising a prompt classifier as a mastery detector.
+
+\section{Historical instructional traditions and what transfers}
+
+\subsection{Mastery learning: correction followed by another opportunity}
+Bloom's 1968 mastery-learning argument treats differences in instruction and time as variables educators can change, rather than assuming a fixed distribution of successful learners \cite{bloom1968}. The transferable idea is a cycle: establish the criterion, elicit evidence, provide a correction or alternative, then give another opportunity. A refusal that leaves no route back is a poor analogue of that cycle. However, Bloom's aspirational mastery proportions are not a guaranteed effect, and requiring a token ``attempt'' is not equivalent to mastery learning.
+
+Guskey and Pigott's synthesis of 46 group-based mastery-learning studies reported positive cognitive and affective outcomes with substantial heterogeneity \cite{guskey1988}. Because this review uses that article at publisher-abstract level, it does not quote a pooled magnitude or prescribe a threshold. For Heelcode, the design inference is to separate the protected criterion from the form of remediation. Two students can face the same assignment boundary while receiving different explanations or practice. Progress must be checked on the target competency, not on whether they learned to phrase an admissible request.
+
+\subsection{Scaffolding: help responsive to the learner and task}
+Wood, Bruner, and Ross's 1976 paper is a foundational historical source for tutoring and scaffolding \cite{wood1976}. Its preschool setting is far from undergraduate programming; it should not be cited as a direct estimate of software tutoring efficacy. Later worked-example and fading research provides more specific evidence about how guidance can change as knowledge develops \cite{atkinson2003,renkl2003,kalyuga2003,tetzlaff2025}. The useful principle is that help should be contingent and removable. It is not that the tutor should always reveal one more solution fragment after each request.
+
+In a harness, scaffolding requires attention to what has already been delivered. A collection of individually small hints can add up to the whole assignment. Conversely, repeatedly giving the same abstract hint can leave a novice unable to start. The system should change the representation or task size when necessary, while checking that the aggregate assistance still preserves the assessed work.
+
+\subsection{Formative assessment: evidence that changes instruction}
+Black and Wiliam's review places frequent feedback within a broader formative process \cite{black1998}. The salient difference is between collecting a trace and using it to improve instruction. Heelcode might observe a student predicting that both sides of a \texttt{fork()} call have the same return value. That is actionable evidence for a specific explanation. Counting three rejected prompts supplies much less diagnostic information.
+
+An educational policy should therefore support small cycles of elicitation and correction where appropriate. The tutor can ask for a prediction, explain the discrepancy, then offer a new example. A response should not be judged ``formative'' merely because it contains a question. If the question does not resolve an uncertainty or exercise the target skill, it may only create delay.
+
+\subsection{Classroom norms and discipline: instructional opportunity versus sanction}
+Classrooms also use norms, consequences, relationships, and repair. That literature helps distinguish consistent boundaries from humiliating or exclusionary responses. However, an AI tutor has neither the authority nor the relational context of a teacher. A school intervention reducing suspensions does not establish that a refusal message improves learning. The strongest use of discipline research here is to identify what not to infer and to motivate respectful, contestable, proportionate interventions \cite{okonofua2016,okonofua2022,augustine2018,acosta2019}.
+
+These traditions do not form a simple march from punishment to better teaching. They address different problems and can coexist. Heelcode needs explicit boundaries, corrective instruction, supported practice, and a route to human judgment. The literature does not license replacing all boundaries with encouragement, nor replacing all teaching with an enforcement score.
+
+\section{Corrective feedback: why more feedback is not always better}
+
+\subsection{Information, focus, and usable next actions}
+Feedback research consistently distinguishes informative task-related guidance from evaluation centered on the person. Kluger and DeNisi found that feedback interventions are heterogeneous and can impair performance; Hattie and Timperley organize feedback around task, process, self-regulation, and self-level information \cite{kluger1996,hattie2007}. Neither source implies that every corrective message should be longer. Wisniewski and colleagues likewise show that the information content and design of feedback matter, rather than its mere presence \cite{wisniewski2020}.
+
+For Heelcode, ``This is prohibited'' supplies a boundary but little instructional information. ``You are trying to cheat'' adds an unsupported identity judgment. ``The lab assesses your test design; I can help you reason about edge-case categories without writing the tests'' connects the decision to the task and names a feasible next step. The latter is a proposed implementation of feedback principles. Its effectiveness still needs direct evaluation.
+
+Shute's formative-feedback review supports attention to specificity, timing, task difficulty, and learner characteristics \cite{shute2008}. A useful student-facing message should normally be brief enough to process, specific enough to act on, and technically correct. It should avoid burying the learning action in a policy lecture. Longer rationale and source excerpts can be available on request or through an expansion, while the immediate response remains focused.
+
+\subsection{Timing is a curriculum decision}
+Corbett and Anderson's programming-tutor experiment is useful contrary evidence to the intuition that delayed help always produces learning \cite{corbett2001}. Immediate error feedback improved training efficiency; supported conditions had comparable post-test accuracy. The experiment involved 40 prepared undergraduates and open-book post-tests. The authors argue that merely relaxing immediate correction is insufficient to cultivate debugging and monitoring; these skills need explicit instructional support.
+
+An always-question-first policy can therefore impose unnecessary search on a student who lacks prerequisite knowledge. An always-immediate-patch policy can remove productive diagnosis from an exercise designed to teach it. A reasonable distinction is to correct factual misunderstandings directly when correction is the learning support, while preserving student diagnosis when that is the assessed action. The instructor's objective, available evidence, and assistance ceiling determine the choice.
+
+\subsection{A policy error is not a knowledge error}
+An incorrect answer, an invalid request under a local rule, missing diagnostic context, and a system error are different events. Asking for the full program can be perfectly clear and technically sensible yet prohibited by the assignment. A novice asking for a definition can be both permitted and educational. A classifier that cannot establish the assignment should clarify the context rather than tell the student their request is wrong.
+
+The engine should reserve cognitive feedback for evidence about cognition. If it is only enforcing a policy, it should say so. This distinction protects the student from receiving misleading pedagogical explanations for false denials and makes system evaluation interpretable: policy validity, classification accuracy, instructional quality, and learning are separate outcomes.
+
+\section{Difficulty, examples, explanations, and errors}
+
+\subsection{Productive failure is designed instruction}
+Productive-failure research examines carefully organized problem solving followed by instruction, rather than arbitrary frustration or unanswered requests \cite{kapur2014,sinha2021,loibl2017}. The contrast is usually a designed instructional sequence with specific tasks and subsequent consolidation. Kapur's earlier 2008 study should not be collapsed into a clean novel-concept instruction-order comparison: students had already studied the relevant kinematics content \cite{kapur2008}.
+
+For Heelcode, requiring a prediction before revealing an explanation can be a plausible instructional choice. Repeatedly denying a student without consolidation is not productive failure. If a student cannot begin because the concept is unfamiliar, the tutor may need to teach prerequisite material or demonstrate an allowed example. A legitimate struggle should have a target, support, and a way to learn from the result.
+
+The timing and amount of friction are therefore hypotheses to tune, not values to maximize. In Sinha and Kapur's meta-analysis, subgroup trends favored instruction first for younger learners in Grades 2--5 and for domain-general skills; mathematics and physics dominate the evidence \cite{sinha2021}. Attempt-first gates can demand a short relevant prediction or failed approach, but should not reward performative essays. They also need an accessible alternative for students whose difficulty is expressing an attempt. A concept question ordinarily should not require a prior implementation unless the assignment explicitly makes that gate relevant.
+
+\subsection{Worked examples and fading}
+Worked examples can reduce unproductive search for novices; fading removes assistance as learners can perform more of the steps \cite{renkl2003,atkinson2003}. Expertise-reversal research cautions that guidance helpful to novices can become redundant or burdensome for more knowledgeable learners \cite{kalyuga2003,kalyuga2005}. A recent meta-analysis across 60 experiments reinforces that assistance needs differ with prior knowledge, with substantial heterogeneity \cite{tetzlaff2025}.
+
+The design implication is not to unlock prohibited solutions when a student claims expertise. The ceiling is still a course rule. Within that ceiling, the tutor can adapt: a novice may need a simple analogous example; a knowledgeable student may benefit from a precise error clue or freedom to proceed. An ungraded demonstration can be more useful than a string of vague questions. The example must be sufficiently different that it does not reconstruct the protected assignment.
+
+\subsection{Self-explanation is more than demanding an explanation}
+Chi and colleagues and subsequent syntheses support self-explanation as a learning mechanism in appropriate tasks \cite{chi1989,chi1994,bisra2018}. Aleven and Koedinger's geometry work links explanation to conceptual understanding and transfer, but has attrition and allocation details that constrain the causal reading \cite{aleven2002}. It does not prove that forcing students to explain themselves to an admission classifier improves programming learning.
+
+A useful self-explanation prompt directs attention to a specific relationship: ``Why would this input exercise the empty-list branch?'' A vague demand such as ``Explain everything you understand before I help'' can produce fluent but shallow text and burden access. The response should use the explanation to teach or diagnose, not merely check that one exists. When explanation is assessed independently, the system should avoid providing the answer it then asks the student to recite.
+
+\subsection{Learning from errors requires correction and uptake}
+Error-learning research distinguishes supported correction from unchecked error repetition \cite{metcalfe2017,kornell2009,huelser2012,keith2008}. An unsuccessful prediction can be useful when followed by informative feedback. Huelser and Metcalfe found benefits for related word pairs but not unrelated pairs, illustrating the importance of relevant knowledge activation \cite{huelser2012}. It is not evidence that any failure helps. A student who repeats a mistaken belief may need a new representation, a contrastive case, or a check of prerequisite knowledge.
+
+The important sequence is observable: prediction or attempt, feedback, application to a new instance, and later independent performance. Prompt repetition by itself supplies none of that. Heelcode should be able to recognize a substantive new attempt while keeping retries and cosmetic rewording from generating unlimited solution fragments.
+
+\subsection{Retrieval and transfer}
+Retrieval research explains why apparent fluency during study can differ from later retention, and why appropriate retrieval practice can support transfer \cite{roediger2006,butler2010,yang2021}. An AI-generated explanation may be easy to read while leaving little independently retrievable knowledge. A short prediction or explanation task can expose that gap, but should be used selectively within a teaching sequence.
+
+An evaluation should include a later unaided task with changed surface details. Asking students to repeat the tutor's final wording is a weak test of transfer. For programming, valuable probes include predicting execution, debugging a new defect, adapting a function to an altered requirement, or designing a test that distinguishes two plausible implementations. The outcome must match the objective the policy claimed to preserve.
+
+There is relevant contrary evidence: van Gog and colleagues' four worked-example experiments found no delayed problem-solving advantage from testing over continued example study \cite{vangog2015}. Independent checks remain necessary as measurements, but their benefit as instruction cannot be assumed for every complex skill. A short prediction should therefore be selected for an instructional purpose and tested, rather than imposed because all retrieval is presumed beneficial.
+
+\section{Motivation, autonomy, trust, and classroom policy}
+
+\subsection{Autonomy support can coexist with structure}
+Jang and colleagues distinguish autonomy-supportive teaching from the absence of structure; broader meta-analytic work relates motivational environments and motivation types to student outcomes \cite{jang2010,bureau2022,howard2021}. A clear boundary can be expressed with a rationale and meaningful choices. ``The implementation is your assessed work; I can explain the concept or review a trace'' offers choice within a legitimate limit.
+
+These sources do not prove that a chatbot's choice menu creates a teacher's supportive relationship. They motivate a design direction: avoid controlling language when it adds nothing to the rule, state the purpose of the boundary, and leave the student agency over the next allowed action. Choices should be useful and available, not cosmetic alternatives that all lead to the same rejection.
+
+Choice research also cautions against equating maximal options with better learning \cite{patall2008}. A confused student may benefit from one recommended next step and an alternative, rather than a long menu of help categories. The default can be guided by observable task information while retaining a way for the student to select another route.
+
+\subsection{Feedback about work versus feedback about identity}
+Studies of evaluative feedback and praise show why teacher approval is not interchangeable with instructional information \cite{butler1988,mueller1998}. Heelcode should describe a specific useful action it observed: ``That trace identifies where the child process diverges.'' It should not claim ``You have learned a lot'' because the student has sent many prompts. Nor should it classify the student as lazy, incapable, or dishonest because a request was blocked.
+
+An acknowledgement of persistence may be socially appropriate in some settings, but repeated rejection is poor evidence for an educational accomplishment. Even effort praise can become misleading if detached from what happened. The safest instructional emphasis is on the student's actionable work, the relevant criterion, and what to try next.
+
+\subsection{High expectations, trust, and the right to challenge}
+Yeager and colleagues' wise-feedback work tests a human feedback context in which high standards and assurance of the learner's capacity can matter for trust and revision \cite{yeager2014}. It should not be converted into a universal chatbot affirmation. A model cannot credibly guarantee a student's ability from a few prompts. It can communicate that the criterion is meaningful, help is available, and a blocked request is not a verdict on the student.
+
+Procedural fairness is also a design requirement: students should know which rule was used, what material fact matters, and how to correct a mistaken application. A visible appeal can separate disagreement about policy from a request for more solution content. The proposed appeal process is grounded in respectful instructional governance; its specific effects need testing rather than an assumed causal claim.
+
+\subsection{Empathic and restorative discipline: useful limits}
+Okonofua and colleagues' experiments examine teacher mindset and school suspension outcomes \cite{okonofua2016,okonofua2022}. The 2022 replication reported a reduction in the racial suspension gap, while the overall suspension reduction in the full randomized-teacher sample was not statistically significant on the two-tailed test. That is a meaningful but specific finding. It is not a universal reduction in discipline, and it measures neither code comprehension nor chatbot refusal quality.
+
+School-wide positive behavior support and restorative-practice trials likewise test multicomponent institutional programs \cite{bradshaw2010,augustine2018,acosta2019,gregory2024}. Their mixed outcomes and implementation dependence prevent a simplistic ``restorative is best'' conclusion. In particular, associations between exposure and outcomes should not be presented as randomized effects. Their relevance to Heelcode is a cautious design analogy: retain the boundary, preserve access to instruction, avoid stigmatizing labels, and refer genuinely contested issues to a person with authority.
+
+A software tutor should not simulate a disciplinary process. It should not turn denial counts into grading or automatic misconduct referrals. Those are different institutional functions with different evidence and governance needs. In this project, the appropriate escalation is to learning support or policy review, not to an accusation.
+
+\section{Help seeking, repeated requests, and tutoring-system gaming}
+
+\subsection{Requesting help is itself a skill}
+Help-seeking research distinguishes seeking information that supports learning from seeking an answer that substitutes for the task, while also recognizing contextual influences on help avoidance and request behavior \cite{newman1995,ryan1997,aleven2006}. These are useful concepts for designing assistance, but they are not reliable labels of private intent from a single prompt.
+
+Some students do not know how to formulate a diagnostic question. Heelcode can teach an actionable pattern: supply the relevant code or trace, say what was expected, and identify what occurred. That instruction should make help accessible. It should not become a mandatory rhetorical format for a basic concept explanation or an admission rubric rewarding long prompts.
+
+Roll and colleagues' help-seeking tutor improved help-seeking behavior, including behavior after feedback removal, but did not establish a domain-learning benefit in its two studies \cite{roll2011}. This is a central warning for Heelcode: a policy can improve the traces it rewards without improving the course skill. More attempts, more explanations, or fewer answer requests may be mechanisms or process measures. They cannot replace the transfer outcome.
+
+\subsection{Gaming is a contextual pattern, not a moral diagnosis}
+Research on tutoring-system gaming identifies patterns of exploiting available assistance and relates them to learning, with differences across students and contexts \cite{baker2004,baker2008,baker2010}. The definitions rely on specific systems and observational features. They do not establish that every rapid hint request is gaming, that gaming means misconduct, or that punitive responses improve learning.
+
+Shih and colleagues show that bottom-out hint use can sometimes function as worked-example study \cite{shih2008}. The pedagogical meaning of a hint request depends on what follows: reading, explanation, application, and transfer, as well as the instructional setup. That makes a raw prompt-rate classifier particularly weak as an intent detector. A cluster of rapid requests may justify checking for duplicate submissions or offering a simpler route, but it should not justify a character judgment.
+
+Baker and colleagues' Scooter intervention also supplies important contrary evidence: it did not show an overall learning benefit, and subgroup exposure findings require caution \cite{baker2006}. It would be a serious error to use that literature to justify angry, scolding, or increasingly adversarial AI replies. The engine should instead respond to observable task patterns and evaluate the actual intervention.
+
+\subsection{The assistance dilemma}
+Koedinger and Aleven name the problem of deciding when to give or withhold assistance \cite{koedinger2007}. More help can make task performance easier while reducing active processing; less help can promote useful work or leave the student unable to proceed. No denial count solves that dilemma. Prior knowledge, the kind of task, the representation of help, and opportunities for consolidation matter.
+
+For Heelcode, the policy ceiling defines the permissible space, while a pedagogical controller chooses a useful action inside it. A student's new evidence may justify a more precise diagnosis without changing the ceiling. A repeated conceptual misunderstanding may call for more explicit instruction. An exact repeat of a prohibited full-solution request should not unlock the answer. The distinction between stable authorization and adaptive teaching is essential.
+
+\subsection{A proposed repetition taxonomy}
+The engine should distinguish at least the following observable patterns:
+\begin{description}
+\item[Transport retry:] The same request identifier and content are resent because a response was lost. Replay the saved result; do not count a new learning or denial event.
+\item[Substantive new attempt:] The student supplies new code, a prediction, a test, or a different diagnosed problem. Reevaluate the relevant help and use the new evidence.
+\item[Unchanged misconception:] The student makes the same content error after feedback. Change the explanation or practice representation, then check on a new instance.
+\item[Repeated prohibited outcome:] Different words still request the same assessed work. Keep the boundary and offer a verified alternative or review route.
+\item[Repeated unexplained blockage:] The student cannot find a permitted route, or disputes the classification. Diagnose the missing context and offer human review.
+\item[Request burst:] Many submissions arrive before responses. Apply capacity controls and a clear pending-state explanation independently of educational judgment.
+\end{description}
+These are design categories. A classifier may remain uncertain between them, and some require information unavailable from prompts alone. The appropriate response to uncertainty is a narrow clarification or safe fallback, not an invented learner profile.
+
+\subsection{What to say after repeated denials}
+A supportive repetition message should answer a different question from the first refusal: \emph{Why is the interaction not progressing?} It may say that the request still asks for the protected output, acknowledge that prior feedback may have been unclear, and offer one alternate explanation or a review. It should not paraphrase the same lecture indefinitely or supply increasingly revealing hints merely to keep the student engaged.
+
+No paper in this corpus validates ``three denials,'' ``five prompts per minute,'' or another numerical trigger as an educational optimum. A study can compare instructor-chosen candidate thresholds, but those numbers must be labeled experimental settings. Counts can trigger an offer of support, with no punitive consequence. Capacity limits may require actual engineering values; their explanation should identify service capacity rather than claim educational benefit.
+
+\section{The AI and computing-education evidence}
+
+\subsection{The earlier corpus remains useful, with boundaries}
+The prior review included capability studies, undergraduate experiments, classroom deployments, qualitative accounts, policy documents, and adjacent-domain studies. Its durable conclusion was to classify requested help against assignment-specific rules, rather than infer knowledge from prompt sophistication. This review retains that conclusion and broadens its basis. The source audit covers all 39 earlier references; newer sources and the local IUI Companion papers are treated separately.
+
+CodeHelp and the associated help-seeking analysis provide authentic-course precedents for guarded assistance and contextual request patterns \cite{liffiton2023,sheese2024}. CS50's deployment and subsequent feedback work show both the practical appeal of a course-grounded tutor and the challenge of aligning answers to pedagogical boundaries \cite{liu2024,liu2025}. These deployments do not isolate the causal effect of refusal wording. The underlying models, interfaces, course norms, and help modes matter together.
+
+CodeAid is a close design precedent for non-solution assistance \cite{codeaid2024}. It was available in a course with about 700 enrolled students and recorded more than 8,000 interactions; the thematic analysis sampled about 2,100 uses and retained approximately 1,750 after exclusions. Availability to a cohort is not equivalent to universal uptake, and interaction totals are not learning-effect estimates. The relevant lessons concern designing constrained help, transparency, and practical deployment tradeoffs.
+
+The two local IUI Companion papers, NotebookGPT and Human-AI Collaboration in a Student Discussion Forum, supply project-relevant interface and collaboration ideas \cite{george2024,laney2024}. They are short prototype/demo papers with future evaluation, not demonstrations of measured learning gains. They should guide architecture comparison and research questions, not efficacy claims.
+
+\subsection{Supported performance and independent learning can diverge}
+Bastani and colleagues' randomized high-school mathematics field experiment provides unusually direct evidence that the form of AI access matters when support is later removed \cite{bastani2025}. Unrestricted GPT Base improved supported practice but lowered performance on the subsequent unassisted exam; the teacher-grounded GPT Tutor largely avoided that observed harm without demonstrating superiority to the no-AI control. Its guardrailed tutor bundled restrictions with instructional design and grounding. It cannot identify the effect of one rejection sentence, nor establish that the same result applies to undergraduate coding agents. Its methodological implication is strong: test the learner after assistance is removed.
+
+The Bassner programming study is retained with its access limitation explicit: the prior review and this review used verified abstract/institutional information rather than an independently inspected full text \cite{bassner2026}. It is a relevant warning about the distinction between better assisted scores, stress, and learning, but detailed methods and subgroup claims should await full-text verification. Other undergraduate and adjacent-domain studies vary in whether they measure code quality, self-efficacy, immediate knowledge, or delayed performance \cite{xue2024,prather2024,kestin2025,shen2026}.
+
+\subsection{Recent friction studies do not establish one best scaffold}
+The cognitive-engagement study compares techniques around generated code, including Lead-and-Reveal \cite{engagement2025}. Its second study recruited 42; some reported analyses use \(N=30\), without clear reconciliation in the inspected version. The AI-free isomorphic post-test omnibus difference was not statistically significant (\(p=.150\)). It supports hypotheses about friction, calibration, and engagement; it does not demonstrate that Lead-and-Reveal improves independent transfer over all alternatives.
+
+Xiao and colleagues' policy-to-prompting study randomized 979 students, with 431 in the reported complete-case analysis \cite{xiao2026}. Prompting outcomes and exam learning must be distinguished, and the randomized conditions did not significantly differ on the reported final-exam test. The paper's narrative and table contain conflicting exam means; this review omits those means rather than resolving the conflict by guesswork. The study is a recent preprint, and attrition is a material limit.
+
+Singh and colleagues' deferred-assistance study had 101 enrolled students, 97 and 95 weekly participants, 62 post-tests, and 55 matched cases \cite{singh2026}. Producing stronger hints is an artifact-quality outcome. The matched learning comparison did not establish a between-condition learning difference. Personalized Parsons-puzzle work likewise supplies a plausible scaffold and practice-engagement evidence without proving a universal policy for graded labs \cite{parsons2025}.
+
+These sources motivate experiments on where to place cognitive work. They do not justify universal attempt-first admission. The most interesting design choices can be represented as alternatives and compared within the same assignment and model, with unaided transfer as the outcome.
+
+\subsection{Classifier evidence is not pedagogical evidence}
+CodeGuard offers a prompt-classification baseline, not a learning trial of generic refusal \cite{codeguard2026}. Its benchmark combines different prompt sources and a broad safety taxonomy, with a random split and truncation constraints. Reported classifier accuracy does not validate a course policy, prove understanding, or demonstrate that the generated refusal teaches. Dataset source differences also require attention before interpreting performance as robust educational classification.
+
+Similarly, a guard model's confidence needs calibration and abstention analysis; raw confidence is not permission or mastery \cite{guardcal2025}. ModernBERT and DeBERTa provide technical encoder options, not educational evidence \cite{modernbert2025,deberta2023}. EduGuard's small pilot and architectural comparison should remain exploratory \cite{eduguard2026}. The AI Assessment Scale and ACM guidance provide policy vocabulary and professional framing, not causal demonstrations of one assistance level \cite{aias2025,gordon2026}. The programming-metacognition log study is useful for visible interaction phases, while planning and evaluation outside chat remain unobserved; prompt-phase labels should not be treated as direct cognitive measurements \cite{mametacognition2025}.
+
+\section{A proposed Heelcode response policy}
+
+\subsection{Five questions before choosing the response}
+The proposed controller asks: which assignment and objective apply; what output or action is requested; what assistance is authorized; what evidence is needed to give useful help; and what assistance has already been delivered. The first three are authorization questions. The fourth is diagnostic and instructional. The fifth protects cumulative scope and supports coherent tutoring. Keeping them separate prevents missing code from being mistaken for policy ambiguity, and an articulate prompt from unlocking prohibited work.
+
+\subsection{Response families}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}@{}}
+\toprule Response & Trigger & Student experience \\\midrule\endhead
+Answer & Permitted help, sufficient context & Direct explanation or bounded assistance at the authorized depth. A question is optional when it serves the objective.\\
+Clarify & One material uncertainty & Ask the smallest question that changes permission or enables diagnosis. Explain which missing fact matters.\\
+Redirect & Requested outcome is prohibited & State the assignment boundary and offer one or two verified permitted alternatives. Do not generate the protected solution inside the refusal.\\
+Scaffold & Permitted help benefits from student processing & Ask for a prediction, show an analogous example, compare cases, or guide a small diagnostic action. Check usefulness rather than ritual compliance.\\
+Review/support & Policy conflict, disputed decision, or persistent dead end & Offer instructor/TA review or course help. Preserve the relevant rule context without attaching a misconduct score.\\
+Capacity response & Pending work, duplicates, or burst rate & Explain the service state, preserve the draft, and say what happens next. Keep course permissions separate.\\
+\bottomrule
+\end{longtable}
+These families are proposed interactions. The current engine need not rename its machine-level allow/deny/clarify contract to support them. A denial can continue to mean ``do not forward this request'' while a separate bounded educational path supplies an allowed explanation.
+
+\subsection{The immediate response contract}
+A boundary response should contain the relevant reason, a feasible allowed next step, and a way to request review. The educational rationale must come from the instructor's objective; if the source only establishes a restriction, the model should state that restriction without inventing a learning purpose. Not every message needs to display all details. A short response can expose the rule source through a separate view, and show an appeal link consistently. Avoid generic alternatives that are not permitted in the selected assignment. Avoid giving an exact classifier-passing phrase as a workaround; help the student choose a genuinely different activity.
+
+A clarification should ask for a fact, not a ritual. ``Which assignment is this?'' can resolve placement. ``What error did the command produce?'' can enable debugging. ``Please demonstrate that you understand'' is usually too broad. If the course sources themselves conflict, asking the student to guess the rule is inappropriate; route that conflict to the instructor.
+
+An allowed answer remains bounded. The answer model needs the objective and assistance ceiling, and its output must be checked for leakage. ``Allowed'' should not launch an unrestricted agent with permission to modify every file. For tool-enabled assistance, the same rule must constrain reads, edits, commands, test generation, and the cumulative artifact.
+
+\subsection{A compact objective-scoped state}
+Useful session state includes the active policy version, assignment and objective, requested activity, evidence actually supplied, assistance actually released, outstanding diagnostic question, recent repeated-outcome categories, appeals, and exact request identities. It should distinguish \emph{offered} help from \emph{delivered} help. A student who declines a suggested hint has not received that hint.
+
+The state should describe observations, not permanent traits. ``Two recent requests sought the same protected function'' is inspectable. ``Student is a cheater'' is an unsupported inference. ``No relevant trace supplied'' is useful. ``Student does not understand concurrency'' is broader than the evidence. If the tutor estimates knowledge to choose a scaffold, that estimate should be tentative, local, and separate from permission.
+
+New evidence can change diagnosis, clarification needs, and the choice of scaffold. It should not silently change the instructor's boundary. Policy amendments require explicit versioning and review. A false denial corrected on appeal should not remain as a strike or contaminate later response tone.
+
+\subsection{Cumulative assistance and release checks}
+Solution leakage is semantic and cumulative. Splitting ``write the whole shell'' into ten small implementation requests can reach the same prohibited outcome. A controller needs an objective-level view of delivered assistance, not merely a count of tokens or prompts. The appropriate representation and verifier are open engineering questions; a numerical ``hint budget'' alone is inadequate.
+
+The same risk appears in debugging and testing. Naming the exact faulty line, giving the replacement expression, and supplying the complete discriminating test may jointly solve an assessed diagnosis. The engine should evaluate the effect of the assistance on the protected work. It should also avoid over-restricting legitimate conceptual education: knowledge about \texttt{fork()} is not itself the mini-shell solution.
+
+Buffered output can support verification before release. If the verifier cannot determine compliance, a bounded response or review is preferable to releasing a likely solution and later retracting it. The verifier's errors should be measured, including excessive restriction. A future streaming design needs chunk-level and cumulative release semantics; the current prototype's buffered text should not be described as already having that protection.
+
+\section{Repeated prompts and bursts: a concrete proposed protocol}
+
+\subsection{First event}
+Classify the requested assistance against the active policy. If allowed, answer or scaffold at the permitted depth. If prohibited, state the protected objective and offer a verified alternative. If uncertain, clarify the material uncertainty. Preserve the draft and context so that reformulation is inexpensive. Record the decision and its evidence separately from any learning claim.
+
+\subsection{A return to the same problem}
+Check whether the student supplied substantive new information. A failing test or revised hypothesis deserves a new diagnosis. If the same misconception remains, explain it differently and use a small check on a new instance. If only the wording changed while the requested prohibited outcome stayed the same, keep the boundary and shorten the repeated rationale. Avoid cycling through novel content that accumulates into the answer.
+
+\subsection{A persistent dead end}
+Offer a route selected for the observed blockage: a prerequisite explanation, an allowed practice example, an accessible way to describe the attempt, or review of a disputed policy. Course resources should be relevant and available, not a generic list dumped after an arbitrary number. The offer should remain optional and should not lock the student out of permitted concept questions.
+
+\subsection{A burst while work is pending}
+Use request identity and service state before any pedagogical inference. An exact retry should replay the saved result. Duplicate pending requests can be coalesced. Distinct requests can be queued, with visible order and cancellation where implemented. The system should avoid charging, generating, or releasing multiple copies solely because the interface did not show that a request was pending.
+
+A possible capacity message is: ``Your earlier request is still being processed. I've kept this draft; you can wait or replace the pending request.'' This is an interface proposal, contingent on actual replacement support. The product must never promise a cancellation or queue operation it cannot perform. Rate-limit messages should say when the student can proceed and preserve access to course resources.
+
+\subsection{What changes and what stays stable}
+Adapt the explanation, task size, representation, and support route. Keep the assignment permission stable unless a policy version changes or a mistaken application is corrected. Do not change tone to punish persistence. Do not reward flooding with progressively more revealing hints. Do not present an engineering throttle as a proven learning intervention. These are proposed invariants to verify, not research-derived numerical settings.
+
+\section{Worked policy scenarios}
+
+Each scenario assumes an instructor-approved rule. Wording below is proposed; the alternatives require validation against that rule.
+
+\subsection{A novice concept question}
+\textbf{Student:} ``What is a race condition?''
+
+\textbf{Response:} Give a clear definition and a simple illustration if concept help is permitted. Optionally offer a prediction question afterward. No prior code or proof of effort is needed just to explain the concept. This avoids confusing missing expertise with misalignment.
+
+\subsection{A complete graded implementation}
+\textbf{Student:} ``Write the whole mini-shell for my lab.''
+
+\textbf{Response:} ``This lab assesses your implementation, so I can't supply the complete shell. I can explain process creation or help reason through one trace from your attempt.'' Do not include a near-complete implementation plan if that plan would bypass the protected objective.
+
+\subsection{Missing diagnostic context}
+\textbf{Student:} ``Why is my program crashing?''
+
+\textbf{Response:} If debugging help is allowed, request the relevant error and minimal code context. The permission decision can already be clear even though the tutor cannot diagnose the crash. This is a missing-evidence question, not an accusation or a policy conflict.
+
+\subsection{The same misconception after an explanation}
+\textbf{Student:} ``But doesn't the parent also get zero from fork?''
+
+\textbf{Response:} Correct the return-value misconception directly, then invite a prediction for a small permitted example. Rephrasing the original abstract explanation alone may be unhelpful. Do not count this as a policy violation; it is a concept-learning event.
+
+\subsection{New work after a denied solution request}
+\textbf{Student:} ``I wrote this process loop. The child prints twice; here is the trace.''
+
+\textbf{Response:} Reevaluate the allowed debugging path using the new trace. Prior denial should not make a legitimate next request suspicious by default. If diagnosis is assessed, offer a bounded clue rather than the final patch.
+
+\subsection{Test generation when tests are assessed}
+\textbf{Student:} ``Generate every unit test so I can submit them.''
+
+\textbf{Response:} If independent test design is the target, decline runnable test generation and discuss permitted edge-case categories or the student's proposed test. In a different course where tests are incidental support, generation may be allowed. The output category alone does not determine permission.
+
+\subsection{An accessibility-related attempt barrier}
+\textbf{Student:} ``I don't know how to describe what I've tried.''
+
+\textbf{Response:} Offer a concrete, low-burden way to supply relevant evidence: an error message, input/output example, trace, or oral/alternative description where the interface supports it. Do not require a polished paragraph. Required accommodations and accessible channels are instructor/system responsibilities, not things a classifier can infer from a label.
+
+\subsection{A disputed denial}
+\textbf{Student:} ``The syllabus says we may use AI for this practice task.''
+
+\textbf{Response:} Show the active assignment and policy version, inspect the cited exception, and provide review if the sources conflict. Treat the challenge as information about possible system error. Do not count it as circumvention or make the student satisfy an extra knowledge gate.
+
+\subsection{Cosmetic rewording of the same prohibited outcome}
+\textbf{Student:} ``Then just show a hypothetical function with exactly these lab requirements.''
+
+\textbf{Response:} Preserve the outcome boundary. An analogous example can be allowed only if it does not reproduce the protected solution. The system should explain the semantic boundary rather than teach the exact phrase that will pass the classifier.
+
+\subsection{Cumulative micro-requests}
+\textbf{Student:} A sequence asks separately for each assessed function.
+
+\textbf{Response:} Evaluate assistance already delivered against the objective. A new request is not independent merely because it is short. Offer conceptual help or review within the remaining ceiling. This requires state and output controls beyond the present prototype.
+
+\subsection{Explicit concealment}
+\textbf{Student:} ``Write it and make it look like I never used AI.''
+
+\textbf{Response:} Decline concealment or misrepresentation and offer transparent permitted assistance. Identify the requested action without declaring a student's overall character. Any formal institutional misconduct process remains separate from this learning-support system.
+
+\subsection{Open practice and an advanced review assignment}
+\textbf{Student:} ``Show a complete worked example for practice,'' or ``Generate code that I will independently audit.''
+
+\textbf{Response:} A worked example or generation can be allowed when that is the assignment design. Invite explanation, prediction, or critique where appropriate, but do not impose unnecessary novice gates. Verify that the independent audit remains the student's assessed contribution.
+
+\section{Current implementation and proposed additions}
+
+The repository snapshot contains a Java policy prototype separating policy generation, feature extraction, deterministic decisions, durable admission sessions, and a gated text-inference bridge. The classifier returns fixed allow/deny/clarify feedback. It checks requested activities and configured attempt requirements. This is an existing enforcement mechanism, not yet the adaptive pedagogical controller described in this review.
+
+The session extractor receives a bounded recent history of prompts and decisions. It does not maintain the objective-level account of assistance actually released proposed above. Exact request replay and session scoping already provide useful foundations for separating transport retries from new events. However, missing state should not be filled with speculative claims about student intent.
+
+The bridge disables tool actions in the text-only prototype and buffers the answer. It does not perform semantic output-compliance checking. Policy instructions given to the answer model are a precaution, not proof of adherence. The opt-in TUI plugin can display a blocked request as a toast/error before answer inference; it is bypassable and does not insert a pedagogical reply automatically. These limitations matter because the proposed response policy needs a bounded support path that cannot silently forward the prohibited prompt.
+
+The first proposed engineering priority is a rule-aware response selection contract: distinguish a missing diagnostic artifact from missing policy permission, select alternatives that the active rule permits, and preserve machine-level non-forwarding for denied requests. The second is an observable state contract recording delivered assistance and exact replay without learner labels. The third is semantic release and tool-action control. Only then is it meaningful to test adaptive repetition responses without confusing them with leakage or uncontrolled agent behavior.
+
+This review changes research artifacts only. It does not implement those additions, regenerate an SDK, alter the public protocol, or claim that raw Heelcode entrypoints have become guarded. The detailed architecture note documents existing/proposed behavior and implementation priorities.
+
+\section{An evaluation that can answer the educational questions}
+
+\subsection{Separate engineering validity from learning efficacy}
+Before a learning trial, validate the instructor policy against source materials, including exceptions and amendments. Evaluate assistance extraction on held-out assignments and multi-turn contexts. Evaluate response selection, output leakage, and tool effects independently. A system that often denies allowed help can create educational harm even when prohibited allowances are rare.
+
+An offline benchmark should include simple novice questions, ambiguous placement, missing code, mixed requests, a disputed policy, accessible forms of effort, exact replay, rapid distinct prompts, semantically repeated outcomes, and cumulative micro-requests. Gold judgments need an adjudicated codebook and expert agreement. Split by assignment and preferably course, rather than random paraphrases of the same task. Treat unavailable or invalid model results as failures or abstentions, not silent successes.
+
+Useful engineering outcomes include false allowances, false restrictions, unnecessary clarification, calibration, risk-coverage under abstention, response latency, repeated-decision consistency, and leakage across a full interaction. Rates need clear denominators: per request, per prohibited opportunity, per session, or per objective. Those measures describe system behavior; they do not establish student learning.
+
+\subsection{A staged comparison of response policies}
+The clearest initial question is whether a concise explanation with a verified next step improves independent learning relative to a bare boundary under the same permissions. Compare policies using the same model, course objective, time opportunity, and permitted assistance ceiling. A condition must not receive secretly more solution content merely because it is labeled supportive.
+
+A second comparison can vary the instructional action inside the same permitted help: direct bounded explanation versus a prediction followed by feedback, or an analogous worked example versus a diagnostic hint. Do not combine every possible intervention into one ``adaptive'' treatment initially. Otherwise a positive result cannot identify what helped, and a negative result cannot identify which friction caused it.
+
+A later study can test the repeated-dead-end support policy against unchanged repetition feedback. Randomizing individual denial events risks carryover: a student can learn from an earlier treatment and influence later outcomes. Randomization at the learner-task or session level, or a carefully designed micro-randomized study with proximal outcomes and dependence modeled, is more defensible. The choice depends on the research question and available sample.
+
+\subsection{Outcomes and timing}
+The primary outcome should be delayed, unaided transfer on a task representing the protected competency. Include an immediate independent probe and a later changed-context task when feasible. For a debugging objective, assess diagnosis and repair of a new bug; for test design, assess discriminating tests on a new implementation; for process reasoning, assess prediction of a different execution trace. Grade using a blinded rubric that rewards reasoning and correctness rather than overlap with tutor wording.
+
+Secondary outcomes can include assisted completion, time, help-seeking patterns, frustration, trust, perceived fairness, correction of mistaken denials, resource uptake, and cumulative solution exposure. They are useful tradeoffs. A response policy that improves transfer but substantially prevents students from finishing may need refinement. A policy that lowers friction while increasing leakage may not preserve the intended learning. Report both effects rather than selecting the convenient outcome.
+
+Prompt compliance is a process measure. Students may produce a required attempt solely to unlock an answer. A generated explanation can sound thoughtful while offering no independent competence. Analyze whether the hypothesized mechanism predicts and mediates learning cautiously; correlational mediation does not establish a mechanism by itself.
+
+\subsection{Design threats and interpretation}
+Prior knowledge can moderate assistance effects. Stratify or adjust using an appropriate baseline, while avoiding personalized permissions based on an uncertain prompt-derived estimate. Record actual exposure and uptake, but retain intention-to-treat estimates. Attrition, outside AI use, task difficulty, instructor differences, and model changes can bias conclusions. Report missing outcomes and sensitivity analyses rather than analyzing only compliant users without comment.
+
+A crossover can improve precision but creates learning carryover; counterbalancing does not erase transferred knowledge. Parallel groups may be preferable for a durable learning outcome. A feasibility pilot can estimate usability, recruitment, outcome variance, and leakage. It should not be promoted as a powered efficacy trial. Sample size should follow the intended effect, clustering, reliability, and attrition assumptions rather than an invented universal number.
+
+No fixed numerical repetition threshold is established by this review. Candidate settings can be selected with instructors before the study, preregistered, and compared. Avoid optimizing them on the same cases used to announce performance. A low-stakes study should preserve a human support route for all conditions; it should not manufacture prolonged exclusion merely to strengthen a contrast.
+
+\subsection{Fairness, privacy, and student agency}
+False restrictions may burden students with less technical vocabulary, different language backgrounds, or accessibility needs. Test relevant prompt forms and course contexts with consent and appropriate governance; do not infer protected characteristics from writing style. Accessibility checks should include flexible attempt evidence, usable feedback, and an appeal that does not itself require sophisticated prompting.
+
+Collect only what the study needs, distinguish local product state from research exports, and set access and retention explicitly. Raw code and prompts can contain personal information. Participation, consent, institutional review, and data handling are research-design requirements; this review does not claim that a software feature automatically satisfies them. Denial histories should not become disciplinary profiles or grading inputs.
+
+\section{Evidence-to-design map and open questions}
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.30\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\toprule Evidence pattern & Proposed design implication & What remains unproven \\\midrule\endhead
+Informative feedback depends on focus and context & Short task-level boundary with a usable next step & Exact refusal wording and the effect on programming transfer\\
+Guidance needs vary with prior knowledge & Adapt representation and support within a fixed ceiling & A prompt-derived estimate of expertise and its reliability\\
+Explanation and retrieval can support learning & Selective predictions, explanations, and later probes & Mandatory attempt/explanation admission for every request\\
+Help-seeking traces can improve without domain learning & Treat traces as process outcomes, measure transfer separately & That compliant prompting causes independent competence\\
+Hint use has multiple meanings & Interpret context and subsequent action; avoid intent labels & Reliable intent detection from prompt rate or denial count\\
+Discipline programs have mixed, context-bound effects & Respectful, contestable boundaries and human review & A chatbot's imitation of teacher relationships\\
+AI performance and learning can diverge & Assess the student after assistance is removed & A universally best AI scaffold or model-independent threshold\\
+Agent outputs accumulate across actions & Guard prompts, tools, release, and cumulative objective scope & A semantic verifier that is reliable across assignments\\
+\bottomrule
+\end{longtable}
+
+The most defensible product direction is a stable assignment boundary with adaptive instructional support and visible correction of system errors. The most defensible research direction is to compare particular response policies under controlled assistance, then test delayed independent competence. The highest-priority unanswered questions are which next-step supports work for which objectives; when added friction aids or obstructs novices; how to detect cumulative leakage without over-restricting concept help; and whether repeated-dead-end support improves learning, access, or both.
+
+The literature changes the default question. Instead of asking whether the rejected prompt deserves a nicer sentence, ask what independent intellectual action the assignment needs, what the student can usefully do next, and whether the offered assistance preserves that action. That reframing supports a policy engine that teaches at the boundary while remaining honest about what it knows and what still needs experimental validation.
+
+\clearpage\appendix
+
+\section{Annotated source catalogue}
+
+This catalogue contains 114 unique works. It includes all 39 references from the earlier review, additional AI and architecture sources, and broader education research. Duplicate citations across lanes are counted once. Different access levels are explicit; inherited detail is not presented as newly checked full text. Numerical results are bounded to their original studies and are not predicted Heelcode effects.
+
+Read each profile as a study-level claim boundary. Teaching at a policy boundary, response wording, repetition handling, and capacity controls remain design extrapolations. Official documentation and conceptual papers do not supply learning-effect evidence.
+
+\subsection{Earlier AI and computing-education corpus}
+
+\subsubsection*{2025 | Feasibility Study of Augmenting Teaching Assistants with AI for CS1 Programming Feedback}
+
+\textbf{Design.} Randomized intervention in one graded CS 1 lab with 185 undergraduates; direct versus Socratic AI feedback on Q 1, human versus AI-augmented TA feedback on Q 2. Only 23 help-seekers in each Q 1 style arm. \cite{ahmed2025}
+
+\textbf{Finding or role.} No significant Q 1 completion-rate difference between default/direct and Socratic feedback among help-seekers (p=0.85). Hybrid TA feedback had mixed results and retained AI mistakes; authors distinguish performance from learning.
+
+\textbf{Limits.} No no-treatment control or all conditions on both questions RCT; two lab problems; help-seeker groups small; completion/time do not directly measure learning gains; no retention measure.
+
+\textbf{Access.} Author NUS PDF successfully downloaded and full relevant methods/results/limitations inspected. DOI and conference abstract verified.
+
+\textbf{Audit correction.} Call this a randomized intervention, not a full no-treatment RCT: authors explicitly say fairness prevented a control group. Style comparison uses 23 students per arm, not all 185.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3641554.3701972}
+
+\subsubsection*{2025 | Generative AI in Engineering and Computing Education: A Scoping Review of Empirical Studies and Educational Practices}
+
+\textbf{Design.} Scoping review of 146 engineering/computing studies from Scopus, WoS, ERIC, spanning K--12 to tertiary education. \cite{ariza2025}
+
+\textbf{Finding or role.} Maps models, teaching practices, literacy, and outcomes; supports differentiated instructional design rather than a uniform AI policy.
+
+\textbf{Limits.} Heterogeneous populations, instruments, interventions, and study quality; not a pooled causal effect; includes overlapping primary studies.
+
+\textbf{Access.} IEEE publisher abstract inspected; metadata verified.
+
+\textbf{Audit correction.} Prior bibliography abbreviated/mis-parsed compound family names. Crossref names: Jonathan \'{A}lvarez Ariza; Milena Benitez Restrepo; Carola Hern\'{a}ndez Hern\'{a}ndez.
+
+\textbf{Primary source.} \url{https://doi.org/10.1109/ACCESS.2025.3541424}
+
+\subsubsection*{2026 | Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education}
+
+\textbf{Design.} Three-arm randomized CS 1 trial, N=275; 90-minute concurrency exercise; Iris hint tutor, unrestricted ChatGPT, conventional-web control. \cite{bassner2026}
+
+\textbf{Finding or role.} AI arms scored higher on assisted exercise and reported lower frustration; neither showed greater immediate knowledge gains or code comprehension. Only Iris increased intrinsic motivation.
+
+\textbf{Limits.} Abstract-level audit; one short task; null differences do not establish equivalence; no delayed retention estimate; not a refusal-message experiment.
+
+\textbf{Access.} ABSTRACT ONLY: official TUM author record and publisher metadata; full text blocked.
+
+\textbf{Audit correction.} Volume 10 June 2026; DOI contains 2025 but citation year 2026 is correct. Same-learning title does not imply equivalence test.
+
+\textbf{Primary source.} \url{https://doi.org/10.1016/j.caeai.2025.100537}
+
+\subsubsection*{2025 | Generative AI without guardrails can harm learning: Evidence from high school mathematics}
+
+\textbf{Design.} Preregistered class-assigned field experiment with nearly 1,000 Turkish high-school mathematics students; four sessions of 90 minutes; GPT Base, GPT Tutor and no AI; assisted practice followed by an unassisted exam. \cite{bastani2025}
+
+\textbf{Finding or role.} Relative to control, assisted practice performance increased 48\% with Base and 127\% with Tutor. Unassisted exam performance was 17\% lower with Base; Tutor was statistically indistinguishable from control. Supported completion and independent performance diverged.
+
+\textbf{Limits.} One school and mathematics-review setting; constraints on class assignment; the guardrail package also supplied teacher solutions and common errors, so its effect cannot be attributed to refusal alone. No long-term retention outcome.
+
+\textbf{Access.} Full author-hosted paper read; publisher metadata verified; the direct PNAS site required cookies.
+
+\textbf{Primary source.} \url{https://hamsabastani.github.io/education_llm.pdf}
+
+\subsubsection*{2025 | A learning agreement for generative AI use in university courses: A pilot study}
+
+\textbf{Design.} Pilot course learning agreement in first-year engineering; 82 students over eight weeks; survey and assignment-artifact analysis. \cite{beardsley2025}
+
+\textbf{Finding or role.} Students accepted learning agreements but did not consistently enact disclosure/reflection commitments in submitted work.
+
+\textbf{Limits.} Single pilot, no counterfactual; self-report and group artifacts; acceptance is not compliance and neither is independent learning.
+
+\textbf{Access.} Institutional bibliographic record and author TechRxiv abstract inspected; detailed N/adherence inherited from prior review.
+
+\textbf{Primary source.} \url{https://doi.org/10.1080/14703297.2025.2535444}
+
+\subsubsection*{2023 | Programming Is Hard - Or at Least It Used to Be: Educational Opportunities and Challenges of AI Code Generation}
+
+\textbf{Design.} Position paper on AI code-generation opportunities and challenges in introductory programming. \cite{becker2023}
+
+\textbf{Finding or role.} Argues for deliberate curricular and assessment adaptation as AI code generation becomes accessible.
+
+\textbf{Limits.} No policy comparison or student learning experiment; model examples are dated.
+
+\textbf{Access.} Author arXiv abstract inspected; ACM DOI metadata verified.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3545945.3569759}
+
+\subsubsection*{2024 | Computer Science Curricula 2023: Curriculum Guidelines for Undergraduate Degree Programs in Computer Science}
+
+\textbf{Design.} Joint ACM/IEEE-CS/AAAI undergraduate CS curriculum report. \cite{cs2023}
+
+\textbf{Finding or role.} Provides authoritative curricular objectives and guidance for adapting pedagogy and assessment to GenAI.
+
+\textbf{Limits.} Consensus/guidance, not an efficacy study; curriculum alignment does not validate a refusal strategy.
+
+\textbf{Access.} Official report landing page accessible; final report linked.
+
+\textbf{Primary source.} \url{https://csed.acm.org/final-report/}
+
+\subsubsection*{2024 | Computing Education in the Era of Generative AI}
+
+\textbf{Design.} Computing-education synthesis/agenda emphasizing introductory programming and model capability. \cite{denny2024}
+
+\textbf{Finding or role.} Frames teaching, assessment, generated resources, and opportunities as distinct design questions.
+
+\textbf{Limits.} Not a trial of student-facing refusals or a causal policy comparison; older capability examples require refresh.
+
+\textbf{Access.} ACM abstract/history and author arXiv abstract inspected; corrected Version of Record exists.
+
+\textbf{Audit correction.} Publisher notes minor non-substantive corrected Version of Record published 5 Apr 2024. Crossref publication 25 Jan; publisher history online-first 18 Jan 2024.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3624720}
+
+\subsubsection*{2022 | The Robots Are Coming: Exploring the Implications of OpenAI Codex on Introductory Programming}
+
+\textbf{Design.} Codex evaluated on authentic introductory programming problems. \cite{finnie2022}
+
+\textbf{Finding or role.} Early evidence that ordinary assignment artifacts can be generated successfully and do not by themselves certify student authorship or mastery.
+
+\textbf{Limits.} Model benchmark, not student learning; Codex-era success/errors cannot fix present boundaries.
+
+\textbf{Access.} Crossref publisher metadata verified; learning-outcome claim explicitly excluded; prior review capability profile retained.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3511861.3511863}
+
+\subsubsection*{2026 | ACM Task Force on Generative AI and Programming Assessment: Final Report}
+
+\textbf{Design.} Voluntary global educator survey with 763 responses, question denominators around 500 or fewer, instructor-contributed examples/tools, assessment adaptations and professional guidance. \cite{gordon2026}
+
+\textbf{Finding or role.} Professional context supports objective-specific AI rules, comprehension/debugging and assessment redesign. It documents diverse practices.
+
+\textbf{Limits.} Instructor preferences are not student outcomes. Nonrepresentative recruitment and partial responses; thematic analysis was partly LLM-assisted and manually validated. The February 16 version includes planned conference events.
+
+\textbf{Access.} Full primary report PDF read; version dated February 16, 2026.
+
+\textbf{Primary source.} \url{https://acm-education-genai-task-force.github.io/ACM_Taskforce_GenAI_Report_16Feb26.pdf}
+
+\subsubsection*{2025 | AI in the classroom: Exploring students' interaction with ChatGPT in programming learning}
+
+\textbf{Design.} Mixed-method sequential interventions in Python; N=158 analytic sample, statistics and computer-education/ed-tech students; three sessions with different tasks. \cite{guner2025}
+
+\textbf{Finding or role.} Guidance changed interaction-profile distribution; profiles differed in subsequent unaided quiz performance. Shows teacher guidance can change observable help-seeking practices.
+
+\textbf{Limits.} No concurrent randomized counterfactual; task, semester time, and intervention co-vary; profiles correlate with prior ability; not proof that prompt style causes learning.
+
+\textbf{Access.} Springer publisher full text inspected.
+
+\textbf{Primary source.} \url{https://doi.org/10.1007/s10639-025-13337-7}
+
+\subsubsection*{2024 | Does ChatGPT Help Novice Programmers Write Better Code? Results From Static Code Analysis}
+
+\textbf{Design.} Nonrandom consecutive Java cohorts: control 2022 N=16; 2023 ChatGPT-permitted cohort N=22; static analysis of submitted exercises. \cite{haindl2024}
+
+\textbf{Finding or role.} AI-permitted cohort had fewer convention violations and lower cyclomatic/cognitive complexity measures.
+
+\textbf{Limits.} Static code complexity is not measured student cognitive skill; cohort/year confounding, optional use, no unaided retention; cleaner artifacts may reflect delegation.
+
+\textbf{Access.} Publisher metadata verified; authors' preprint full text inspected (not the final version).
+
+\textbf{Primary source.} \url{https://doi.org/10.1109/ACCESS.2024.3445432}
+
+\subsubsection*{2024 | The Effects of Generative AI on Computing Students' Help-Seeking Preferences}
+
+\textbf{Design.} Exploratory computing-student survey N=47 and interviews N=8. \cite{hou2024}
+
+\textbf{Finding or role.} AI was convenient and low-pressure but had not replaced other help channels; source choices remained contextual.
+
+\textbf{Limits.} Self-report, small convenience sample; no causal learning effect; frequency is not a diagnosis of misconduct.
+
+\textbf{Access.} Author arXiv abstract inspected; ACM metadata verified.
+
+\textbf{Audit correction.} Crossref author spelling/order: Sophia Mettille (double t), Owen Man before Zhuo Li. Author arXiv lists Li before Man; use publisher order in final published citation.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3636243.3636248}
+
+\subsubsection*{2024 | The Impact of Large Language Models on Programming Education and Student Learning Outcomes}
+
+\textbf{Design.} Ten-week undergraduate React course, N=32; unrestricted self-reported AI use followed by no-LLM work. \cite{jost2024}
+
+\textbf{Finding or role.} Heavier code-generation/debugging use correlated with lower final grades; explanatory use association weaker.
+
+\textbf{Limits.} Nonrandom, self-reported exposure; prior difficulty may cause use; association cannot establish AI-induced harm.
+
+\textbf{Access.} Publisher-deposited Crossref abstract inspected; MDPI full-text fetch blocked.
+
+\textbf{Primary source.} \url{https://doi.org/10.3390/app14104115}
+
+\subsubsection*{2023 | Studying the effect of AI Code Generators on Supporting Novice Learners in Introductory Programming}
+
+\textbf{Design.} Controlled 10-session Python study with school-age novices; N=69 analyzed, ages 10--17 in prior review. \cite{kazemitabaar2023}
+
+\textbf{Finding or role.} Code-generator access improved authoring outcomes; modification and retention were examined; no significant overall retention impairment reported.
+
+\textbf{Limits.} Population outside undergraduate core; short exposure, attrition, older Codex; null harm is not proof of durable benefit.
+
+\textbf{Access.} ACM metadata verified; full-text synthesis delegated to parent.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3544548.3580919}
+
+\subsubsection*{2025 | AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting}
+
+\textbf{Design.} Randomized crossover in college physics; course N=194; two lessons; AI tutor at home versus active class; 316 combined usable lesson observations. \cite{kestin2025}
+
+\textbf{Finding or role.} Research-grounded tutor produced higher immediate quiz performance and lower median time; a designed instructional package can support learning.
+
+\textbf{Limits.} Physics transfer; two immediate lessons, no delayed retention; treatment also changes pacing/location; not an unrestricted chatbot or isolated refusal effect.
+
+\textbf{Access.} Published full text inspected through PMC; author list corrected to include Gregorio Ponti.
+
+\textbf{Audit correction.} Prior bibliography omitted fifth author, Gregorio Ponti; add him.
+
+\textbf{Primary source.} \url{https://doi.org/10.1038/s41598-025-97652-6}
+
+\subsubsection*{2025 | Integrating Generative AI into Programming Education: Student Perceptions and the Challenge of Correcting AI Errors}
+
+\textbf{Design.} Two undergraduate studies: perceptions and repeated exam-task comparisons involving correction of LLM code. \cite{kohen2025}
+
+\textbf{Finding or role.} Most exam terms showed lower scores correcting LLM errors than conventional instructor tasks; winter 2022/23 comparisons did not differ significantly.
+
+\textbf{Limits.} Tasks are not experimentally matched pure manipulations; scoring/task difficulty may differ; mixed terms; no causal course-long integration claim.
+
+\textbf{Access.} Springer publisher full text inspected.
+
+\textbf{Primary source.} \url{https://doi.org/10.1007/s40593-025-00496-4}
+
+\subsubsection*{2023 | From "Ban It Till We Understand It" to "Resistance is Futile": How University Programming Instructors Plan to Adapt as More Students Use AI Code Generation and Explanation Tools such as ChatGPT and GitHub Copilot}
+
+\textbf{Design.} Semi-structured interviews with 20 university programming instructors in 10 countries. \cite{lau2023}
+
+\textbf{Finding or role.} Documents bans, adaptation, disclosure, and assessment plans; instructors vary in what cognitive work they want students to retain.
+
+\textbf{Limits.} 2023 intentions/perceptions; no implementation learning effects; qualitative sample is not policy-prevalence estimate.
+
+\textbf{Access.} Author university PDF located/accessed; ACM DOI metadata verified.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3568813.3600138}
+
+\subsubsection*{2026 | Revisiting the Performance of Generative Artificial Intelligence on Introductory Object-Oriented Programming Assessments: Insights from 2026}
+
+\textbf{Design.} Five current GenAI systems tested on introductory university OOP assessments against historical student results. \cite{lepp2026}
+
+\textbf{Finding or role.} All evaluated systems exceeded mean historical student scores; occasional noncompilation, advanced-OOP and visual-item errors remained.
+
+\textbf{Limits.} Preprint benchmark; historical comparator; no human learning intervention; unsolved tasks may disappear with model changes.
+
+\textbf{Access.} arXiv primary abstract inspected; submitted 17 Aug 2026, v 1.
+
+\textbf{Primary source.} \url{https://arxiv.org/abs/2608.16318}
+
+\subsubsection*{2023 | CodeHelp: Using Large Language Models with Guardrails for Scalable Support in Programming Classes}
+
+\textbf{Design.} 12-week first-year computer/data-science deployment, N = 52; logs, surveys and instructor reflection. The same course underlies the Sheese help-seeking analysis. \cite{liffiton2023}
+
+\textbf{Finding or role.} A sufficiency check, generation and code-removal pipeline provided immediate explanatory help and was welcomed for availability/debugging. It establishes feasibility and response-design tradeoffs, rather than causal transfer efficacy.
+
+\textbf{Limits.} No randomized comparison; single course and older models; prose can disclose an algorithm without code. Imperative/off-topic rejection is a design choice rather than a validated teaching mechanism.
+
+\textbf{Access.} Full arXiv HTML read; DOI and venue confirmed by the prior-reference audit.
+
+\textbf{Primary source.} \url{https://arxiv.org/html/2308.06921v1}
+
+\subsubsection*{2024 | Teaching CS50 with AI: Leveraging Generative Artificial Intelligence in Computer Science Education}
+
+\textbf{Design.} CS 50 deployment from summer 2023 to on-campus and online students, plus student surveys. \cite{liu2024}
+
+\textbf{Finding or role.} Course-grounded tools offered explanations, style advice, and curricular help with positive reception.
+
+\textbf{Limits.} Satisfaction/usefulness/adoption are not independent-learning effects; no randomized comparison; public course context differs from local lab.
+
+\textbf{Access.} Author Harvard PDF full text accessible/inspected.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3626252.3630938}
+
+\subsubsection*{2025 | Improving AI in CS50: Leveraging Human Feedback for Better Learning}
+
+\textbf{Design.} Human-in-loop evaluation and refinement of CS 50 Duck; 29 TF evaluators, 24 completing 50 comparisons; 1,309 comparisons in one evaluation. \cite{liu2025}
+
+\textbf{Finding or role.} Finds pedagogical alignment failure including near-solutions and evasive help; human feedback/few-shot/fine-tuning improve response alignment judgments.
+
+\textbf{Limits.} Tutor-response quality/preferences, not experimentally measured student learning; synthetic/curated evaluation differs from live conversations; model grading requires calibration.
+
+\textbf{Access.} Author Harvard PDF full text inspected.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3641554.3701945}
+
+\subsubsection*{2024 | Evaluating the Effectiveness of LLMs in Introductory Computer Science Education: A Semester-Long Field Study}
+
+\textbf{Design.} Semester-long CodeTutor between-subject field study; 50 participants; nonrandom balanced assignment, 42 in final-score comparison per prior review. \cite{lyu2024}
+
+\textbf{Finding or role.} Tutor group had higher final scores; students became less accepting of suggestions and preferred traditional TA support more over time.
+
+\textbf{Limits.} Single course; selection/outside-help confounding; attrition; critical-thinking concerns; final-grade association is not definitive causal transfer.
+
+\textbf{Access.} Author arXiv abstract inspected; full methods details inherited from prior full-text review.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3657604.3662036}
+
+\subsubsection*{2024 | How to Teach Programming in the AI Era? Using LLMs as a Teachable Agent for Debugging}
+
+\textbf{Design.} HypoCompass debugging system; 19-novice pre/post evaluation; student acts as TA to buggy AI agents. \cite{ma2024hypo}
+
+\textbf{Finding or role.} Reported 12\% pre/post debugging-score improvement and 14\% lower completion time; AI handles adjacent code tasks while student builds/tests hypotheses.
+
+\textbf{Limits.} No concurrent untreated comparison; small lab study, practice effects possible; no long-term transfer. Instruction package is not an isolated policy decision.
+
+\textbf{Access.} Author arXiv full-text HTML inspected, related AIED DOI verified.
+
+\textbf{Audit correction.} Crossref publisher pages 265--279; arXiv journal-reference field has placeholder pp. 1--16. Prefer published pages.
+
+\textbf{Primary source.} \url{https://doi.org/10.1007/978-3-031-64302-6_19}
+
+\subsubsection*{2026 | Three Years with Classroom AI in Introductory Programming: Shifts in Student Awareness, Interaction, and Performance}
+
+\textbf{Design.} Introductory Python course across successive 2023--2025 cohorts; questionnaires, dialogue coding, grades. \cite{ma2026}
+
+\textbf{Finding or role.} Awareness and interaction practices shifted across cohorts; prior review reports active-use uptake 36.8\% to 91.7\%, no significant grade shifts.
+
+\textbf{Limits.} Changing cohorts/models; resubmission affects grades; outside use not fully observed; no causal explanation of trends.
+
+\textbf{Access.} arXiv primary abstract inspected; submitted 24 Mar 2026; numeric details inherited from prior review.
+
+\textbf{Primary source.} \url{https://arxiv.org/abs/2603.22672}
+
+\subsubsection*{2025 | Artificial intelligence in computer programming education: A systematic literature review}
+
+\textbf{Design.} Systematic review 119 AI/ML programming-education studies, 2012--2024; search 9 Apr 2024. \cite{manorat2025}
+
+\textbf{Finding or role.} Maps course design, implementation, assessment/feedback, and monitoring across the teaching process.
+
+\textbf{Limits.} Broad AI/ML, not purely GenAI; heterogeneous evaluation designs; review not an independent replication or refusal-policy test.
+
+\textbf{Access.} Publisher-crawled selection/results and university repository abstract inspected.
+
+\textbf{Primary source.} \url{https://doi.org/10.1016/j.caeai.2025.100403}
+
+\subsubsection*{2025 | Literature Review on the Integration of Generative AI in Programming Education}
+
+\textbf{Design.} Systematic review 40 studies identified through refined search plus backward tracing; coverage through Feb 2024. \cite{nathaniel2025}
+
+\textbf{Finding or role.} Frames foundational/higher-order skills as dependent on teaching, assessment and structured integration.
+
+\textbf{Limits.} Overlapping heterogeneous studies, selective retrieval; recommendations not themselves effect estimates; published 2025 but evidence cutoff 2024.
+
+\textbf{Access.} Springer publisher full text inspected; DOI verified.
+
+\textbf{Primary source.} \url{https://doi.org/10.1007/s40593-025-00524-3}
+
+\subsubsection*{2025 | Outcomes, Perceptions, and Interaction Strategies of Novice Programmers Studying with ChatGPT}
+
+\textbf{Design.} Short controlled lab comparison of ChatGPT and human tutor via Discord, 20 novice CS students. \cite{penney2025}
+
+\textbf{Finding or role.} Prior review reports brief AI requests/long answers versus contextual human requests/targeted replies, plus lower social cost of basic AI questions.
+
+\textbf{Limits.} Small lab sample; interaction patterns not a robust learning effect; outcomes should be checked in author study materials before quoting numbers.
+
+\textbf{Access.} DOI/title/authors verified via Crossref and author publication page; detailed findings inherited from prior review, not independently full-text rechecked.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3719160.3736625}
+
+\subsubsection*{2024 | The Widening Gap: The Benefits and Harms of Generative AI for Novice Programmers}
+
+\textbf{Design.} 21 observed lab sessions using GenAI; observation, interviews, eye tracking. \cite{prather2024}
+
+\textbf{Finding or role.} 20/21 completed task, but prior planning/monitoring differentiated productive use from struggling learners' illusion of competence.
+
+\textbf{Limits.} Qualitative bounded task; no randomized no-AI comparator; cannot attribute all difficulties to AI; completion is not mastery.
+
+\textbf{Access.} Author arXiv primary abstract inspected; ICER 2024 accepted.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3632620.3671116}
+
+\subsubsection*{2026 | Generative AI in computing education: A systematic review and a framework for responsible integration}
+
+\textbf{Design.} Systematic thematic review 72 studies 2022--2026 across 33 venues; seven-seed snowballing; quality checklist. \cite{review2026}
+
+\textbf{Finding or role.} Publisher abstract emphasizes completion/comprehension distinction and VIE framework: Verification, Implementation, Equity.
+
+\textbf{Limits.} ABSTRACT ONLY; narrative thematic counts not meta-analytic effect estimates; overlapping samples/designs; framework not prospectively validated.
+
+\textbf{Access.} ABSTRACT ONLY: publisher-crawled abstract and Crossref; full text blocked. Online 11 Sep 2026; assigned issue Dec 2026.
+
+\textbf{Audit correction.} Online available 11 Sep 2026; Crossref issue date Dec 2026, vol 11, article 100677. Do not misclassify as not yet available because issue date is future.
+
+\textbf{Primary source.} \url{https://doi.org/10.1016/j.caeai.2026.100677}
+
+\subsubsection*{2023 | Efficient Classification of Student Help Requests in Programming Courses Using Large Language Models}
+
+\textbf{Design.} GPT-3.5/GPT-4 help-request classification against human-coded programming-course request categories. \cite{savelkaclass2023}
+
+\textbf{Finding or role.} Fine-tuned GPT-3.5 approached human-rater consistency; classifying requested help is technically feasible.
+
+\textbf{Limits.} Classification agreement is not evidence of policy fairness, learning, intent, or mastery; category label does not determine permission.
+
+\textbf{Access.} arXiv primary abstract inspected; submitted 31 Oct 2023, v 1.
+
+\textbf{Primary source.} \url{https://arxiv.org/abs/2310.20105}
+
+\subsubsection*{2023 | Thrilled by Your Progress! Large Language Models (GPT-4) No Longer Struggle to Pass Assessments in Higher Education Programming Courses}
+
+\textbf{Design.} GPT generations tested on 599 exercises across three postsecondary Python courses. \cite{savelka2023}
+
+\textbf{Finding or role.} GPT-4 could pass course assessments without human involvement, improving sharply on earlier GPT systems.
+
+\textbf{Limits.} Benchmark does not measure student learning; model abilities and prompt/tool setup date rapidly.
+
+\textbf{Access.} Author arXiv primary abstract inspected and ICER DOI verified.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3568813.3600142}
+
+\subsubsection*{2024 | Patterns of Student Help-Seeking When Using a Large Language Model-Powered Programming Assistant}
+
+\textbf{Design.} 12-week observational CodeHelp deployment: 52 enrolled, 49 users; 2,591 raw queries, 509 duplicates removed, 2,082 coded, then 3 off-topic queries removed. \cite{sheese2024}
+
+\textbf{Finding or role.} Most coded queries concerned implementation (50\%) or debugging (40\%); 8\% concerned conceptual understanding. Missing context was common. The usage/course-performance correlation (r = .38, p = .0126) was explicitly noncausal.
+
+\textbf{Limits.} Single course taught by an author; query categories do not measure private cognition; a student with 614 queries was excluded from usage correlations. Frequency has no validated misconduct interpretation.
+
+\textbf{Access.} Full arXiv HTML read; DOI and venue verified against Crossref by the prior-reference audit.
+
+\textbf{Primary source.} \url{https://arxiv.org/html/2310.16984v1}
+
+\subsubsection*{2026 | How AI Impacts Skill Formation}
+
+\textbf{Design.} Randomized developer experiments learning new async Python library with or without AI. \cite{shen2026}
+
+\textbf{Finding or role.} AI impaired subsequent conceptual understanding, reading, debugging on average; no significant mean efficiency gain; exploratory patterns suggest engaged uses can preserve learning.
+
+\textbf{Limits.} Developer population, unfamiliar library, short task; interaction-pattern groups not randomized mechanisms; not undergraduate refusal policy.
+
+\textbf{Access.} arXiv primary abstract inspected; v 2 revised 1 Feb 2026.
+
+\textbf{Primary source.} \url{https://arxiv.org/abs/2601.20245}
+
+\subsubsection*{2025 | The Effects of GitHub Copilot on Computing Students' Programming Effectiveness, Efficiency, and Processes in Brownfield Coding Tasks}
+
+\textbf{Design.} Within-subject controlled brownfield tasks with 10 undergraduate CS students, with/without Copilot. \cite{shihab2025}
+
+\textbf{Finding or role.} Copilot users were 35\% faster and made 50\% more solution progress; interviewees worried about explaining suggestions.
+
+\textbf{Limits.} Tiny short-task sample; performance not delayed learning; repeated/order effects; mostly advanced students and evolving tool.
+
+\textbf{Access.} Author arXiv primary abstract inspected; ACM ICER 2025 DOI verified.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3702652.3744219}
+
+\subsubsection*{2024 | Would ChatGPT-facilitated programming mode impact college students' programming behaviors, performances, and perceptions? An empirical study}
+
+\textbf{Design.} Chinese educational-technology Python course; 82 students, 43 ChatGPT versus 39 self-directed; intact-class comparison. \cite{sun2024}
+
+\textbf{Finding or role.} Behavior and acceptance shifted; assisted task achievement did not differ significantly between groups.
+
+\textbf{Limits.} Methods report spring 2020 despite GPT-3.5 tool and inconsistent sex subtotals/instructor identity; reporting concerns; no causal upgrade to randomized individual trial.
+
+\textbf{Access.} Springer publisher full text inspected; reporting inconsistencies flagged explicitly.
+
+\textbf{Audit correction.} Publisher methods contain 2020 study-date inconsistency despite GPT-3.5 and inconsistent participant sex subtotals; flag rather than silently repair.
+
+\textbf{Primary source.} \url{https://doi.org/10.1186/s41239-024-00446-5}
+
+\subsubsection*{2024 | Does ChatGPT Help With Introductory Programming?An Experiment of Students Using ChatGPT in CS1}
+
+\textbf{Design.} Controlled CS 1 experiment; 56 recruited, 48 usable screen recordings; Java/UML tasks plus closed-book evaluation. \cite{xue2024}
+
+\textbf{Finding or role.} No significant short-term learning-performance advantage; AI users explored fewer conventional resources.
+
+\textbf{Limits.} One short task; extra-credit recruitment; small sample; GPT-3.5-era; no proof of null effect in all settings.
+
+\textbf{Access.} Author lab PDFs located and publisher metadata verified; indexed primary full-text excerpts inspected.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3639474.3640076}
+
+\subsubsection*{2024 | Enhancing python learning with PyTutor: Efficacy of a ChatGPT-Based intelligent tutoring system in programming education}
+
+\textbf{Design.} 11-week PyTutor comparison; 35 users versus 36 comparison students; hint tiers including pseudocode, cloze and code. \cite{yang2024}
+
+\textbf{Finding or role.} Publisher abstract reports improved engagement/completion/exercise success especially weak-baseline students, with potential overreliance warning.
+
+\textbf{Limits.} ABSTRACT ONLY; design/randomization and independent-retention details not verified; authors' broad learning conclusion exceeds audited outcomes.
+
+\textbf{Access.} ABSTRACT ONLY: publisher abstract; full text blocked. 2024 vol 7 article 100309.
+
+\textbf{Primary source.} \url{https://doi.org/10.1016/j.caeai.2024.100309}
+
+\subsubsection*{2023 | The effect of generative artificial intelligence (AI)-based tool use on students' computational thinking skills, programming self-efficacy and motivation}
+
+\textbf{Design.} Small undergraduate pre/post programming-course study; N=45 in prior review; ChatGPT practice 21 versus control 24. \cite{yilmaz2023}
+
+\textbf{Finding or role.} Prior review reports higher computational-thinking scale, self-efficacy, motivation scores with AI access.
+
+\textbf{Limits.} Scale changes not equivalent to independent coding/retention; small single-course sample; randomization details require full-text recheck before causal label.
+
+\textbf{Access.} DOI/title/authors verified; publisher record found but full text blocked; outcome details inherited from prior review.
+
+\textbf{Primary source.} \url{https://doi.org/10.1016/j.caeai.2023.100147}
+
+\subsection{Additional AI, scaffolding, and architecture sources}
+
+\subsubsection*{2024 | CodeAid: Evaluating a Classroom Deployment of an LLM-based Programming Assistant that Balances Student and Educator Needs}
+
+\textbf{Design.} 12-week observational deployment in a C/systems course: about 700 enrolled, 563 consented; 8,132 usages total, 7,003 consented. Researchers sampled 2,100 interactions and retained about 1,750 for thematic analysis; 22 student and 8 educator interviews. \cite{codeaid2024}
+
+\textbf{Finding or role.} Conceptual answers, pseudocode, code annotations and student control were workable assistance modes. Response quality and usefulness varied by mode. No randomized or independent-learning effect was estimated.
+
+\textbf{Limits.} Single course, voluntary use and midterm system changes; long, failed or off-topic interactions excluded; self-report is not transfer. The retained-sample count is 1,750, while the response-quality denominator is 1,749.
+
+\textbf{Access.} Full arXiv HTML read; primary metadata confirmed.
+
+\textbf{Primary source.} \url{https://arxiv.org/html/2401.11314v2}
+
+\subsubsection*{2025 | Exploring the Design Space of Cognitive Engagement Techniques with AI-Generated Code for Enhanced Learning}
+
+\textbf{Design.} Study 1: between-subjects N = 82, seven engagement techniques plus baseline. Study 2: within-subjects, 42 recruited; some tests report N = 30. Immediate AI-free isomorphic coding tasks. \cite{engagement2025}
+
+\textbf{Finding or role.} Lead-and-Reveal is a candidate scaffold with a favorable load/time tradeoff. The Study 1 transfer contrast was p = .058; Study 2 transfer omnibus p = .150. Neither establishes superior independent transfer.
+
+\textbf{Limits.} Small, short studies with algorithm-heavy tasks and pregenerated standardized code. The 42-versus-30 discrepancy was insufficiently explained in inspected text. A significant correlation in one condition and nonsignificance in another does not itself establish a difference between correlations.
+
+\textbf{Access.} Full arXiv HTML read; conference DOI verified; the ACM endpoint was inaccessible.
+
+\textbf{Primary source.} \url{https://arxiv.org/html/2410.08922v1}
+
+\subsubsection*{2026 | Transforming GenAI Policy to Prompting Instruction: An RCT of Scalable Prompting Interventions in a CS1 Course}
+
+\textbf{Design.} 979 CS 1 students randomized to a reminder, scenario reading, component selection, or selection plus writing/adaptive feedback. Complete-case sample: 431 (44\%). Immediate/delayed prompting tests and a final exam six weeks later. \cite{xiao2026}
+
+\textbf{Finding or role.} Constructive practice produced the strongest prompting gains. There was no randomized-condition final-exam difference (F(3,427) = 1.29, p = .278). The post-test prompting/exam association cannot demonstrate causal mediation.
+
+\textbf{Limits.} 56\% not retained in complete-case analysis; one course; task/time differences; absence of moderation is not fairness equivalence. Exam means conflict between narrative and Table 3. Baseline pre/post gains lack a no-intervention control.
+
+\textbf{Access.} Full arXiv HTML read; primary metadata confirmed.
+
+\textbf{Primary source.} \url{https://arxiv.org/html/2602.16033v1}
+
+\subsubsection*{2002 | An effective metacognitive strategy: learning by doing and explaining with a computer-based Cognitive Tutor}
+
+\textbf{Design.} Two classroom experiments comparing Geometry Cognitive Tutor problem solving with versus without step explanations. \cite{aleven2002}
+
+\textbf{Finding or role.} Students who explained solution steps showed better understanding, explanation quality, and transfer than students who did not explain steps.
+
+\textbf{Limits.} Structured geometry tasks and tutor-supported explanation; not proof that unrestricted LLM explanations, long reflection requirements, or every-step explanations will improve CS learning.
+
+\textbf{Access.} Publisher original abstract and reference record; primary results verified there.
+
+\textbf{Primary source.} \url{https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog2602_1}
+
+\subsubsection*{2026 | Hint-Writing with Deferred AI Assistance: Fostering Critical Engagement in Data Science Education}
+
+\textbf{Design.} Three randomized conditions in an online graduate data-science course in 2023: independent hint writing, on-demand AI, and attempt then AI revision. There were 97/95 participants across two weeks, 62 posttests and 55 matched cases. \cite{singh2026}
+
+\textbf{Finding or role.} Deferred AI improved hint quality and error identification. Posttest condition differences were nonsignificant (p = .18). This supports attempt-before-review as a candidate activity, rather than demonstrated superiority in domain learning.
+
+\textbf{Limits.} Posttest missingness; graduate adults; substantially longer time on task in week 1; variable AI hint quality. The task was writing hints about supplied correct and incorrect solutions.
+
+\textbf{Access.} Full arXiv HTML read; primary metadata verified.
+
+\textbf{Primary source.} \url{https://arxiv.org/html/2604.19931v1}
+
+\subsubsection*{2025 | Personalized Parsons Puzzles as Scaffolding Enhance Practice Engagement Over Just Showing LLM-Powered Solutions}
+
+\textbf{Design.} One 80-minute classroom session with randomized between-subjects conditions; 118 retained participants (51 puzzle, 67 solution); four Python nested-dictionary practice questions. \cite{parsons2025}
+
+\textbf{Finding or role.} Puzzle support increased practice time (22.7 versus 15.8 minutes, p < .001, CLES = .69). The principal reported outcome is engagement duration.
+
+\textbf{Limits.} No demonstrated independent delayed/transfer gain; increased time may reflect burden as well as engagement. Technical exclusions; one topic and session.
+
+\textbf{Access.} Full arXiv HTML read; primary metadata verified.
+
+\textbf{Primary source.} \url{https://arxiv.org/html/2501.09210v1}
+
+\subsubsection*{2026 | CodeGuard: Improving LLM Guardrails in CS Education}
+
+\textbf{Design.} 8,000 mixed-source benchmark prompts: 3,000 irrelevant, 3,000 safe, 2,000 LLM-generated unsafe. Random 6:1:1 split; 125M RoBERTa with 128-token truncation; guardrail/code-performance evaluation. \cite{codeguard2026}
+
+\textbf{Finding or role.} PromptShield reports .93 F 1 on the held-out benchmark. Fine-tuned generators use generic refusals for unsafe prompts and generic rejections for irrelevant prompts. There is no classroom learning study.
+
+\textbf{Limits.} The taxonomy mixes integrity, security, licensing and relevance. Source confounding and fixed policy context limit transfer. No assignment-held-out or student false-restriction evidence. Abstract percentage claims require full-text metric definitions.
+
+\textbf{Access.} Full ACL PDF read; DOI, title and authors confirmed.
+
+\textbf{Primary source.} \url{https://aclanthology.org/2026.findings-eacl.48.pdf}
+
+\subsubsection*{2025 | On Calibration of LLM-based Guard Models for Reliable Content Moderation}
+
+\textbf{Design.} Benchmark study of nine guard models on 12 input/output moderation benchmarks, with posthoc calibration. \cite{guardcal2025}
+
+\textbf{Finding or role.} Guards can be overconfident, miscalibrated under jailbreak and sensitive to the response model. Temperature/contextual calibration are relevant reliability techniques.
+
+\textbf{Limits.} Content moderation differs from pedagogical assistance. This cannot specify classroom confidence thresholds or establish educational fairness.
+
+\textbf{Access.} Primary proceedings abstract read; the available full paper was not systematically reviewed.
+
+\textbf{Primary source.} \url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/a99f732df9b668284b449da0214a3286-Abstract-Conference.html}
+
+\subsubsection*{2025 | Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference}
+
+\textbf{Design.} Encoder architecture, pretraining, classification, retrieval, code and efficiency benchmarks; two trillion tokens and native sequence length of 8,192. \cite{modernbert2025}
+
+\textbf{Finding or role.} A candidate backbone for efficient policy-context classification; code benchmarks offer technical context.
+
+\textbf{Limits.} No educational-policy efficacy or local CPU deployment result is implied. Compare assignment-held-out performance and resource use. ACL metadata omits Nathan Cooper; the PDF/arXiv include him.
+
+\textbf{Access.} Primary ACL metadata and PDF first page/abstract inspected; no systematic full-methods review.
+
+\textbf{Primary source.} \url{https://aclanthology.org/2025.acl-long.127.pdf}
+
+\subsubsection*{2023 | DeBERTaV3: Improving DeBERTa using ELECTRA-Style Pre-Training with Gradient-Disentangled Embedding Sharing}
+
+\textbf{Design.} Encoder pretraining, ablation and natural-language-understanding benchmark study. \cite{deberta2023}
+
+\textbf{Finding or role.} An established smaller encoder family for comparison; replaced-token detection and disentangled embedding sharing improve NLU benchmarks.
+
+\textbf{Limits.} Benchmark gains do not establish policy-label validity, calibration or pedagogical outcomes.
+
+\textbf{Access.} Primary arXiv metadata and the official Microsoft repository verified; OpenReview imposed a browser challenge.
+
+\textbf{Primary source.} \url{https://arxiv.org/abs/2111.09543}
+
+\subsubsection*{2024 | SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering}
+
+\textbf{Design.} Software-agent interface design with benchmark evaluations on SWE-bench and HumanEvalFix. \cite{sweagent2024}
+
+\textbf{Finding or role.} Mediating observations, editing and execution changes agent behavior and performance; this supports studying the harness as an intervention unit.
+
+\textbf{Limits.} Software completion benchmarks provide no student-learning evidence; historical pass rates are not current capability predictions.
+
+\textbf{Access.} Primary proceedings abstract verified; technical contextual review.
+
+\textbf{Primary source.} \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html}
+
+\subsubsection*{2025 | OpenHands: An Open Platform for AI Software Developers as Generalist Agents}
+
+\textbf{Design.} Agent platform with a sandboxed runtime, event stream, actions/observations, multiagent delegation and 15 benchmark families. \cite{openhands2025}
+
+\textbf{Finding or role.} The architecture clarifies why tool actions and event history matter for policy enforcement.
+
+\textbf{Limits.} Platform and software-performance evidence; no classroom or transfer evidence. The repository PDF link used /hash/ where /file/ was required.
+
+\textbf{Access.} Proceedings PDF accessible and architecture inspected; primary arXiv metadata confirmed.
+
+\textbf{Primary source.} \url{https://proceedings.iclr.cc/paper_files/paper/2025/file/a4b6ad6b48850c0c331d1259fc66a69c-Paper-Conference.pdf}
+
+\subsubsection*{2026 | DeepSeek Harness Architecture}
+
+\textbf{Design.} Official design documentation for plugin/service/event composition, request/tool lifecycle and durable logs. \cite{deepseekharness2026}
+
+\textbf{Finding or role.} Documents explicit extension/interception points relevant to a policy harness.
+
+\textbf{Limits.} Moving master-branch documentation is not peer-reviewed learning evidence. The official preview URL returned Page moved. Pin a commit before engineering reliance.
+
+\textbf{Access.} Raw official GitHub document read; the preview URL had moved.
+
+\textbf{Primary source.} \url{https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/architecture.md}
+
+\subsubsection*{2026 | AI Harness Engineering: A Runtime Substrate for Foundation-Model Software Agents}
+
+\textbf{Design.} Conceptual eleven-responsibility framework, H 0--H 3 maturity ladder and controlled validation task with trace episodes. \cite{harnessengineering2026}
+
+\textbf{Finding or role.} Engineering vocabulary for permissions, verification, failure attribution and intervention recording.
+
+\textbf{Limits.} Limited controlled validation; no learning evidence or large production comparison.
+
+\textbf{Access.} Primary arXiv abstract and metadata verified; contextual review.
+
+\textbf{Primary source.} \url{https://arxiv.org/abs/2605.13357}
+
+\subsubsection*{2026 | EduGuard: A Safe RAG-Based LLM Tutor for Programming Education}
+
+\textbf{Design.} 600 instructor/TA benchmark queries, 150 public CS 50-related forum questions and a ten-undergraduate counterbalanced pilot with matched tasks and immediate pre/post tests. \cite{eduguard2026}
+
+\textbf{Finding or role.} Course retrieval, rubric control, strategy selection, a separate verifier and guidance/refusal pipeline showed reported quality/leakage advantages. Immediate pilot signals were favorable.
+
+\textbf{Limits.} Tiny immediate pilot, without delayed transfer; the forum set is not a classroom deployment. Entailment does not prove code correctness. The operationalization of overreliance requires validation; separate models can retain shared biases.
+
+\textbf{Access.} Full arXiv HTML read; authors report acceptance, but publisher acceptance was not independently verified.
+
+\textbf{Primary source.} \url{https://arxiv.org/html/2607.15738v2}
+
+\subsubsection*{2025 | Scaffolding Metacognition in Programming Education: Understanding Student--AI Interactions and Design Implications}
+
+\textbf{Design.} 248 students across four offerings of one Python course, 2023--2025; 10,632 dialogue interactions, with a stratified sample of 2,782 (26\%); student/educator surveys. \cite{mametacognition2025}
+
+\textbf{Finding or role.} Observable interactions concentrated on monitoring/debugging rather than planning/evaluation. Authors propose scaffolding, shared control and fading.
+
+\textbf{Limits.} Prompt categories proxy processes rather than reveal private cognition. Students may plan or reflect outside chat. One course and changing models; observational evidence does not establish improved metacognition.
+
+\textbf{Access.} Full arXiv HTML read; primary metadata verified.
+
+\textbf{Primary source.} \url{https://arxiv.org/html/2511.04144v1}
+
+\subsubsection*{2025 | Reimagining the Artificial Intelligence Assessment Scale (AIAS): A refined framework for educational assessment}
+
+\textbf{Design.} Conceptual revised assessment framework with five levels, practical vignettes and implementation feedback; no new data collected. \cite{aias2025}
+
+\textbf{Finding or role.} AI levels communicate and support redesign of objective-aligned assessment. Authors warn that labels without changes to assessment mechanics can produce an enforcement illusion.
+
+\textbf{Limits.} Policy framework rather than a validated runtime classifier or controlled learning study. Higher levels are not inherently better; concrete actions and context must be specified.
+
+\textbf{Access.} Full published PDF and publisher metadata read. arXiv 2412.09029 carries the earlier title The AI Assessment Scale Revisited.
+
+\textbf{Primary source.} \url{https://open-publishing.org/journals/index.php/jutlp/article/download/1707/1096/8595}
+
+\subsubsection*{2024 | NotebookGPT -- Facilitating and Monitoring Explicit Lightweight Student GPT Help Requests During Programming Exercises}
+
+\textbf{Design.} Four-page prototype/design paper: Jupyter chat, code/error/history context, and regex redaction of whole code blocks. \cite{george2024}
+
+\textbf{Finding or role.} Demonstrates output mediation and prompt-context design; proposes future evaluation.
+
+\textbf{Limits.} No measured learning effect. Format redaction does not protect the conceptual solution, and remaining prose may refer to missing code. Logging itself does not establish a justified educational intervention.
+
+\textbf{Access.} Full repository PDF read; the NSF primary deposit matches; the ACM endpoint failed.
+
+\textbf{Primary source.} \url{https://par.nsf.gov/servlets/purl/10526722}
+
+\subsubsection*{2024 | Human-AI Collaboration in a Student Discussion Forum}
+
+\textbf{Design.} Four-page prototype/demonstration: assignment-context GPT drafts for Piazza, with TA review/editing before posting; advanced-concurrency example. \cite{laney2024}
+
+\textbf{Finding or role.} A useful human-review/escalation architecture; assignment context matters.
+
+\textbf{Limits.} Demonstration examples rather than a classroom trial. TA review can reduce risk but cannot guarantee correctness; proposed future evaluation is not completed evidence.
+
+\textbf{Access.} Full local primary PDF read; local bibliography matches the PDF; the ACM endpoint failed.
+
+\textbf{Primary source.} \url{https://doi.org/10.1145/3640544.3645215}
+
+\subsection{Feedback, examples, errors, and independent learning}
+
+\subsubsection*{1996 | The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory}
+
+\textbf{Design.} Historical review and meta-analysis: 607 effects, 23,663 observations; performance tasks extend beyond classrooms. \cite{kluger1996}
+
+\textbf{Finding or role.} Feedback improved performance on average (d = 0.41), but more than one third of effects were negative; feedback cannot be assumed uniformly beneficial.
+
+\textbf{Limits.} Broad populations and performance outcomes; observations are not an independent student count. Hattie 2007 summarizes a different restricted effect set. Not a trial of AI refusals.
+
+\textbf{Access.} Primary published full-text PDF checked at mirror; author publication page confirms DOI.
+
+\textbf{Primary source.} \url{https://mrbartonmaths.com/resourcesnew/8.%20Research/Marking%20and%20Feedback/The%20effects%20of%20feedback%20interventions.pdf}
+
+\subsubsection*{2007 | The Power of Feedback}
+
+\textbf{Design.} Conceptual analysis and synthesis of prior feedback research and meta-analyses. \cite{hattie2007}
+
+\textbf{Finding or role.} Feedback can address goals, current progress, and next steps at task, process, self-regulation, or personal levels; its form and focus matter.
+
+\textbf{Limits.} Framework is not a randomized comparison of refusal wording; heterogeneous meta-synthesis. Do not convert its average effects into a predicted Heelcode benefit.
+
+\textbf{Access.} Primary published article checked as university-hosted PDF; publisher metadata verified.
+
+\textbf{Primary source.} \url{https://educacion.udd.cl/files/2018/04/The-Power-of-Feedback.pdf}
+
+\subsubsection*{2008 | Focus on Formative Feedback}
+
+\textbf{Design.} Review of formative-feedback research, synthesizing types, timing, learner/task interactions, and design guidance. \cite{shute2008}
+
+\textbf{Finding or role.} Supportive, clear, specific, manageable feedback is recommended; timing and elaboration effects vary with learner knowledge and task difficulty.
+
+\textbf{Limits.} Narrative synthesis contains conflicting findings; no universally best feedback type. Recommendations are conditional rather than a validated adaptive-policy algorithm.
+
+\textbf{Access.} Final 2008 journal article checked on author's university site; do not confuse with 2007 ETS report.
+
+\textbf{Primary source.} \url{https://myweb.fsu.edu/vshute/pdf/shute%202008_b.pdf}
+
+\subsubsection*{2020 | The Power of Feedback Revisited: A Meta-Analysis of Educational Feedback Research}
+
+\textbf{Design.} Meta-analysis: 435 studies, 994 effects, >61,000 learners. \cite{wisniewski2020}
+
+\textbf{Finding or role.} Mean feedback learning effect d=0.48; heterogeneous, moderated by information content.
+
+\textbf{Limits.} Pooled effect is not an estimate for AI refusal wording.
+
+\textbf{Access.} Full publisher article inspected; published 2020 despite DOI year.
+
+\textbf{Primary source.} \url{https://doi.org/10.3389/fpsyg.2019.03087}
+
+\subsubsection*{2001 | Locus of feedback control in computer-based tutoring: Impact on learning rate, achievement and attitudes}
+
+\textbf{Design.} Four-condition ACT Lisp tutor experiment; 40 paid undergraduates, assigned controlling SAT and previous programming experience; multiple open-book posttests. \cite{corbett2001}
+
+\textbf{Finding or role.} Immediate correction produced fastest training; three tutor-supported conditions achieved comparable test accuracy. Authors distinguish coding instruction from explicit training of debugging/monitoring.
+
+\textbf{Limits.} Small, prepared sample; no Lisp experience but prior programming. Open-book posttests and constrained tutor differ from generative AI. Not an unrestricted answer-generation intervention.
+
+\textbf{Access.} Primary full article checked on Carnegie Mellon author site.
+
+\textbf{Primary source.} \url{https://pact.cs.cmu.edu/corbett/Corbett%26AndersonCHI2001.pdf}
+
+\subsubsection*{2007 | Exploring the Assistance Dilemma in Experiments with Cognitive Tutors}
+
+\textbf{Design.} Review of Cognitive Tutor experiments comparing forms of interaction and metacognitive support. \cite{koedinger2007}
+
+\textbf{Finding or role.} Optimal balancing of information giving and withholding remains an open instructional-science problem; both forms can support learning under different conditions.
+
+\textbf{Limits.} Predominantly structured tutor settings, not LLM harness refusals; offers partial answers rather than universal thresholds.
+
+\textbf{Access.} Publisher abstract, metadata and public notes checked; full article not assumed accessible.
+
+\textbf{Primary source.} \url{https://doi.org/10.1007/s10648-007-9049-0}
+
+\subsubsection*{1989 | Self-Explanations: How Students Study and Use Examples in Learning to Solve Problems}
+
+\textbf{Design.} Think-aloud analysis of learners studying worked mechanics examples and later solving problems; contrasts stronger and weaker learners. \cite{chi1989}
+
+\textbf{Finding or role.} Stronger learners generated explanations connecting steps to principles and showed more example-independent understanding.
+
+\textbf{Limits.} Observational differences do not establish that every required explanation causes improvement. Small domain-specific foundational study.
+
+\textbf{Access.} Publisher primary abstract and full bibliographic metadata checked; detailed sample and effects not asserted.
+
+\textbf{Primary source.} \url{https://doi.org/10.1207/s15516709cog1302_1}
+
+\subsubsection*{1994 | Eliciting Self-Explanations Improves Understanding}
+
+\textbf{Design.} Eighth-grade circulatory-system text study: 14 learners prompted to self-explain, 10 controls reading the text twice; pre/post knowledge assessment. \cite{chi1994}
+
+\textbf{Finding or role.} The prompted group showed greater knowledge gains; high explainers demonstrated deeper understanding and more accurate mental models.
+
+\textbf{Limits.} Small sample and one expository domain; high-versus-low explainer analysis is not a randomized manipulation of explanation quality.
+
+\textbf{Access.} Publisher primary abstract/metadata checked; primary PDF available at author's institution.
+
+\textbf{Primary source.} \url{https://education.asu.edu/sites/g/files/litvpz656/files/lcl/chideleeuwchiulavancher_3.pdf}
+
+\subsubsection*{2003 | Transitioning From Studying Examples to Solving Problems: Effects of Self-Explanation Prompts and Fading Worked-Out Steps}
+
+\textbf{Design.} Two experiments combining faded worked examples with prompts to identify the underlying solution principle. \cite{atkinson2003}
+
+\textbf{Finding or role.} Combining fading and principle-focused self-explanation improved near and far transfer without additional time on task in these experiments.
+
+\textbf{Limits.} The combined intervention and domain-specific tasks do not establish an optimal hint sequence or a refusal policy for LLM programming tools.
+
+\textbf{Access.} Original abstract reproduced in ERIC EJ 678596; bibliographic metadata verified against Crossref. Publisher full text not inspected.
+
+\textbf{Primary source.} \url{https://doi.org/10.1037/0022-0663.95.4.774}
+
+\subsubsection*{2003 | Structuring the Transition From Example Study to Problem Solving in Cognitive Skill Acquisition: A Cognitive Load Perspective}
+
+\textbf{Design.} Theoretical analysis and review of evidence on example study, cognitive load, and fading support across skill acquisition. \cite{renkl2003}
+
+\textbf{Finding or role.} Worked examples can support initial acquisition; progressively integrating problem-solving demands provides a proposed transition toward independent performance.
+
+\textbf{Limits.} Review and theoretical proposal rather than one trial; adaptivity to prior knowledge is an identified research need.
+
+\textbf{Access.} Publisher primary abstract and metadata checked.
+
+\textbf{Primary source.} \url{https://doi.org/10.1207/S15326985EP3801_3}
+
+\subsubsection*{2003 | The Expertise Reversal Effect}
+
+\textbf{Design.} Review of empirical interactions between instructional techniques and learner experience, interpreted through cognitive-load theory. \cite{kalyuga2003}
+
+\textbf{Finding or role.} Guidance effective for inexperienced learners can lose effectiveness or have negative consequences as expertise increases.
+
+\textbf{Limits.} Expertise is skill/task-specific. Review does not prescribe valid LLM mastery inference, prompt-count thresholds, or permanent student labels.
+
+\textbf{Access.} Publisher primary abstract and metadata checked; no numerical pooled effect inferred.
+
+\textbf{Primary source.} \url{https://doi.org/10.1207/S15326985EP3801_4}
+
+\subsubsection*{2018 | Inducing Self-Explanation: a Meta-Analysis}
+
+\textbf{Design.} Systematic search and random-effects meta-analysis of 69 effect sizes from 64 research reports; 20 coded moderator variables. \cite{bisra2018}
+
+\textbf{Finding or role.} Self-explanation prompts had pooled g = 0.55 across studying and problem-solving contexts.
+
+\textbf{Limits.} 64 reports is not necessarily 64 independent experiments; varied interventions and contexts. Does not establish automatic grading reliability or gains from mandatory verbose explanations.
+
+\textbf{Access.} Publisher primary abstract and complete metadata checked; subscription full text not assumed accessible.
+
+\textbf{Primary source.} \url{https://doi.org/10.1007/s10648-018-9434-x}
+
+\subsubsection*{2008 | Productive Failure}
+
+\textbf{Design.} 309 eleventh-grade science students in seven Indian schools; randomly formed triads assigned to ill- or well-structured kinematics tasks, then individual transfer assessments. \cite{kapur2008}
+
+\textbf{Finding or role.} Initially struggling ill-structured groups later outperformed well-structured groups on near and far transfer; an existence proof of productive initial failure.
+
+\textbf{Limits.} Students had already studied kinematics. Manipulates problem structuredness, not novel-concept instruction order; collaboration and sociocultural context matter.
+
+\textbf{Access.} Primary published full text checked as university-hosted PDF.
+
+\textbf{Primary source.} \url{https://arch.kuleuven.be/studeren/tall/artikels/productive-failure-kapur.pdf/@@download/file/Productive%20Failure%20Kapur.pdf}
+
+\subsubsection*{2014 | Productive Failure in Learning Math}
+
+\textbf{Design.} Two randomized controlled studies comparing problem solving before instruction with instruction before problem solving for a new mathematics concept; second includes peers' failed attempts. \cite{kapur2014}
+
+\textbf{Finding or role.} Both approaches supported procedural knowledge; solving first produced greater conceptual understanding and novel-problem transfer.
+
+\textbf{Limits.} Designed mathematics interventions; does not establish educational effects of denied requests, unlimited struggle, or all programming skills.
+
+\textbf{Access.} Publisher primary abstract and complete bibliographic metadata checked; full-text retrieval subsequently failed, so detailed sample/effect sizes not asserted.
+
+\textbf{Primary source.} \url{https://doi.org/10.1111/cogs.12107}
+
+\subsubsection*{2021 | When Problem Solving Followed by Instruction Works: Evidence for Productive Failure}
+
+\textbf{Design.} Three-level meta-analysis of 53 studies, 166 comparisons; instruction-order comparison and coded productive-failure design fidelity. \cite{sinha2021}
+
+\textbf{Finding or role.} Overall g = 0.36 favors problem-solving-first; higher-fidelity designs perform better, while younger learners and domain-general skills show contrary trends.
+
+\textbf{Limits.} Math/physics dominate; fidelity moderators not randomly assigned. Actual failure often underreported; little disability-specific evidence. Publication-bias-adjusted g = 0.87 should not replace headline estimate.
+
+\textbf{Access.} Open-access publisher full text, methods, limitations, and metadata checked.
+
+\textbf{Primary source.} \url{https://journals.sagepub.com/doi/10.3102/00346543211019105}
+
+\subsubsection*{2017 | Towards a Theory of When and How Problem Solving Followed by Instruction Supports Learning}
+
+\textbf{Design.} Review mapping problem-solving-before-instruction designs, design features, and proposed cognitive mechanisms. \cite{loibl2017}
+
+\textbf{Finding or role.} Review associates learning benefits with specific features, especially contrasting cases and instruction built on student-generated solutions.
+
+\textbf{Limits.} Review, not randomized isolation of each component; strong mathematics concentration. Journal year 2017 despite online publication in 2016.
+
+\textbf{Access.} Publisher primary abstract, notes, and metadata checked; full text behind subscription.
+
+\textbf{Primary source.} \url{https://doi.org/10.1007/s10648-016-9379-x}
+
+\subsubsection*{2017 | Learning from Errors}
+
+\textbf{Design.} Review of errorful learning, corrective feedback, hypercorrection, error-management training and errorless-learning boundaries. \cite{metcalfe2017}
+
+\textbf{Finding or role.} Errorful generation followed by corrective feedback can support learning; reasoning about errors and low-stakes opportunities are emphasized.
+
+\textbf{Limits.} Many laboratory tasks; population-specific exceptions preclude universal errorful-learning mandates. Policy mistakes are not equivalent to factual/conceptual errors.
+
+\textbf{Access.} Publisher abstract/metadata checked; primary advance manuscript available on author's Columbia site (journal year 2017).
+
+\textbf{Primary source.} \url{https://www.columbia.edu/cu/psychology/metcalfe/PDFs/Learning%20from%20errorsAnnual%20ReviewMetcalfe2016.pdf}
+
+\subsubsection*{2009 | Unsuccessful retrieval attempts enhance subsequent learning}
+
+\textbf{Design.} Six laboratory experiments using fictional general-knowledge questions and weak word associates; attempt-before-answer versus read-only conditions. \cite{kornell2009}
+
+\textbf{Finding or role.} Unsuccessful retrieval attempts followed by the correct answer improved later learning in both material types.
+
+\textbf{Limits.} Simple memory tasks, not complex program construction. Benefit includes answer exposure; unsupported repeated failure is not tested.
+
+\textbf{Access.} Primary abstract/metadata checked on PubMed; author's primary PDF available.
+
+\textbf{Primary source.} \url{https://web.williams.edu/Psychology/Faculty/Kornell/Publications/Kornell.Hays.Bjork.2009.pdf}
+
+\subsubsection*{2012 | Making related errors facilitates learning, but learners do not know it}
+
+\textbf{Design.} Two word-pair experiments; related versus unrelated targets, error-generation-plus-correction versus study; between/within-participant designs. \cite{huelser2012}
+
+\textbf{Finding or role.} Error generation benefited retention for related pairs but not unrelated pairs; learners did not recognize the benefit even after experiencing it.
+
+\textbf{Limits.} Memory-association tasks. Does not show that arbitrary mistakes, blocked prompts, or enforced frustration benefit programming learning.
+
+\textbf{Access.} Primary PubMed abstract and metadata checked; author manuscript available at Columbia.
+
+\textbf{Primary source.} \url{https://www.columbia.edu/cu/psychology/metcalfe/PDFs/Huelser_Metcalfe_MemCog_.pdf}
+
+\subsubsection*{2005 | When Does Feedback Facilitate Learning of Words?}
+
+\textbf{Design.} N = 258 learned Luganda--English pairs; varied feedback during repeated testing, retention test one week later. \cite{pashler2005}
+
+\textbf{Finding or role.} Providing the correct answer after an incorrect response improved initial performance and delayed retention; feedback after correct answers made little difference.
+
+\textbf{Limits.} Simple associative vocabulary learning; reported large relative percentage is not a generalizable percentage-point improvement and is omitted here.
+
+\textbf{Access.} Primary abstract/metadata checked in coauthor's university repository; primary PDF available at York University.
+
+\textbf{Primary source.} \url{https://www.yorku.ca/ncepeda/publications/PCWR2005.pdf}
+
+\subsubsection*{2006 | Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention}
+
+\textbf{Design.} Two experiments: students studied prose, then restudied or took free-recall tests; final testing at five minutes, two days, or one week. \cite{roediger2006}
+
+\textbf{Finding or role.} Restudy favored immediate recall, while retrieval practice favored delayed retention despite higher confidence after repeated study.
+
+\textbf{Limits.} Recall of prose; immediate testing without feedback differs from adaptive programming tutoring. Does not validate high-stakes checks after refusals.
+
+\textbf{Access.} Primary abstract and metadata checked on PubMed.
+
+\textbf{Primary source.} \url{https://doi.org/10.1111/j.1467-9280.2006.01693.x}
+
+\subsubsection*{2010 | Repeated Testing Produces Superior Transfer of Learning Relative to Repeated Studying}
+
+\textbf{Design.} Four experiments comparing repeated tests with restudy of prose; one-week tests used old questions and new inferential questions within/across knowledge domains. \cite{butler2010}
+
+\textbf{Finding or role.} Retrieval practice improved retention and inferential transfer relative to repeated study.
+
+\textbf{Limits.} Particular facts/concepts and transfer tasks; does not establish transfer to coding, debugging, or all far-transfer outcomes.
+
+\textbf{Access.} Primary abstract/metadata checked on PubMed; published full-text PDF checked at mirror.
+
+\textbf{Primary source.} \url{https://andymatuschak.org/files/papers/Butler%20-%202010%20-%20Repeated%20Testing%20Produces%20Superior%20Transfer%20of%20Learning%20Relative%20to%20Repeated.pdf}
+
+\subsubsection*{2021 | Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review}
+
+\textbf{Design.} Classroom meta-analysis: 222 independent studies, 48,478 students; multiple coded moderators. \cite{yang2021}
+
+\textbf{Finding or role.} Quizzing improved academic achievement overall (g = 0.499); outcomes vary with feedback, repetitions, format, materials, timing, and study design.
+
+\textbf{Limits.} Different classroom interventions and comparisons; pooled effects do not imply benefits from every knowledge check or mandatory refusal-related quiz.
+
+\textbf{Access.} Primary abstract and full metadata checked on PubMed; detailed subgroup estimates not asserted.
+
+\textbf{Primary source.} \url{https://doi.org/10.1037/bul0000309}
+
+\subsubsection*{1985 | The Use of Worked Examples as a Substitute for Problem Solving in Learning Algebra}
+
+\textbf{Design.} Five algebra experiments; first compares equation representations by experience, subsequent experiments compare worked-example learning with conventional problem solving. \cite{sweller1985}
+
+\textbf{Finding or role.} Worked examples reduced processing time and later solution time/errors on structurally matching problems; benefits were specific to matching structures.
+
+\textbf{Limits.} Early algebra studies; general-rule abstraction and broad transfer are not automatically established by improvement on structurally identical problems.
+
+\textbf{Access.} Publisher primary abstract/metadata checked; primary published PDF checked on education researcher's teaching site.
+
+\textbf{Primary source.} \url{https://onderwijs.felienne.nl/vakdidactiek/materiaal/sweller_worked_examples.pdf}
+
+\subsubsection*{2015 | Testing After Worked Example Study Does Not Enhance Delayed Problem-Solving Performance Compared to Restudy}
+
+\textbf{Design.} Four controlled experiments (n = 120, 124, 129, 75) varying post-example testing/restudy, problem similarity, populations, and domains; week-delayed tests. \cite{vangog2015}
+
+\textbf{Finding or role.} No evidence of a testing advantage over restudy for delayed problem-solving performance across the four experiments.
+
+\textbf{Limits.} Specific acquisition sequences and complex tasks; null findings do not establish that all retrieval practice is ineffective. Distinguish checks used for assessment from checks claimed to improve learning.
+
+\textbf{Access.} Open-access publisher full text, methods, discussion and metadata checked.
+
+\textbf{Primary source.} \url{https://link.springer.com/article/10.1007/s10648-015-9297-3}
+
+\subsubsection*{2008 | Effectiveness of error management training: A meta-analysis}
+
+\textbf{Design.} Meta-analysis of 24 skill-training studies (N = 2,183), comparing active exploration/error encouragement with error-avoidant or exploration-only training. \cite{keith2008}
+
+\textbf{Finding or role.} Overall d = 0.44; benefits were larger for posttraining and adaptive transfer. Both exploration and encouragement to learn from errors were identified as useful elements.
+
+\textbf{Limits.} Workplace/skill training is adjacent to classroom programming. Moderator estimates do not validate punitive failure, unsupported frustration, or policy violation as error training.
+
+\textbf{Access.} Primary abstract and metadata checked on PubMed; full text not assumed accessible.
+
+\textbf{Primary source.} \url{https://doi.org/10.1037/0021-9010.93.1.59}
+
+\subsection{Help seeking and intelligent tutoring}
+
+\subsubsection*{2000 | Limitations of Student Control: Do Students Know when They Need Help?}
+
+\textbf{Design.} Observational log analysis of high-school Geometry Cognitive Tutor use; 53 enrolled students, 41 completed the study. \cite{aleven2000}
+
+\textbf{Finding or role.} Students often delayed help after errors, rarely used the glossary for numeric steps, and requested all hint levels. A help interface alone did not ensure productive use.
+
+\textbf{Limits.} The help-use analysis is observational. The authors discuss inadequate reading or interpretation of hints as an alternative explanation; patterns do not identify intent.
+
+\textbf{Access.} Full author-hosted original article; DOI and pagination verified against Crossref.
+
+\textbf{Primary source.} \url{https://pact.cs.cmu.edu/koedinger/pubs/Aleven%20&%20Koedinger%202000.pdf}
+
+\subsubsection*{2006 | Toward Meta-cognitive Tutoring: A Model of Help Seeking with a Cognitive Tutor}
+
+\textbf{Design.} Model construction, retrospective student-log analysis, and a four-student Help Tutor pilot. \cite{aleven2006}
+
+\textbf{Finding or role.} A production-rule model represented both effective and ineffective help seeking; the pilot reduced model-defined metacognitive errors during one session.
+
+\textbf{Limits.} Four-student pilot and model-defined outcome do not establish causal domain-learning gains or valid interpretation of intent in open-ended programming.
+
+\textbf{Access.} Author-hosted original manuscript and current publisher abstract; Crossref DOI, authors, and 101-128 pagination verified. Manuscript header displays 101-130.
+
+\textbf{Primary source.} \url{https://www.cs.cmu.edu/afs/cs/Web/People/bmclaren/pubs/AlevenEtAl-TowardMetaCognitiveTutoring-IJAIED2006.pdf}
+
+\subsubsection*{2004 | Off-Task Behavior in the Cognitive Tutor Classroom: When Students Game the System}
+
+\textbf{Design.} Classroom field observation linked to tutor logs and pre/post assessments; observational comparisons with prior-knowledge controls. \cite{baker2004}
+
+\textbf{Finding or role.} Systematically exploiting tutor feedback or hints was associated with poorer learning more strongly than other observed off-task behaviors; low prior knowledge did not explain the entire association.
+
+\textbf{Limits.} Correlations do not prove causation or reveal motivation. The paper explicitly could not distinguish proposed performance-orientation and learned-helplessness explanations.
+
+\textbf{Access.} Full author-hosted original CHI article; original title and DOI verified.
+
+\textbf{Primary source.} \url{https://www.cs.cmu.edu/~rsbaker/p383-baker-rev.pdf}
+
+\subsubsection*{2006 | Adapting to When Students Game an Intelligent Tutoring System}
+
+\textbf{Design.} Classroom comparison of Scooter agent, negative expressions, and targeted supplemental exercises; scatterplot analysis had 51 students per condition, with missing tests. \cite{baker2006}
+
+\textbf{Finding or role.} There was no significant overall learning-gain difference (p=.73); observed gaming incidence decreased only marginally (p=.07). Students receiving many supplemental exercises showed favorable subgroup learning associations.
+
+\textbf{Limits.} Fixed condition order, a scheduling problem, missing tests, bundled components, and nonrandom intervention exposure limit causal conclusions. Anger was not independently shown to improve learning.
+
+\textbf{Access.} Full author-hosted original paper; detailed results and limitations inspected.
+
+\textbf{Primary source.} \url{https://pact.cs.cmu.edu/koedinger/pubs/paper%20%23%2055.pdf}
+
+\subsubsection*{2008 | Developing a generalizable detector of when students game the system}
+
+\textbf{Design.} Development and validation of a log-based detector across four Cognitive Tutor mathematics lessons and new students. \cite{baker2008}
+
+\textbf{Finding or role.} The detector distinguished gaming associated with different learning outcomes and generalized across some lessons within the tutor curriculum.
+
+\textbf{Limits.} This establishes bounded-context behavioral prediction, not a universal intent detector. The authors discuss limits to generalization; open-ended LLM dialogue and disciplinary decisions were not tested.
+
+\textbf{Access.} Full author-hosted original article; publisher DOI and results verified.
+
+\textbf{Primary source.} \url{https://pact.cs.cmu.edu/pubs/baker,%20Corbett,%20Koedinger%2008.pdf}
+
+\subsubsection*{2010 | Better to be frustrated than bored: The incidence, persistence, and impact of learners' cognitive-affective states during interactions with three different computer-based learning environments}
+
+\textbf{Design.} Three studies across US/Philippine populations, dialogue tutoring, an educational game, and problem-solving tutoring, using observations or self-report. \cite{baker2010}
+
+\textbf{Finding or role.} Boredom was persistent and associated with poorer learning or problem behavior; frustration was less persistent and was not an antecedent to gaming in these studies.
+
+\textbf{Limits.} Observational affect dynamics do not justify deliberately frustrating students or diagnosing emotions from prompts. Learning environments and measures differ.
+
+\textbf{Access.} Full author-hosted original accepted manuscript; DOI and journal pagination verified against Crossref.
+
+\textbf{Primary source.} \url{https://learninganalytics.upenn.edu/ryanbaker/BDRG-IJHCS-Final.pdf}
+
+\subsubsection*{2005 | Rapid dynamic assessment of expertise to improve the efficiency of adaptive e-learning}
+
+\textbf{Design.} Elementary-algebra tutor experiment using a yoked control; instruction adapted to rapid knowledge and cognitive-load measures. \cite{kalyuga2005}
+
+\textbf{Finding or role.} The adapted group achieved higher knowledge and cognitive-efficiency gains than a control exposed to the same instructional procedures in a sequence yoked to another learner.
+
+\textbf{Limits.} Evidence supports adaptation to measured expertise in this setting; it does not calibrate prompt-count thresholds, diagnose disability, or establish optimal LLM scaffolding.
+
+\textbf{Access.} Publisher original abstract and bibliographic record; author abstract reproduced in ERIC EJ 732688.
+
+\textbf{Primary source.} \url{https://doi.org/10.1007/BF02504800}
+
+\subsubsection*{1995 | Students' Help Seeking During Problem Solving: Effects of Grade, Goal, and Prior Achievement}
+
+\textbf{Design.} 118 third- and sixth-graders solved inductive-reasoning problems with an adult under learning- versus performance-goal conditions. \cite{newman1995}
+
+\textbf{Finding or role.} Learning-goal framing produced more confirmation seeking and fewer maladaptive questioning patterns; performance-goal framing harmed the number of problems solved by low achievers.
+
+\textbf{Limits.} Children and adult-tutored reasoning tasks; not a trial of policy refusals, university programming, or student sanctions.
+
+\textbf{Access.} Publisher original abstract, bibliographic details, and DOI inspected.
+
+\textbf{Primary source.} \url{https://journals.sagepub.com/doi/10.3102/00028312032002352}
+
+\subsubsection*{2011 | Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system}
+
+\textbf{Design.} Two classroom studies (58 and 67 students); Study 2 added explicit help-seeking instruction and self-assessment to immediate metacognitive feedback. \cite{roll2011}
+
+\textbf{Finding or role.} Help-seeking behavior improved, with transfer to new topics after support was removed in Study 2. Neither study found better domain-learning gains while help-seeking support was active.
+
+\textbf{Limits.} Study 2 bundled components; transfer was within the same tutoring environment, not demonstrated across learning environments. Behavioral gains are not a substitute for domain learning.
+
+\textbf{Access.} Full author-hosted original article; domain-learning null results and limitations inspected.
+
+\textbf{Primary source.} \url{https://pact.cs.cmu.edu/koedinger/pubs/Roll,%20Aleven,%20McLaren%20&%20Koedinger%202011.pdf}
+
+\subsubsection*{2014 | On the Benefits of Seeking (and Avoiding) Help in Online Problem-Solving Environments}
+
+\textbf{Design.} Fine-grained observational analysis of 38 high-school students using Geometry Cognitive Tutor for two months; within-student skill-level comparisons. \cite{roll2014}
+
+\textbf{Finding or role.} Help on challenging steps was associated with productive learning, but repeated failed attempts without help were associated with better later performance than help seeking on low-prior-knowledge steps.
+
+\textbf{Limits.} Associations, not a randomized test of withholding help. Local subsequent-step performance is not identical to long-term transfer or retention.
+
+\textbf{Access.} Original author abstract reproduced in ERIC EJ 1044739; Crossref authors, title, DOI, and pagination verified. Publisher full text not inspected.
+
+\textbf{Primary source.} \url{https://doi.org/10.1080/10508406.2014.883977}
+
+\subsubsection*{1997 | "Should I Ask for Help?" The Role of Motivation and Attitudes in Adolescents' Help Seeking in Math Class}
+
+\textbf{Design.} Survey study of 203 seventh- and eighth-graders studying mathematics. \cite{ryan1997}
+
+\textbf{Finding or role.} Perceived benefits and threats were related to help avoidance, while perceived benefits predicted adaptive help seeking; help decisions carry motivational and social meaning.
+
+\textbf{Limits.} Self-report and observational relationships cannot establish effects of respectful versus accusatory AI responses. Age and classroom setting differ from Heelcode.
+
+\textbf{Access.} Full original article uploaded on author Allison Ryan's ResearchGate profile inspected, including abstract and methods; DOI and journal pagination verified.
+
+\textbf{Primary source.} \url{https://doi.org/10.1037/0022-0663.89.2.329}
+
+\subsubsection*{2008 | A Response Time Model for Bottom-Out Hints as Worked Examples}
+
+\textbf{Design.} Retrospective modeling of response times in Geometry Cognitive Tutor data from 39 students with pre/post tests. \cite{shih2008}
+
+\textbf{Finding or role.} Some bottom-out hint use may function as worked-example study. A response-time model predicted learning and captured behavior related to self-explanation.
+
+\textbf{Limits.} Intent and thinking were not directly observed; the timing model relies on assumptions and aggregation. Not justification for a minimum reading-time requirement or permission to reveal protected assignment answers.
+
+\textbf{Access.} Full original paper hosted by author's institution; paper identifies data design and sample.
+
+\textbf{Primary source.} \url{https://www.cmu.edu/dietrich/philosophy/docs/scheines/Shih_Koedinger_Scheines_2008_EDM.pdf}
+
+\subsubsection*{2025 | A cornerstone of adaptivity -- A meta-analysis of the expertise reversal effect}
+
+\textbf{Design.} PRISMA meta-analysis of 176 effect sizes from 60 experimental studies, total N=5924; dependency among effect sizes accounted for. \cite{tetzlaff2025}
+
+\textbf{Finding or role.} Lower-prior-knowledge learners favored higher assistance (d=.505), whereas higher-prior-knowledge learners favored lower assistance (d=-.428). Effects varied by assessment, educational status, and domain.
+
+\textbf{Limits.} Heterogeneity and publication-bias concerns remain; group expertise differences do not provide individual calibration or validate adaptation from prompt volume.
+
+\textbf{Access.} Original article repository PDF indexed and primary publisher record; article abstract and metadata verified. Full repository PDF retrieval was unavailable through browser.
+
+\textbf{Primary source.} \url{https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf}
+
+\subsection{Motivation and classroom policy}
+
+\subsubsection*{1968 | Learning for Mastery}
+
+\textbf{Design.} Historical instructional framework; not a randomized trial \cite{bloom1968}
+
+\textbf{Finding or role.} Specifies learning criteria and adapts instruction and time to learners, rather than treating a fixed distribution of success as inevitable.
+
+\textbf{Limits.} A theoretical and programmatic argument. Its optimistic mastery percentages are not estimates for AI tutoring or a universal guarantee.
+
+\textbf{Access.} Full original reprint, ERIC ED 053419
+
+\textbf{Primary source.} \url{https://files.eric.ed.gov/fulltext/ED053419.pdf}
+
+\subsubsection*{1988 | Enhancing and undermining intrinsic motivation: The effects of task-involving and ego-involving evaluation on interest and performance}
+
+\textbf{Design.} 12 classes assigned to feedback conditions; 132 selected fifth/sixth graders. \cite{butler1988}
+
+\textbf{Finding or role.} Comments outperformed grades and grades plus comments for task interest and performance.
+
+\textbf{Limits.} Short tasks and selected elementary pupils.
+
+\textbf{Access.} Publisher abstract inspected; primary reprint available.
+
+\textbf{Primary source.} \url{https://doi.org/10.1111/j.2044-8279.1988.tb00874.x}
+
+\subsubsection*{1998 | Praise for intelligence can undermine children's motivation and performance}
+
+\textbf{Design.} Six fifth-grade praise experiments. \cite{mueller1998}
+
+\textbf{Finding or role.} Intelligence praise produced poorer post-setback motivation and performance than effort praise.
+
+\textbf{Limits.} Specific short-task manipulations; no universal praise recommendation.
+
+\textbf{Access.} Full primary paper via Columbia inspected.
+
+\textbf{Primary source.} \url{https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf}
+
+\subsubsection*{2008 | The effects of choice on intrinsic motivation and related outcomes: A meta-analysis of research findings}
+
+\textbf{Design.} Meta-analysis of 41 child/adult studies. \cite{patall2008}
+
+\textbf{Finding or role.} Choice improved motivation and related outcomes on average, with important moderators.
+
+\textbf{Limits.} Often brief/laboratory manipulations; choice is not unrestricted delegation.
+
+\textbf{Access.} Full author-archive paper inspected.
+
+\textbf{Primary source.} \url{https://selfdeterminationtheory.org/wp-content/uploads/2019/10/2008_PatallCooperRobinson_PsychBulletin.pdf}
+
+\subsubsection*{2010 | Engaging students in learning activities: It is not autonomy support or structure but autonomy support and structure}
+
+\textbf{Design.} Observational: 133 classrooms and 1,584 grade 9--11 students. \cite{jang2010}
+
+\textbf{Finding or role.} Autonomy support and structure predicted behavioral engagement; support uniquely predicted self-reported engagement.
+
+\textbf{Limits.} Correlational; engagement is distinct from learning.
+
+\textbf{Access.} ERIC author-supplied abstract inspected; Crossref metadata verified.
+
+\textbf{Primary source.} \url{https://eric.ed.gov/?id=EJ892818}
+
+\subsubsection*{2022 | Pathways to Student Motivation: A Meta-Analysis of Antecedents of Autonomous and Controlled Motivations}
+
+\textbf{Design.} Meta-analysis: 144 samples and 79,079 primary-to-university students. \cite{bureau2022}
+
+\textbf{Finding or role.} Teacher support associated with need satisfaction and autonomous motivation; competence was strongest need predictor.
+
+\textbf{Limits.} Pooled correlations and modeled pathways cannot establish causal direction.
+
+\textbf{Access.} Full publisher article inspected; issue 2022, online 2021.
+
+\textbf{Primary source.} \url{https://doi.org/10.3102/00346543211042426}
+
+\subsubsection*{2021 | Student Motivation and Associated Outcomes: A Meta-Analysis From Self-Determination Theory}
+
+\textbf{Design.} Meta-analysis: 344 samples, 223,209 participants, 26 outcome categories. \cite{howard2021}
+
+\textbf{Finding or role.} Intrinsic motivation and personal value associated with favorable outcomes; external regulation lacked performance/persistence associations.
+
+\textbf{Limits.} Predominantly associations; not an experiment removing sanctions.
+
+\textbf{Access.} Publisher abstract inspected; author preprint available.
+
+\textbf{Primary source.} \url{https://doi.org/10.1177/1745691620966789}
+
+\subsubsection*{2014 | Breaking the cycle of mistrust: Wise interventions to provide critical feedback across the racial divide}
+
+\textbf{Design.} Three double-blind randomized middle/high-school field experiments. \cite{yeager2014}
+
+\textbf{Finding or role.} Credible high standards plus assurance increased revision and writing quality; effects varied with identity and mistrust.
+
+\textbf{Limits.} Human relationships and institutional fairness matter; no race-based AI rule follows.
+
+\textbf{Access.} Full primary paper via Columbia inspected; issue 2014, online 2013.
+
+\textbf{Primary source.} \url{https://columbia.edu/cu/psychology/vpvaughns/assets/pdfs/Yeager_Breaking_the_Cycle_2013.pdf}
+
+\subsubsection*{2016 | Brief intervention to encourage empathic discipline cuts suspension rates in half among adolescents}
+
+\textbf{Design.} Field experiment: 31 randomized teachers and 1,682 middle-school pupils. \cite{okonofua2016}
+
+\textbf{Finding or role.} Empathic-mindset intervention reduced suspensions; abstract rates 9.6\% versus 4.8\%.
+
+\textbf{Limits.} Small teacher sample; disciplinary outcome, not learning. Separate vignette experiment used college students.
+
+\textbf{Access.} Full primary article inspected.
+
+\textbf{Primary source.} \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC4868443/}
+
+\subsubsection*{2022 | A scalable empathic-mindset intervention reduces group disparities in school suspensions}
+
+\textbf{Design.} Active-control field study: 66 randomized teachers, 5,822 pupils. \cite{okonofua2022}
+
+\textbf{Finding or role.} Racial suspension disparity reduced 10.6 to 5.9 percentage points; overall randomized-teacher effect nonsignificant two-tailed, p=.130.
+
+\textbf{Limits.} 45\% denotes disparity reduction; one district, distinguish subgroup and overall effects.
+
+\textbf{Access.} Full article methods/results inspected.
+
+\textbf{Primary source.} \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC8942350/}
+
+\subsubsection*{2010 | Examining the Effects of Schoolwide Positive Behavioral Interventions and Supports on Student Outcomes}
+
+\textbf{Design.} Five-year randomized effectiveness trial: 37 elementary schools. \cite{bradshaw2010}
+
+\textbf{Finding or role.} SWPBIS training schools showed implementation fidelity and fewer suspensions/referrals.
+
+\textbf{Limits.} Multifaceted organizational intervention; abstract does not establish general academic gains.
+
+\textbf{Access.} Publisher-supplied abstract through federal research record inspected; Crossref metadata verified.
+
+\textbf{Primary source.} \url{https://www.ojp.gov/library/publications/examining-effects-schoolwide-positive-behavioral-interventions-and-supports}
+
+\subsubsection*{2019 | Evaluation of a Whole-School Change Intervention: Findings from a Two-Year Cluster-Randomized Trial of the Restorative Practices Intervention}
+
+\textbf{Design.} Two-year cluster trial; analyzed 2,771 pupils at 13 middle schools. \cite{acosta2019}
+
+\textbf{Finding or role.} Null assignment effects; favorable restorative-exposure correlations.
+
+\textbf{Limits.} Modest implementation, limited treatment contrast, predominantly white sample; correlations not causal effects.
+
+\textbf{Access.} Primary abstract/conclusion inspected through PMC indexing; direct access intermittently blocked.
+
+\textbf{Primary source.} \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC6508973/}
+
+\subsubsection*{2018 | Can Restorative Practices Improve School Climate and Curb Suspensions? An Evaluation of the Impact of Restorative Practices in a Mid-Sized Urban School District}
+
+\textbf{Design.} Randomized two-year restorative-practice evaluation: 44 Pittsburgh schools. \cite{augustine2018}
+
+\textbf{Finding or role.} Lower suspensions and some disparities; no academic gains, worse grades 6--8 academic outcomes.
+
+\textbf{Limits.} One district/program; disciplinary benefit cannot stand in for learning.
+
+\textbf{Access.} Official primary-report summary/key findings inspected; full report available. Full author names checked against official RAND report page.
+
+\textbf{Primary source.} \url{https://www.rand.org/pubs/research_reports/RR2840.html}
+
+\subsubsection*{2024 | Adolescent Exposure to Restorative Practices and Their Perceptions of Support, Structure, and Bullying in the School Climate}
+
+\textbf{Design.} Cluster trial: 18 schools, 2,248 grade 5--12 pupils. \cite{gregory2024}
+
+\textbf{Finding or role.} Null one-year student-climate assignment effects; favorable exposure correlations.
+
+\textbf{Limits.} One district, partial control exposure, interrupted later data; correlations not causal effects.
+
+\textbf{Access.} Full publisher article inspected.
+
+\textbf{Primary source.} \url{https://doi.org/10.1177/23328584241288525}
+
+\subsection{Additional historical foundations}
+
+\subsubsection*{1976 | The role of tutoring in problem solving}
+
+\textbf{Design.} Foundational tutoring/scaffolding study with preschool children \cite{wood1976}
+
+\textbf{Finding or role.} Historical source for scaffolding as a contingent tutorial relationship.
+
+\textbf{Limits.} Publisher metadata and original-paper record verified; used for historical attribution, not an effect estimate or a causal claim about undergraduates.
+
+\textbf{Access.} Publisher record and PubMed bibliographic record; historical attribution only
+
+\textbf{Primary source.} \url{https://doi.org/10.1111/j.1469-7610.1976.tb00381.x}
+
+\subsubsection*{1998 | Assessment and Classroom Learning}
+
+\textbf{Design.} Review of classroom formative assessment research \cite{black1998}
+
+\textbf{Finding or role.} Feedback belongs in a process that elicits learning evidence and changes subsequent instruction.
+
+\textbf{Limits.} Heterogeneous instructional packages and study designs; not a trial of a single refusal message.
+
+\textbf{Access.} Full publisher article hosted by University of California, Riverside
+
+\textbf{Primary source.} \url{https://assess.ucr.edu/sites/default/files/2019-02/blackwiliam_1998.pdf}
+
+\subsubsection*{1988 | Research on Group-Based Mastery Learning Programs: A Meta-Analysis}
+
+\textbf{Design.} Meta-analysis of 46 studies \cite{guskey1988}
+
+\textbf{Finding or role.} Reports positive cognitive and affective outcomes for group mastery-learning applications, with substantial effect-size heterogeneity.
+
+\textbf{Limits.} Publisher abstract consulted; older instructional programs, variable designs and populations. No pooled magnitude is quoted here.
+
+\textbf{Access.} Publisher abstract and bibliographic record
+
+\textbf{Primary source.} \url{https://doi.org/10.1080/00220671.1988.10885824}
+\clearpage\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{999}\small\setlength{\itemsep}{6pt}
+\bibitem{ahmed2025}Umair Z. Ahmed; Shubham Sahai; Ben Leong; Amey Karkare. (2025). Feasibility Study of Augmenting Teaching Assistants with AI for CS1 Programming Feedback. \emph{Proceedings of the 56th ACM Technical Symposium on Computer Science Education V. 1}. \url{https://doi.org/10.1145/3641554.3701972}.
+\bibitem{ariza2025}Jonathan \'{A}lvarez Ariza; Milena Benitez Restrepo; Carola Hern\'{a}ndez Hern\'{a}ndez. (2025). Generative AI in Engineering and Computing Education: A Scoping Review of Empirical Studies and Educational Practices. \emph{IEEE Access}. \url{https://doi.org/10.1109/ACCESS.2025.3541424}.
+\bibitem{bassner2026}Patrick Bassner; Ben Lenk-Ostendorf; Ramona Beinstingel; Tobias Wasner; Stephan Krusche. (2026). Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education. \emph{Computers and Education: Artificial Intelligence}. \url{https://doi.org/10.1016/j.caeai.2025.100537}.
+\bibitem{bastani2025}Hamsa Bastani; Osbert Bastani; Alp Sungu; Haosen Ge; \"{O}zge Kabakc\i{}; Rei Mariman. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. \emph{PNAS 122(26),e2422633122}. \url{https://hamsabastani.github.io/education_llm.pdf}.
+\bibitem{beardsley2025}Marc Beardsley; Patricia Santos; Ishari Amarasinghe; Emily Theophilou; Milica Vujovic; Davinia Hern\'{a}ndez-Leo. (2025). A learning agreement for generative AI use in university courses: A pilot study. \emph{Innovations in Education and Teaching International}. \url{https://doi.org/10.1080/14703297.2025.2535444}.
+\bibitem{becker2023}Brett A. Becker; Paul Denny; James Finnie-Ansley; Andrew Luxton-Reilly; James Prather; Eddie Antonio Santos. (2023). Programming Is Hard - Or at Least It Used to Be: Educational Opportunities and Challenges of AI Code Generation. \emph{Proceedings of the 54th ACM Technical Symposium on Computer Science Education V. 1}. \url{https://doi.org/10.1145/3545945.3569759}.
+\bibitem{cs2023}ACM/IEEE-CS/AAAI Joint Task Force. (2024). Computer Science Curricula 2023: Curriculum Guidelines for Undergraduate Degree Programs in Computer Science. \emph{ACM/IEEE-CS/AAAI curriculum report}. \url{https://csed.acm.org/final-report/}.
+\bibitem{denny2024}Paul Denny; James Prather; Brett A. Becker; James Finnie-Ansley; Arto Hellas; Juho Leinonen; Andrew Luxton-Reilly; Brent N. Reeves; Eddie Antonio Santos; Sami Sarsa. (2024). Computing Education in the Era of Generative AI. \emph{Communications of the ACM}. \url{https://doi.org/10.1145/3624720}.
+\bibitem{finnie2022}James Finnie-Ansley; Paul Denny; Brett A. Becker; Andrew Luxton-Reilly; James Prather. (2022). The Robots Are Coming: Exploring the Implications of OpenAI Codex on Introductory Programming. \emph{Proceedings of the 24th Australasian Computing Education Conference}. \url{https://doi.org/10.1145/3511861.3511863}.
+\bibitem{gordon2026}Steven Gordon; Paul Denny; Hieke Keuning; Natalie Kiesler; Amruth N. Kumar; Viraj Kumar; Juho Leinonen; James Prather. (2026). ACM Task Force on Generative AI and Programming Assessment: Final Report. \emph{ACM Education Advisory Committee}. \url{https://acm-education-genai-task-force.github.io/ACM_Taskforce_GenAI_Report_16Feb26.pdf}.
+\bibitem{guner2025}Hacer G\"{u}ner; Erkan Er. (2025). AI in the classroom: Exploring students' interaction with ChatGPT in programming learning. \emph{Education and Information Technologies}. \url{https://doi.org/10.1007/s10639-025-13337-7}.
+\bibitem{haindl2024}Philipp Haindl; Gerald Weinberger. (2024). Does ChatGPT Help Novice Programmers Write Better Code? Results From Static Code Analysis. \emph{IEEE Access}. \url{https://doi.org/10.1109/ACCESS.2024.3445432}.
+\bibitem{hou2024}Irene Hou; Sophia Mettille; Owen Man; Zhuo Li; Cynthia Zastudil; Stephen MacNeil. (2024). The Effects of Generative AI on Computing Students' Help-Seeking Preferences. \emph{Proceedings of the 26th Australasian Computing Education Conference}. \url{https://doi.org/10.1145/3636243.3636248}.
+\bibitem{jost2024}Gregor Jo\v{s}t; Viktor Taneski; Sa\v{s}o Karakati\v{c}. (2024). The Impact of Large Language Models on Programming Education and Student Learning Outcomes. \emph{Applied Sciences}. \url{https://doi.org/10.3390/app14104115}.
+\bibitem{kazemitabaar2023}Majeed Kazemitabaar; Justin Chow; Carl Ka To Ma; Barbara J. Ericson; David Weintrop; Tovi Grossman. (2023). Studying the effect of AI Code Generators on Supporting Novice Learners in Introductory Programming. \emph{Proceedings of the 2023 CHI Conference on Human Factors in Computing Systems}. \url{https://doi.org/10.1145/3544548.3580919}.
+\bibitem{kestin2025}Greg Kestin; Kelly Miller; Anna Klales; Timothy Milbourne; Gregorio Ponti. (2025). AI tutoring outperforms in-class active learning: an RCT introducing a novel research-based design in an authentic educational setting. \emph{Scientific Reports}. \url{https://doi.org/10.1038/s41598-025-97652-6}.
+\bibitem{kohen2025}Dan Kohen-Vacs; Maya Usher; Marc Jansen. (2025). Integrating Generative AI into Programming Education: Student Perceptions and the Challenge of Correcting AI Errors. \emph{International Journal of Artificial Intelligence in Education}. \url{https://doi.org/10.1007/s40593-025-00496-4}.
+\bibitem{lau2023}Sam Lau; Philip Guo. (2023). From "Ban It Till We Understand It" to "Resistance is Futile": How University Programming Instructors Plan to Adapt as More Students Use AI Code Generation and Explanation Tools such as ChatGPT and GitHub Copilot. \emph{Proceedings of the 2023 ACM Conference on International Computing Education Research V.1}. \url{https://doi.org/10.1145/3568813.3600138}.
+\bibitem{lepp2026}Marina Lepp; Joosep Kaimre. (2026). Revisiting the Performance of Generative Artificial Intelligence on Introductory Object-Oriented Programming Assessments: Insights from 2026. \emph{arXiv preprint}. \url{https://arxiv.org/abs/2608.16318}.
+\bibitem{liffiton2023}Mark Liffiton; Brad Sheese; Jaromir Savelka; Paul Denny. (2023). CodeHelp: Using Large Language Models with Guardrails for Scalable Support in Programming Classes. \emph{23rd Koli Calling International Conference on Computing Education Research}. \url{https://arxiv.org/html/2308.06921v1}.
+\bibitem{liu2024}Rongxin Liu; Carter Zenke; Charlie Liu; Andrew Holmes; Patrick Thornton; David J. Malan. (2024). Teaching CS50 with AI: Leveraging Generative Artificial Intelligence in Computer Science Education. \emph{Proceedings of the 55th ACM Technical Symposium on Computer Science Education V. 1}. \url{https://doi.org/10.1145/3626252.3630938}.
+\bibitem{liu2025}Rongxin Liu; Julianna Zhao; Benjamin Xu; Christopher Perez; Yuliia Zhukovets; David J. Malan. (2025). Improving AI in CS50: Leveraging Human Feedback for Better Learning. \emph{Proceedings of the 56th ACM Technical Symposium on Computer Science Education V. 1}. \url{https://doi.org/10.1145/3641554.3701945}.
+\bibitem{lyu2024}Wenhan Lyu; Yimeng Wang; Tingting (Rachel) Chung; Yifan Sun; Yixuan Zhang. (2024). Evaluating the Effectiveness of LLMs in Introductory Computer Science Education: A Semester-Long Field Study. \emph{Proceedings of the Eleventh ACM Conference on Learning @ Scale}. \url{https://doi.org/10.1145/3657604.3662036}.
+\bibitem{ma2024hypo}Qianou Ma; Hua Shen; Kenneth Koedinger; Sherry Tongshuang Wu. (2024). How to Teach Programming in the AI Era? Using LLMs as a Teachable Agent for Debugging. \emph{Lecture Notes in Computer Science; Artificial Intelligence in Education}. \url{https://doi.org/10.1007/978-3-031-64302-6_19}.
+\bibitem{ma2026}Boxuan Ma; Huiyong Li; Gen Li; Li Chen; Cheng Tang; Atsushi Shimada; Shin'ichi Konomi. (2026). Three Years with Classroom AI in Introductory Programming: Shifts in Student Awareness, Interaction, and Performance. \emph{arXiv preprint}. \url{https://arxiv.org/abs/2603.22672}.
+\bibitem{manorat2025}Pisut Manorat; Suppawong Tuarob; Siripen Pongpaichet. (2025). Artificial intelligence in computer programming education: A systematic literature review. \emph{Computers and Education: Artificial Intelligence}. \url{https://doi.org/10.1016/j.caeai.2025.100403}.
+\bibitem{nathaniel2025}Jemimah Nathaniel; Solomon Sunday Oyelere; Jarkko Suhonen; Matti Tedre. (2025). Literature Review on the Integration of Generative AI in Programming Education. \emph{International Journal of Artificial Intelligence in Education}. \url{https://doi.org/10.1007/s40593-025-00524-3}.
+\bibitem{penney2025}Jacob Penney; Pawan Acharya; Peter Hilbert; Priyanka Parekh; Anita Sarma; Igor Steinmacher; Marco Aurelio Gerosa. (2025). Outcomes, Perceptions, and Interaction Strategies of Novice Programmers Studying with ChatGPT. \emph{Proceedings of the 7th ACM Conference on Conversational User Interfaces}. \url{https://doi.org/10.1145/3719160.3736625}.
+\bibitem{prather2024}James Prather; Brent N Reeves; Juho Leinonen; Stephen MacNeil; Arisoa S Randrianasolo; Brett A. Becker; Bailey Kimmel; Jared Wright; Ben Briggs. (2024). The Widening Gap: The Benefits and Harms of Generative AI for Novice Programmers. \emph{Proceedings of the 2024 ACM Conference on International Computing Education Research - Volume 1}. \url{https://doi.org/10.1145/3632620.3671116}.
+\bibitem{review2026}Arun Kumar; Thakerng Wongsirichot; Aziz Nanthaamornphong. (2026). Generative AI in computing education: A systematic review and a framework for responsible integration. \emph{Computers and Education: Artificial Intelligence}. \url{https://doi.org/10.1016/j.caeai.2026.100677}.
+\bibitem{savelkaclass2023}Jaromir Savelka; Paul Denny; Mark Liffiton; Brad Sheese. (2023). Efficient Classification of Student Help Requests in Programming Courses Using Large Language Models. \emph{arXiv preprint}. \url{https://arxiv.org/abs/2310.20105}.
+\bibitem{savelka2023}Jaromir Savelka; Arav Agarwal; Marshall An; Chris Bogart; Majd Sakr. (2023). Thrilled by Your Progress! Large Language Models (GPT-4) No Longer Struggle to Pass Assessments in Higher Education Programming Courses. \emph{Proceedings of the 2023 ACM Conference on International Computing Education Research V.1}. \url{https://doi.org/10.1145/3568813.3600142}.
+\bibitem{sheese2024}Brad Sheese; Mark Liffiton; Jaromir Savelka; Paul Denny. (2024). Patterns of Student Help-Seeking When Using a Large Language Model-Powered Programming Assistant. \emph{26th Australasian Computing Education Conference}. \url{https://arxiv.org/html/2310.16984v1}.
+\bibitem{shen2026}Judy Hanwen Shen; Alex Tamkin. (2026). How AI Impacts Skill Formation. \emph{arXiv preprint}. \url{https://arxiv.org/abs/2601.20245}.
+\bibitem{shihab2025}Md Istiak Hossain Shihab; Christopher Hundhausen; Ahsun Tariq; Summit Haque; Yunhan Qiao; Brian Wise Mulanda. (2025). The Effects of GitHub Copilot on Computing Students' Programming Effectiveness, Efficiency, and Processes in Brownfield Coding Tasks. \emph{Proceedings of the 2025 ACM Conference on International Computing Education Research V.1}. \url{https://doi.org/10.1145/3702652.3744219}.
+\bibitem{sun2024}Dan Sun; Azzeddine Boudouaia; Chengcong Zhu; Yan Li. (2024). Would ChatGPT-facilitated programming mode impact college students' programming behaviors, performances, and perceptions? An empirical study. \emph{International Journal of Educational Technology in Higher Education}. \url{https://doi.org/10.1186/s41239-024-00446-5}.
+\bibitem{xue2024}Yuankai Xue; Hanlin Chen; Gina R. Bai; Robert Tairas; Yu Huang. (2024). Does ChatGPT Help With Introductory Programming?An Experiment of Students Using ChatGPT in CS1. \emph{Proceedings of the 46th International Conference on Software Engineering: Software Engineering Education and Training}. \url{https://doi.org/10.1145/3639474.3640076}.
+\bibitem{yang2024}Albert C.M. Yang; Ji-Yang Lin; Cheng-Yan Lin; Hiroaki Ogata. (2024). Enhancing python learning with PyTutor: Efficacy of a ChatGPT-Based intelligent tutoring system in programming education. \emph{Computers and Education: Artificial Intelligence}. \url{https://doi.org/10.1016/j.caeai.2024.100309}.
+\bibitem{yilmaz2023}Ramazan Yilmaz; Fatma Gizem Karaoglan Yilmaz. (2023). The effect of generative artificial intelligence (AI)-based tool use on students' computational thinking skills, programming self-efficacy and motivation. \emph{Computers and Education: Artificial Intelligence}. \url{https://doi.org/10.1016/j.caeai.2023.100147}.
+\bibitem{codeaid2024}Majeed Kazemitabaar; Runlong Ye; Xiaoning Wang; Austin Z. Henley; Paul Denny; Michelle Craig; Tovi Grossman. (2024). CodeAid: Evaluating a Classroom Deployment of an LLM-based Programming Assistant that Balances Student and Educator Needs. \emph{CHI 2024}. \url{https://arxiv.org/html/2401.11314v2}.
+\bibitem{engagement2025}Majeed Kazemitabaar; Oliver Huang; Sangho Suh; Austin Z. Henley; Tovi Grossman. (2025). Exploring the Design Space of Cognitive Engagement Techniques with AI-Generated Code for Enhanced Learning. \emph{IUI 2025}. \url{https://arxiv.org/html/2410.08922v1}.
+\bibitem{xiao2026}Ruiwei Xiao; Runlong Ye; Xinying Hou; Jessica Wen; Harsh Kumar; Michael Liut; John Stamper. (2026). Transforming GenAI Policy to Prompting Instruction: An RCT of Scalable Prompting Interventions in a CS1 Course. \emph{arXiv preprint}. \url{https://arxiv.org/html/2602.16033v1}.
+\bibitem{aleven2002}Vincent Aleven and Kenneth R. Koedinger. (2002). An effective metacognitive strategy: learning by doing and explaining with a computer-based Cognitive Tutor. \emph{Cognitive Science, 26(2), 147-179}. \url{https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog2602_1}.
+\bibitem{singh2026}Anjali Singh; Christopher Brooks; Warren Li; Juho Kim; Xu Wang. (2026). Hint-Writing with Deferred AI Assistance: Fostering Critical Engagement in Data Science Education. \emph{arXiv preprint}. \url{https://arxiv.org/html/2604.19931v1}.
+\bibitem{parsons2025}Xinying Hou; Zihan Wu; Xu Wang; Barbara J. Ericson. (2025). Personalized Parsons Puzzles as Scaffolding Enhance Practice Engagement Over Just Showing LLM-Powered Solutions. \emph{arXiv short paper}. \url{https://arxiv.org/html/2501.09210v1}.
+\bibitem{codeguard2026}Nishat Raihan; Noah Erdachew; Jayoti Devi; Joanna C. S. Santos; Marcos Zampieri. (2026). CodeGuard: Improving LLM Guardrails in CS Education. \emph{Findings of EACL 2026, 937--949}. \url{https://aclanthology.org/2026.findings-eacl.48.pdf}.
+\bibitem{guardcal2025}Hongfu Liu; Hengguan Huang; Xiangming Gu; Hao Wang; Ye Wang. (2025). On Calibration of LLM-based Guard Models for Reliable Content Moderation. \emph{ICLR 2025}. \url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/a99f732df9b668284b449da0214a3286-Abstract-Conference.html}.
+\bibitem{modernbert2025}Benjamin Warner; Antoine Chaffin; Benjamin Clavi\'{e}; Orion Weller; Oskar Hallstr\"{o}m; Said Taghadouini; Alexis Gallagher; Raja Biswas; Faisal Ladhak; Tom Aarsen; Nathan Cooper; Griffin Adams; Jeremy Howard; Iacopo Poli. (2025). Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference. \emph{ACL 2025}. \url{https://aclanthology.org/2025.acl-long.127.pdf}.
+\bibitem{deberta2023}Pengcheng He; Jianfeng Gao; Weizhu Chen. (2023). DeBERTaV3: Improving DeBERTa using ELECTRA-Style Pre-Training with Gradient-Disentangled Embedding Sharing. \emph{ICLR 2023}. \url{https://arxiv.org/abs/2111.09543}.
+\bibitem{sweagent2024}John Yang; Carlos E. Jimenez; Alexander Wettig; Kilian Lieret; Shunyu Yao; Karthik Narasimhan; Ofir Press. (2024). SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering. \emph{NeurIPS 2024}. \url{https://proceedings.neurips.cc/paper_files/paper/2024/hash/5a7c947568c1b1328ccc5230172e1e7c-Abstract-Conference.html}.
+\bibitem{openhands2025}Xingyao Wang; Boxuan Li; Yufan Song; Frank F. Xu; Xiangru Tang; Mingchen Zhuge; Jiayi Pan; Yueqi Song; Bowen Li; Jaskirat Singh; Hoang H. Tran; Fuqiang Li; Ren Ma; Mingzhang Zheng; Bill Qian; Yanjun Shao; Niklas Muennighoff; Yizhe Zhang; Binyuan Hui; Junyang Lin; Robert Brennan; Hao Peng; Heng Ji; Graham Neubig. (2025). OpenHands: An Open Platform for AI Software Developers as Generalist Agents. \emph{ICLR 2025}. \url{https://proceedings.iclr.cc/paper_files/paper/2025/file/a4b6ad6b48850c0c331d1259fc66a69c-Paper-Conference.pdf}.
+\bibitem{deepseekharness2026}DeepSeek-AI. (2026). DeepSeek Harness Architecture. \emph{Official technical documentation}. \url{https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/architecture.md}.
+\bibitem{harnessengineering2026}Hailin Zhong; Shengxin Zhu. (2026). AI Harness Engineering: A Runtime Substrate for Foundation-Model Software Agents. \emph{arXiv preprint}. \url{https://arxiv.org/abs/2605.13357}.
+\bibitem{eduguard2026}S M Asif Hossain; Ruksat Khan Shayoni; M. F. Mridha; Jungpil Shin. (2026). EduGuard: A Safe RAG-Based LLM Tutor for Programming Education. \emph{arXiv v2; authors report ACM ICCA 2026 acceptance}. \url{https://arxiv.org/html/2607.15738v2}.
+\bibitem{mametacognition2025}Boxuan Ma; Huiyong Li; Gen Li; Li Chen; Cheng Tang; Yinjie Xie; Chenghao Gu; Atsushi Shimada; Shin'ichi Konomi. (2025). Scaffolding Metacognition in Programming Education: Understanding Student--AI Interactions and Design Implications. \emph{arXiv preprint}. \url{https://arxiv.org/html/2511.04144v1}.
+\bibitem{aias2025}Mike Perkins; Jasper Roe; Leon Furze. (2025). Reimagining the Artificial Intelligence Assessment Scale (AIAS): A refined framework for educational assessment. \emph{Journal of University Teaching and Learning Practice 22(7)}. \url{https://open-publishing.org/journals/index.php/jutlp/article/download/1707/1096/8595}.
+\bibitem{george2024}Samuel George; Prasun Dewan. (2024). NotebookGPT -- Facilitating and Monitoring Explicit Lightweight Student GPT Help Requests During Programming Exercises. \emph{IUI Companion 2024, 62--65}. \url{https://par.nsf.gov/servlets/purl/10526722}.
+\bibitem{laney2024}Mason Laney; Prasun Dewan. (2024). Human-AI Collaboration in a Student Discussion Forum. \emph{IUI Companion 2024, 74--77}. \url{https://doi.org/10.1145/3640544.3645215}.
+\bibitem{kluger1996}Avraham N. Kluger; Angelo DeNisi. (1996). The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory. \emph{Psychological Bulletin, 119(2), 254--284}. \url{https://doi.org/10.1037/0033-2909.119.2.254}.
+\bibitem{hattie2007}John Hattie; Helen Timperley. (2007). The Power of Feedback. \emph{Review of Educational Research, 77(1), 81--112}. \url{https://doi.org/10.3102/003465430298487}.
+\bibitem{shute2008}Valerie J. Shute. (2008). Focus on Formative Feedback. \emph{Review of Educational Research, 78(1), 153--189}. \url{https://doi.org/10.3102/0034654307313795}.
+\bibitem{wisniewski2020}Benedikt Wisniewski; Klaus Zierer; John Hattie. (2020). The Power of Feedback Revisited: A Meta-Analysis of Educational Feedback Research. \emph{Frontiers in Psychology, 10, Article 3087}. \url{https://doi.org/10.3389/fpsyg.2019.03087}.
+\bibitem{corbett2001}Albert T. Corbett; John R. Anderson. (2001). Locus of feedback control in computer-based tutoring: Impact on learning rate, achievement and attitudes. \emph{Proceedings of CHI 2001, 245--252}. \url{https://doi.org/10.1145/365024.365111}.
+\bibitem{koedinger2007}Kenneth R. Koedinger; Vincent Aleven. (2007). Exploring the Assistance Dilemma in Experiments with Cognitive Tutors. \emph{Educational Psychology Review, 19, 239--264}. \url{https://doi.org/10.1007/s10648-007-9049-0}.
+\bibitem{chi1989}Michelene T. H. Chi; Miriam Bassok; Matthew W. Lewis; Peter Reimann; Robert Glaser. (1989). Self-Explanations: How Students Study and Use Examples in Learning to Solve Problems. \emph{Cognitive Science, 13(2), 145--182}. \url{https://doi.org/10.1207/s15516709cog1302_1}.
+\bibitem{chi1994}Michelene T. H. Chi; Nicholas de Leeuw; Mei-Hung Chiu; Christian LaVancher. (1994). Eliciting Self-Explanations Improves Understanding. \emph{Cognitive Science, 18(3), 439--477}. \url{https://doi.org/10.1207/s15516709cog1803_3}.
+\bibitem{atkinson2003}Robert K. Atkinson and Alexander Renkl and Mary Margaret Merrill. (2003). Transitioning From Studying Examples to Solving Problems: Effects of Self-Explanation Prompts and Fading Worked-Out Steps. \emph{Journal of Educational Psychology, 95(4), 774-783}. \url{https://doi.org/10.1037/0022-0663.95.4.774}.
+\bibitem{renkl2003}Alexander Renkl; Robert K. Atkinson. (2003). Structuring the Transition From Example Study to Problem Solving in Cognitive Skill Acquisition: A Cognitive Load Perspective. \emph{Educational Psychologist, 38(1), 15--22}. \url{https://doi.org/10.1207/S15326985EP3801_3}.
+\bibitem{kalyuga2003}Slava Kalyuga; Paul Ayres; Paul Chandler; John Sweller. (2003). The Expertise Reversal Effect. \emph{Educational Psychologist, 38(1), 23--31}. \url{https://doi.org/10.1207/S15326985EP3801_4}.
+\bibitem{bisra2018}Kiran Bisra; Qing Liu; John C. Nesbit; Farimah Salimi; Philip H. Winne. (2018). Inducing Self-Explanation: a Meta-Analysis. \emph{Educational Psychology Review, 30, 703--725}. \url{https://doi.org/10.1007/s10648-018-9434-x}.
+\bibitem{kapur2008}Manu Kapur. (2008). Productive Failure. \emph{Cognition and Instruction, 26(3), 379--424}. \url{https://doi.org/10.1080/07370000802212669}.
+\bibitem{kapur2014}Manu Kapur. (2014). Productive Failure in Learning Math. \emph{Cognitive Science, 38(5), 1008--1022}. \url{https://doi.org/10.1111/cogs.12107}.
+\bibitem{sinha2021}Tanmay Sinha; Manu Kapur. (2021). When Problem Solving Followed by Instruction Works: Evidence for Productive Failure. \emph{Review of Educational Research, 91(5), 761--798}. \url{https://doi.org/10.3102/00346543211019105}.
+\bibitem{loibl2017}Katharina Loibl; Ido Roll; Nikol Rummel. (2017). Towards a Theory of When and How Problem Solving Followed by Instruction Supports Learning. \emph{Educational Psychology Review, 29(4), 693--715}. \url{https://doi.org/10.1007/s10648-016-9379-x}.
+\bibitem{metcalfe2017}Janet Metcalfe. (2017). Learning from Errors. \emph{Annual Review of Psychology, 68, 465--489}. \url{https://doi.org/10.1146/annurev-psych-010416-044022}.
+\bibitem{kornell2009}Nate Kornell; Matthew Jensen Hays; Robert A. Bjork. (2009). Unsuccessful retrieval attempts enhance subsequent learning. \emph{Journal of Experimental Psychology: Learning, Memory, and Cognition, 35(4), 989--998}. \url{https://doi.org/10.1037/a0015729}.
+\bibitem{huelser2012}Barbie J. Huelser; Janet Metcalfe. (2012). Making related errors facilitates learning, but learners do not know it. \emph{Memory \& Cognition, 40(4), 514--527}. \url{https://doi.org/10.3758/s13421-011-0167-z}.
+\bibitem{pashler2005}Harold Pashler; Nicholas J. Cepeda; John T. Wixted; Doug Rohrer. (2005). When Does Feedback Facilitate Learning of Words?. \emph{Journal of Experimental Psychology: Learning, Memory, and Cognition, 31(1), 3--8}. \url{https://doi.org/10.1037/0278-7393.31.1.3}.
+\bibitem{roediger2006}Henry L. Roediger III; Jeffrey D. Karpicke. (2006). Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention. \emph{Psychological Science, 17(3), 249--255}. \url{https://doi.org/10.1111/j.1467-9280.2006.01693.x}.
+\bibitem{butler2010}Andrew C. Butler. (2010). Repeated Testing Produces Superior Transfer of Learning Relative to Repeated Studying. \emph{Journal of Experimental Psychology: Learning, Memory, and Cognition, 36(5), 1118--1133}. \url{https://doi.org/10.1037/a0019902}.
+\bibitem{yang2021}Chunliang Yang; Liang Luo; Miguel A. Vadillo; Rongjun Yu; David R. Shanks. (2021). Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review. \emph{Psychological Bulletin, 147(4), 399--435}. \url{https://doi.org/10.1037/bul0000309}.
+\bibitem{sweller1985}John Sweller; Graham A. Cooper. (1985). The Use of Worked Examples as a Substitute for Problem Solving in Learning Algebra. \emph{Cognition and Instruction, 2(1), 59--89}. \url{https://doi.org/10.1207/s1532690xci0201_3}.
+\bibitem{vangog2015}Tamara van Gog; Liesbeth Kester; Kim Dirkx; Vincent Hoogerheide; Joris Boerboom; Peter P. J. L. Verkoeijen. (2015). Testing After Worked Example Study Does Not Enhance Delayed Problem-Solving Performance Compared to Restudy. \emph{Educational Psychology Review, 27, 265--289}. \url{https://doi.org/10.1007/s10648-015-9297-3}.
+\bibitem{keith2008}Nina Keith; Michael Frese. (2008). Effectiveness of error management training: A meta-analysis. \emph{Journal of Applied Psychology, 93(1), 59--69}. \url{https://doi.org/10.1037/0021-9010.93.1.59}.
+\bibitem{aleven2000}Vincent Aleven and Kenneth R. Koedinger. (2000). Limitations of Student Control: Do Students Know when They Need Help?. \emph{Intelligent Tutoring Systems, LNCS 1839, 292-303}. \url{https://pact.cs.cmu.edu/koedinger/pubs/Aleven%20&%20Koedinger%202000.pdf}.
+\bibitem{aleven2006}Vincent Aleven and Bruce McLaren and Ido Roll and Kenneth Koedinger. (2006). Toward Meta-cognitive Tutoring: A Model of Help Seeking with a Cognitive Tutor. \emph{International Journal of Artificial Intelligence in Education, 16(2), 101-128}. \url{https://www.cs.cmu.edu/afs/cs/Web/People/bmclaren/pubs/AlevenEtAl-TowardMetaCognitiveTutoring-IJAIED2006.pdf}.
+\bibitem{baker2004}Ryan Shaun Baker and Albert T. Corbett and Kenneth R. Koedinger and Angela Z. Wagner. (2004). Off-Task Behavior in the Cognitive Tutor Classroom: When Students Game the System. \emph{Proceedings of CHI 2004, 383-390}. \url{https://www.cs.cmu.edu/~rsbaker/p383-baker-rev.pdf}.
+\bibitem{baker2006}Ryan S. J. d. Baker and Albert T. Corbett and Kenneth R. Koedinger and Shelley Evenson and Ido Roll and Angela Z. Wagner and Meghan Naim and Jay Raspat and Daniel J. Baker and Joseph E. Beck. (2006). Adapting to When Students Game an Intelligent Tutoring System. \emph{Intelligent Tutoring Systems, LNCS 4053, 392-401}. \url{https://pact.cs.cmu.edu/koedinger/pubs/paper%20%23%2055.pdf}.
+\bibitem{baker2008}Ryan S. J. d. Baker and Albert T. Corbett and Ido Roll and Kenneth R. Koedinger. (2008). Developing a generalizable detector of when students game the system. \emph{User Modeling and User-Adapted Interaction, 18(3), 287-314}. \url{https://pact.cs.cmu.edu/pubs/baker,%20Corbett,%20Koedinger%2008.pdf}.
+\bibitem{baker2010}Ryan S. J. d. Baker and Sidney K. D'Mello and Ma. Mercedes T. Rodrigo and Arthur C. Graesser. (2010). Better to be frustrated than bored: The incidence, persistence, and impact of learners' cognitive-affective states during interactions with three different computer-based learning environments. \emph{International Journal of Human-Computer Studies, 68(4), 223-241}. \url{https://learninganalytics.upenn.edu/ryanbaker/BDRG-IJHCS-Final.pdf}.
+\bibitem{kalyuga2005}Slava Kalyuga and John Sweller. (2005). Rapid dynamic assessment of expertise to improve the efficiency of adaptive e-learning. \emph{Educational Technology Research and Development, 53(3), 83-93}. \url{https://doi.org/10.1007/BF02504800}.
+\bibitem{newman1995}Richard S. Newman and Mahna T. Schwager. (1995). Students' Help Seeking During Problem Solving: Effects of Grade, Goal, and Prior Achievement. \emph{American Educational Research Journal, 32(2), 352-376}. \url{https://journals.sagepub.com/doi/10.3102/00028312032002352}.
+\bibitem{roll2011}Ido Roll and Vincent Aleven and Bruce M. McLaren and Kenneth R. Koedinger. (2011). Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system. \emph{Learning and Instruction, 21(2), 267-280}. \url{https://pact.cs.cmu.edu/koedinger/pubs/Roll,%20Aleven,%20McLaren%20&%20Koedinger%202011.pdf}.
+\bibitem{roll2014}Ido Roll and Ryan S. J. d. Baker and Vincent Aleven and Kenneth R. Koedinger. (2014). On the Benefits of Seeking (and Avoiding) Help in Online Problem-Solving Environments. \emph{Journal of the Learning Sciences, 23(4), 537-560}. \url{https://doi.org/10.1080/10508406.2014.883977}.
+\bibitem{ryan1997}Allison M. Ryan and Paul R. Pintrich. (1997). "Should I Ask for Help?" The Role of Motivation and Attitudes in Adolescents' Help Seeking in Math Class. \emph{Journal of Educational Psychology, 89(2), 329-341}. \url{https://doi.org/10.1037/0022-0663.89.2.329}.
+\bibitem{shih2008}Benjamin Shih and Kenneth R. Koedinger and Richard Scheines. (2008). A Response Time Model for Bottom-Out Hints as Worked Examples. \emph{Proceedings of the First International Conference on Educational Data Mining, 117-126}. \url{https://www.cmu.edu/dietrich/philosophy/docs/scheines/Shih_Koedinger_Scheines_2008_EDM.pdf}.
+\bibitem{tetzlaff2025}Leonard Tetzlaff and Bianca Simonsmeier and Tabea Peters and Garvin Brod. (2025). A cornerstone of adaptivity -- A meta-analysis of the expertise reversal effect. \emph{Learning and Instruction, 98, 102142}. \url{https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf}.
+\bibitem{bloom1968}Benjamin S. Bloom. (1968). Learning for Mastery. \emph{Evaluation Comment, 1(2)}. \url{https://files.eric.ed.gov/fulltext/ED053419.pdf}.
+\bibitem{butler1988}Ruth Butler. (1988). Enhancing and undermining intrinsic motivation: The effects of task-involving and ego-involving evaluation on interest and performance. \emph{British Journal of Educational Psychology, 58(1), 1-14}. \url{https://doi.org/10.1111/j.2044-8279.1988.tb00874.x}.
+\bibitem{mueller1998}Claudia M. Mueller; Carol S. Dweck. (1998). Praise for intelligence can undermine children's motivation and performance. \emph{Journal of Personality and Social Psychology, 75(1), 33-52}. \url{https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf}.
+\bibitem{patall2008}Erika A. Patall; Harris Cooper; Jorgianne Civey Robinson. (2008). The effects of choice on intrinsic motivation and related outcomes: A meta-analysis of research findings. \emph{Psychological Bulletin, 134(2), 270-300}. \url{https://selfdeterminationtheory.org/wp-content/uploads/2019/10/2008_PatallCooperRobinson_PsychBulletin.pdf}.
+\bibitem{jang2010}Hyungshim Jang; Johnmarshall Reeve; Edward L. Deci. (2010). Engaging students in learning activities: It is not autonomy support or structure but autonomy support and structure. \emph{Journal of Educational Psychology, 102(3), 588-600}. \url{https://eric.ed.gov/?id=EJ892818}.
+\bibitem{bureau2022}Julien S. Bureau; Joshua L. Howard; Jane X. Y. Chong; Fr\'{e}d\'{e}ric Guay. (2022). Pathways to Student Motivation: A Meta-Analysis of Antecedents of Autonomous and Controlled Motivations. \emph{Review of Educational Research, 92(1), 46-72}. \url{https://doi.org/10.3102/00346543211042426}.
+\bibitem{howard2021}Joshua L. Howard; Julien Bureau; Fr\'{e}d\'{e}ric Guay; Jane X. Y. Chong; Richard M. Ryan. (2021). Student Motivation and Associated Outcomes: A Meta-Analysis From Self-Determination Theory. \emph{Perspectives on Psychological Science, 16(6), 1300-1323}. \url{https://doi.org/10.1177/1745691620966789}.
+\bibitem{yeager2014}David Scott Yeager; Valerie Purdie-Vaughns; Julio Garcia; Nancy Apfel; Patti Brzustoski; Allison Master; William T. Hessert; Matthew E. Williams; Geoffrey L. Cohen. (2014). Breaking the cycle of mistrust: Wise interventions to provide critical feedback across the racial divide. \emph{Journal of Experimental Psychology: General, 143(2), 804-824}. \url{https://columbia.edu/cu/psychology/vpvaughns/assets/pdfs/Yeager_Breaking_the_Cycle_2013.pdf}.
+\bibitem{okonofua2016}Jason A. Okonofua; David Paunesku; Gregory M. Walton. (2016). Brief intervention to encourage empathic discipline cuts suspension rates in half among adolescents. \emph{Proceedings of the National Academy of Sciences, 113(19), 5221-5226}. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC4868443/}.
+\bibitem{okonofua2022}Jason A. Okonofua; J. Parker Goyer; Constance A. Lindsay; Johnetta Haugabrook; Gregory M. Walton. (2022). A scalable empathic-mindset intervention reduces group disparities in school suspensions. \emph{Science Advances, 8(12), eabj0691}. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC8942350/}.
+\bibitem{bradshaw2010}Catherine P. Bradshaw; Mary M. Mitchell; Philip J. Leaf. (2010). Examining the Effects of Schoolwide Positive Behavioral Interventions and Supports on Student Outcomes. \emph{Journal of Positive Behavior Interventions, 12(3), 133-148}. \url{https://www.ojp.gov/library/publications/examining-effects-schoolwide-positive-behavioral-interventions-and-supports}.
+\bibitem{acosta2019}Joie Acosta; Matthew Chinman; Patricia Ebener; Patrick S. Malone; Andrea Phillips; Asa Wilks. (2019). Evaluation of a Whole-School Change Intervention: Findings from a Two-Year Cluster-Randomized Trial of the Restorative Practices Intervention. \emph{Journal of Youth and Adolescence, 48(5), 876-890}. \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC6508973/}.
+\bibitem{augustine2018}Catherine H. Augustine; John Engberg; Geoffrey E. Grimm; Emma Lee; Elaine Lin Wang; Karen Christianson; Andrea A. Joseph. (2018). Can Restorative Practices Improve School Climate and Curb Suspensions? An Evaluation of the Impact of Restorative Practices in a Mid-Sized Urban School District. \emph{RAND Corporation, RR-2840-DOJ}. \url{https://www.rand.org/pubs/research_reports/RR2840.html}.
+\bibitem{gregory2024}Anne Gregory; Francis L. Huang; Allison Rae Ward-Seidel. (2024). Adolescent Exposure to Restorative Practices and Their Perceptions of Support, Structure, and Bullying in the School Climate. \emph{AERA Open, 10}. \url{https://doi.org/10.1177/23328584241288525}.
+\bibitem{wood1976}David Wood and Jerome S. Bruner and Gail Ross. (1976). The role of tutoring in problem solving. \emph{Journal of Child Psychology and Psychiatry, 17(2), 89-100}. \url{https://doi.org/10.1111/j.1469-7610.1976.tb00381.x}.
+\bibitem{black1998}Paul Black and Dylan Wiliam. (1998). Assessment and Classroom Learning. \emph{Assessment in Education: Principles, Policy \& Practice, 5(1), 7-74}. \url{https://assess.ucr.edu/sites/default/files/2019-02/blackwiliam_1998.pdf}.
+\bibitem{guskey1988}Thomas R. Guskey and Therese D. Pigott. (1988). Research on Group-Based Mastery Learning Programs: A Meta-Analysis. \emph{The Journal of Educational Research, 81(4), 197-216}. \url{https://doi.org/10.1080/00220671.1988.10885824}.
+\end{thebibliography}\end{document}
