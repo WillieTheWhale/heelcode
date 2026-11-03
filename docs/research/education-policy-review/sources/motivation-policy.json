@@ -1,0 +1,300 @@
+[
+  {
+    "key": "bloom1968",
+    "year": 1968,
+    "doi": null,
+    "url": "https://files.eric.ed.gov/fulltext/ED053419.pdf",
+    "design": "Historical theoretical synthesis; not a new trial.",
+    "claim": "Instructional time and corrective assistance should be adapted toward specified mastery.",
+    "limitations": "Historical proposals are not current effect estimates.",
+    "access": "Full primary ERIC reprint inspected.",
+    "authors": [
+      "Benjamin S. Bloom"
+    ],
+    "title": "Learning for Mastery",
+    "venue": "Evaluation Comment, 1(2), 1–12",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "butler1988",
+    "year": 1988,
+    "doi": "10.1111/j.2044-8279.1988.tb00874.x",
+    "url": "https://doi.org/10.1111/j.2044-8279.1988.tb00874.x",
+    "design": "12 classes assigned to feedback conditions; 132 selected fifth/sixth graders.",
+    "claim": "Comments outperformed grades and grades plus comments for task interest and performance.",
+    "limitations": "Short tasks and selected elementary pupils.",
+    "access": "Publisher abstract inspected; primary reprint available.",
+    "authors": [
+      "Ruth Butler"
+    ],
+    "title": "Enhancing and undermining intrinsic motivation: The effects of task-involving and ego-involving evaluation on interest and performance",
+    "venue": "British Journal of Educational Psychology, 58(1), 1-14",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "mueller1998",
+    "year": 1998,
+    "doi": "10.1037/0022-3514.75.1.33",
+    "url": "https://www.columbia.edu/cu/psychology/courses/3615/Readings/Mueller_Dweck.pdf",
+    "design": "Six fifth-grade praise experiments.",
+    "claim": "Intelligence praise produced poorer post-setback motivation and performance than effort praise.",
+    "limitations": "Specific short-task manipulations; no universal praise recommendation.",
+    "access": "Full primary paper via Columbia inspected.",
+    "authors": [
+      "Claudia M. Mueller",
+      "Carol S. Dweck"
+    ],
+    "title": "Praise for intelligence can undermine children's motivation and performance",
+    "venue": "Journal of Personality and Social Psychology, 75(1), 33-52",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "patall2008",
+    "year": 2008,
+    "doi": "10.1037/0033-2909.134.2.270",
+    "url": "https://selfdeterminationtheory.org/wp-content/uploads/2019/10/2008_PatallCooperRobinson_PsychBulletin.pdf",
+    "design": "Meta-analysis of 41 child/adult studies.",
+    "claim": "Choice improved motivation and related outcomes on average, with important moderators.",
+    "limitations": "Often brief/laboratory manipulations; choice is not unrestricted delegation.",
+    "access": "Full author-archive paper inspected.",
+    "authors": [
+      "Erika A. Patall",
+      "Harris Cooper",
+      "Jorgianne Civey Robinson"
+    ],
+    "title": "The effects of choice on intrinsic motivation and related outcomes: A meta-analysis of research findings",
+    "venue": "Psychological Bulletin, 134(2), 270-300",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "jang2010",
+    "year": 2010,
+    "doi": "10.1037/a0019682",
+    "url": "https://eric.ed.gov/?id=EJ892818",
+    "design": "Observational: 133 classrooms and 1,584 grade 9–11 students.",
+    "claim": "Autonomy support and structure predicted behavioral engagement; support uniquely predicted self-reported engagement.",
+    "limitations": "Correlational; engagement is distinct from learning.",
+    "access": "ERIC author-supplied abstract inspected; Crossref metadata verified.",
+    "authors": [
+      "Hyungshim Jang",
+      "Johnmarshall Reeve",
+      "Edward L. Deci"
+    ],
+    "title": "Engaging students in learning activities: It is not autonomy support or structure but autonomy support and structure",
+    "venue": "Journal of Educational Psychology, 102(3), 588-600",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "bureau2022",
+    "year": 2022,
+    "doi": "10.3102/00346543211042426",
+    "url": "https://doi.org/10.3102/00346543211042426",
+    "design": "Meta-analysis: 144 samples and 79,079 primary-to-university students.",
+    "claim": "Teacher support associated with need satisfaction and autonomous motivation; competence was strongest need predictor.",
+    "limitations": "Pooled correlations and modeled pathways cannot establish causal direction.",
+    "access": "Full publisher article inspected; issue 2022, online 2021.",
+    "authors": [
+      "Julien S. Bureau",
+      "Joshua L. Howard",
+      "Jane X. Y. Chong",
+      "Frédéric Guay"
+    ],
+    "title": "Pathways to Student Motivation: A Meta-Analysis of Antecedents of Autonomous and Controlled Motivations",
+    "venue": "Review of Educational Research, 92(1), 46-72",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "howard2021",
+    "year": 2021,
+    "doi": "10.1177/1745691620966789",
+    "url": "https://doi.org/10.1177/1745691620966789",
+    "design": "Meta-analysis: 344 samples, 223,209 participants, 26 outcome categories.",
+    "claim": "Intrinsic motivation and personal value associated with favorable outcomes; external regulation lacked performance/persistence associations.",
+    "limitations": "Predominantly associations; not an experiment removing sanctions.",
+    "access": "Publisher abstract inspected; author preprint available.",
+    "authors": [
+      "Joshua L. Howard",
+      "Julien Bureau",
+      "Frédéric Guay",
+      "Jane X. Y. Chong",
+      "Richard M. Ryan"
+    ],
+    "title": "Student Motivation and Associated Outcomes: A Meta-Analysis From Self-Determination Theory",
+    "venue": "Perspectives on Psychological Science, 16(6), 1300-1323",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "wisniewski2020",
+    "year": 2020,
+    "doi": "10.3389/fpsyg.2019.03087",
+    "url": "https://doi.org/10.3389/fpsyg.2019.03087",
+    "design": "Meta-analysis: 435 studies, 994 effects, >61,000 learners.",
+    "claim": "Mean feedback learning effect d=0.48; heterogeneous, moderated by information content.",
+    "limitations": "Pooled effect is not an estimate for AI refusal wording.",
+    "access": "Full publisher article inspected; published 2020 despite DOI year.",
+    "authors": [
+      "Benedikt Wisniewski",
+      "Klaus Zierer",
+      "John Hattie"
+    ],
+    "title": "The Power of Feedback Revisited: A Meta-Analysis of Educational Feedback Research",
+    "venue": "Frontiers in Psychology, 10, Article 3087",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "yeager2014",
+    "year": 2014,
+    "doi": "10.1037/a0033906",
+    "url": "https://columbia.edu/cu/psychology/vpvaughns/assets/pdfs/Yeager_Breaking_the_Cycle_2013.pdf",
+    "design": "Three double-blind randomized middle/high-school field experiments.",
+    "claim": "Credible high standards plus assurance increased revision and writing quality; effects varied with identity and mistrust.",
+    "limitations": "Human relationships and institutional fairness matter; no race-based AI rule follows.",
+    "access": "Full primary paper via Columbia inspected; issue 2014, online 2013.",
+    "authors": [
+      "David Scott Yeager",
+      "Valerie Purdie-Vaughns",
+      "Julio Garcia",
+      "Nancy Apfel",
+      "Patti Brzustoski",
+      "Allison Master",
+      "William T. Hessert",
+      "Matthew E. Williams",
+      "Geoffrey L. Cohen"
+    ],
+    "title": "Breaking the cycle of mistrust: Wise interventions to provide critical feedback across the racial divide",
+    "venue": "Journal of Experimental Psychology: General, 143(2), 804-824",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "okonofua2016",
+    "year": 2016,
+    "doi": "10.1073/pnas.1523698113",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4868443/",
+    "design": "Field experiment: 31 randomized teachers and 1,682 middle-school pupils.",
+    "claim": "Empathic-mindset intervention reduced suspensions; abstract rates 9.6% versus 4.8%.",
+    "limitations": "Small teacher sample; disciplinary outcome, not learning. Separate vignette experiment used college students.",
+    "access": "Full primary article inspected.",
+    "authors": [
+      "Jason A. Okonofua",
+      "David Paunesku",
+      "Gregory M. Walton"
+    ],
+    "title": "Brief intervention to encourage empathic discipline cuts suspension rates in half among adolescents",
+    "venue": "Proceedings of the National Academy of Sciences, 113(19), 5221-5226",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "okonofua2022",
+    "year": 2022,
+    "doi": "10.1126/sciadv.abj0691",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8942350/",
+    "design": "Active-control field study: 66 randomized teachers, 5,822 pupils.",
+    "claim": "Racial suspension disparity reduced 10.6 to 5.9 percentage points; overall randomized-teacher effect nonsignificant two-tailed, p=.130.",
+    "limitations": "45% denotes disparity reduction; one district, distinguish subgroup and overall effects.",
+    "access": "Full article methods/results inspected.",
+    "authors": [
+      "Jason A. Okonofua",
+      "J. Parker Goyer",
+      "Constance A. Lindsay",
+      "Johnetta Haugabrook",
+      "Gregory M. Walton"
+    ],
+    "title": "A scalable empathic-mindset intervention reduces group disparities in school suspensions",
+    "venue": "Science Advances, 8(12), eabj0691",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "bradshaw2010",
+    "year": 2010,
+    "doi": "10.1177/1098300709334798",
+    "url": "https://www.ojp.gov/library/publications/examining-effects-schoolwide-positive-behavioral-interventions-and-supports",
+    "design": "Five-year randomized effectiveness trial: 37 elementary schools.",
+    "claim": "SWPBIS training schools showed implementation fidelity and fewer suspensions/referrals.",
+    "limitations": "Multifaceted organizational intervention; abstract does not establish general academic gains.",
+    "access": "Publisher-supplied abstract through federal research record inspected; Crossref metadata verified.",
+    "authors": [
+      "Catherine P. Bradshaw",
+      "Mary M. Mitchell",
+      "Philip J. Leaf"
+    ],
+    "title": "Examining the Effects of Schoolwide Positive Behavioral Interventions and Supports on Student Outcomes",
+    "venue": "Journal of Positive Behavior Interventions, 12(3), 133-148",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "acosta2019",
+    "year": 2019,
+    "doi": "10.1007/s10964-019-01013-2",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6508973/",
+    "design": "Two-year cluster trial; analyzed 2,771 pupils at 13 middle schools.",
+    "claim": "Null assignment effects; favorable restorative-exposure correlations.",
+    "limitations": "Modest implementation, limited treatment contrast, predominantly white sample; correlations not causal effects.",
+    "access": "Primary abstract/conclusion inspected through PMC indexing; direct access intermittently blocked.",
+    "authors": [
+      "Joie Acosta",
+      "Matthew Chinman",
+      "Patricia Ebener",
+      "Patrick S. Malone",
+      "Andrea Phillips",
+      "Asa Wilks"
+    ],
+    "title": "Evaluation of a Whole-School Change Intervention: Findings from a Two-Year Cluster-Randomized Trial of the Restorative Practices Intervention",
+    "venue": "Journal of Youth and Adolescence, 48(5), 876-890",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "augustine2018",
+    "year": 2018,
+    "doi": "10.7249/RR2840",
+    "url": "https://www.rand.org/pubs/research_reports/RR2840.html",
+    "design": "Randomized two-year restorative-practice evaluation: 44 Pittsburgh schools.",
+    "claim": "Lower suspensions and some disparities; no academic gains, worse grades 6–8 academic outcomes.",
+    "limitations": "One district/program; disciplinary benefit cannot stand in for learning.",
+    "access": "Official primary-report summary/key findings inspected; full report available. Full author names checked against official RAND report page.",
+    "authors": [
+      "Catherine H. Augustine",
+      "John Engberg",
+      "Geoffrey E. Grimm",
+      "Emma Lee",
+      "Elaine Lin Wang",
+      "Karen Christianson",
+      "Andrea A. Joseph"
+    ],
+    "title": "Can Restorative Practices Improve School Climate and Curb Suspensions? An Evaluation of the Impact of Restorative Practices in a Mid-Sized Urban School District",
+    "venue": "RAND Corporation, RR-2840-DOJ",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  },
+  {
+    "key": "gregory2024",
+    "year": 2024,
+    "doi": "10.1177/23328584241288525",
+    "url": "https://doi.org/10.1177/23328584241288525",
+    "design": "Cluster trial: 18 schools, 2,248 grade 5–12 pupils.",
+    "claim": "Null one-year student-climate assignment effects; favorable exposure correlations.",
+    "limitations": "One district, partial control exposure, interrupted later data; correlations not causal effects.",
+    "access": "Full publisher article inspected.",
+    "authors": [
+      "Anne Gregory",
+      "Francis L. Huang",
+      "Allison Rae Ward-Seidel"
+    ],
+    "title": "Adolescent Exposure to Restorative Practices and Their Perceptions of Support, Structure, and Bullying in the School Climate",
+    "venue": "AERA Open, 10",
+    "verified_at": "2026-10-08",
+    "transfer_status": "Heelcode applications are design inferences, not tested source findings."
+  }
+]
