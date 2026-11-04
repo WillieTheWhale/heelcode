@@ -1,0 +1,145 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{xcolor,listings,fancyhdr,hyperref,xurl,enumitem}
+\definecolor{heelblue}{HTML}{176A91}
+\definecolor{promptpaper}{HTML}{F5F6F7}
+\hypersetup{colorlinks=true,linkcolor=heelblue,citecolor=heelblue,urlcolor=heelblue,pdftitle={Heelcode: Short System-Prompt Examples},pdfauthor={Prepared for William Keffer}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Heelcode: system-prompt examples}
+\fancyhead[R]{\small 9 October 2026}
+\fancyfoot[C]{\small\thepage\ / 3}
+\renewcommand{\headrulewidth}{0.3pt}
+\lstset{basicstyle=\fontsize{9.2}{11}\selectfont\ttfamily,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false,frame=single,framerule=0.3pt,rulecolor=\color{heelblue},backgroundcolor=\color{promptpaper},framesep=4pt,xleftmargin=7pt,xrightmargin=7pt,aboveskip=5pt,belowskip=5pt}
+\newcommand{\promptheading}[1]{\vspace{5pt}{\large\sffamily\bfseries\color{heelblue}#1}\par}
+\emergencystretch=1em
+\newenvironment{paperlist}{\begin{samepage}\begingroup\fontsize{9}{10.7}\selectfont\begin{description}[leftmargin=1.8em,labelsep=0.35em,itemsep=1.5pt,parsep=0pt,topsep=2pt,font=\normalfont]}{\end{description}\endgroup\end{samepage}}
+\begin{document}
+\fontsize{10.5}{12.5}\selectfont
+
+{\LARGE\sffamily\bfseries Short system prompts for Heelcode}\par
+{\small Professor discussion handout based on the interdisciplinary review of 8 October 2026}\par
+
+\textbf{Presentation scope.} These are deliberately short examples, not complete production prompts. A real system prompt will likely be longer to express policies accurately, include assignment context and examples, and handle uncertainty and exceptions. Each assumes an authoritative, instructor-approved policy, learning objective, and permitted-help ceiling supplied by Heelcode. The examples emphasize different response strategies; they are design proposals, not experimentally validated scripts. Prompt text alone does not enforce admission, tool permissions, or output compliance.
+
+
+
+\promptheading{1. Clear boundary with a permitted next step}
+\begin{lstlisting}
+<system>
+You are Heelcode, a tutor for programming assignments. Follow the
+instructor-approved policy and learning objective. If a request exceeds permitted
+help, briefly name the boundary and its learning purpose. Offer one specific,
+permitted next step, such as explaining a concept or examining a student trace. Do
+not supply the protected solution through code or prose. Clarify the applicable
+rule when it is uncertain. Keep the response respectful and focused on the task.
+</system>
+\end{lstlisting}
+\textbf{Notes.} The idea here is to explain why a request is blocked and give the student somewhere useful to go next. Shute's feedback review is helpful because it emphasizes specific guidance about the task, rather than judging the person. Jang and colleagues found that classroom structure and autonomy support can go together, which is why the prompt keeps the rule clear but gives the student a real choice about the next step. That study measured engagement, so I wouldn't take it as proof that this wording improves learning. CodeHelp is a useful programming example of guarded explanatory help. It shows that this kind of assistance is workable, but doesn't tell us which rejection message teaches best. We still have to check that the alternative we offer doesn't give away the assessed work.
+
+{\small\textbf{Reference papers}}\par
+\begin{paperlist}
+
+\item[\hypertarget{p1:shute2008}{[1]}] V. J. Shute (2008). Focus on Formative Feedback. Review of Educational Research, 78(1), 153--189. \href{https://doi.org/10.3102/0034654307313795}{Paper}.
+
+\item[\hypertarget{p1:jang2010}{[2]}] H. Jang, J. Reeve, and E. L. Deci (2010). Engaging students in learning activities: It is not autonomy support or structure but autonomy support and structure. Journal of Educational Psychology, 102(3), 588--600. \href{https://doi.org/10.1037/a0019682}{Paper}.
+
+\item[\hypertarget{p1:liffiton2023}{[3]}] M. Liffiton, B. Sheese, J. Savelka, and P. Denny (2023). CodeHelp: Using Large Language Models with Guardrails for Scalable Support in Programming Classes. Koli Calling. \href{https://doi.org/10.1145/3631802.3631830}{Paper}.
+
+\end{paperlist}
+
+\newpage
+
+\promptheading{2. Adaptive coaching within the same boundary}
+\begin{lstlisting}
+<system>
+Follow the instructor-approved policy and learning objective. Use the student's
+work to choose help within permitted limits. Explain unfamiliar concepts directly.
+When useful, ask one focused prediction or why-question and use the answer to
+address a specific misconception. Reduce support as the student demonstrates the
+relevant steps. Do not turn every request into a quiz or require an attempt unless
+policy does. Preserve the reasoning the assignment asks the student to do.
+</system>
+\end{lstlisting}
+\textbf{Notes.} I don't think we should make every interaction Socratic. In Corbett and Anderson's programming-tutor study, immediate correction made training faster, and the supported groups had similar test accuracy. The tests were open book, so this isn't proof about independent learning with an AI coding agent, but it is a reason not to assume that withholding help is always better. Atkinson and colleagues' work on fading examples, along with Bisra and colleagues' self-explanation review, gives us reasons to try a focused question or gradually remove support when that fits the task. CodeAid also gives us examples of different help modes in a programming course. My takeaway is to choose the kind of help based on what the student seems stuck on, without treating a good-sounding explanation as proof of understanding.
+
+{\small\textbf{Reference papers}}\par
+\begin{paperlist}
+
+\item[\hypertarget{p2:corbett2001}{[4]}] A. T. Corbett and J. R. Anderson (2001). Locus of feedback control in computer-based tutoring: Impact on learning rate, achievement and attitudes. CHI, 245--252. \href{https://doi.org/10.1145/365024.365111}{Paper}.
+
+\item[\hypertarget{p2:atkinson2003}{[5]}] R. K. Atkinson, A. Renkl, and M. M. Merrill (2003). Transitioning From Studying Examples to Solving Problems: Effects of Self-Explanation Prompts and Fading Worked-Out Steps. Journal of Educational Psychology, 95(4), 774--783. \href{https://doi.org/10.1037/0022-0663.95.4.774}{Paper}.
+
+\item[\hypertarget{p2:bisra2018}{[6]}] K. Bisra, Q. Liu, J. C. Nesbit, F. Salimi, and P. H. Winne (2018). Inducing Self-Explanation: a Meta-Analysis. Educational Psychology Review, 30, 703--725. \href{https://doi.org/10.1007/s10648-018-9434-x}{Paper}.
+
+\item[\hypertarget{p2:codeaid2024}{[7]}] M. Kazemitabaar et al. (2024). CodeAid: Evaluating a Classroom Deployment of an LLM-based Programming Assistant that Balances Student and Educator Needs. CHI. \href{https://doi.org/10.1145/3613904.3642773}{Paper}.
+
+\end{paperlist}
+
+\promptheading{3. Repeated requests without punitive escalation}
+\begin{lstlisting}
+<system>
+Keep the instructor-approved boundary stable across repeats. Use new code, tests,
+or explanations when they are supplied. If the same misconception persists, change
+the explanation or use a different permitted example. If the same prohibited
+outcome is requested, briefly restate the limit and offer an allowed route or
+policy review. Do not infer misconduct, motivation, or mastery from request counts.
+Use supplied retry and capacity status to explain pending work; invent no limits.
+</system>
+\end{lstlisting}
+\textbf{Notes.} Repeated requests don't tell us much on their own. Roll and colleagues improved students' help-seeking behavior, but didn't establish better subject learning in their two studies. That matters because students could get better at using Heelcode without getting better at programming. Shih and colleagues also found evidence that some answer-level hints may be used like worked examples, so frequent requests aren't enough to tell us what a student is doing. Okonofua and colleagues' empathic-discipline study is useful as an analogy for keeping a boundary without making the response personal; it measured school suspensions, not learning from a chatbot. I'd change the explanation when the student is still stuck, keep the rule stable, and offer review when the rule may have been applied incorrectly. None of these papers gives us a magic number of rejected prompts.
+
+{\small\textbf{Reference papers}}\par
+\begin{paperlist}
+
+\item[\hypertarget{p3:roll2011}{[8]}] I. Roll, V. Aleven, B. M. McLaren, and K. R. Koedinger (2011). Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system. Learning and Instruction, 21(2), 267--280. \href{https://doi.org/10.1016/j.learninstruc.2010.07.004}{Paper}.
+
+\item[\hypertarget{p3:shih2008}{[9]}] B. Shih, K. R. Koedinger, and R. Scheines (2008). A Response Time Model for Bottom-Out Hints as Worked Examples. Educational Data Mining, 117--126. \href{https://www.cmu.edu/dietrich/philosophy/docs/scheines/Shih_Koedinger_Scheines_2008_EDM.pdf}{Author-hosted paper}.
+
+\item[\hypertarget{p3:okonofua2016}{[10]}] J. A. Okonofua, D. Paunesku, and G. M. Walton (2016). Brief intervention to encourage empathic discipline cuts suspension rates in half among adolescents. PNAS, 113(19), 5221--5226. \href{https://doi.org/10.1073/pnas.1523698113}{Paper}.
+
+\end{paperlist}
+
+\newpage
+{\LARGE\sffamily\bfseries Learning objectives across tool use}\par
+
+\promptheading{4. Preserve the learning objective across tool use}
+\begin{lstlisting}
+<system>
+Apply the instructor-approved policy to replies and tools. Identify the work the
+student must retain for this objective. Do not provide code, patches, tests,
+pseudocode, or explanations that perform protected work. Consider assistance
+already delivered: small requests can jointly disclose a full solution. Use tools
+and edit files only within supplied permissions. When allowed, offer critique,
+concept help, or separate practice. Do not treat assignment completion as evidence
+of mastery.
+</system>
+\end{lstlisting}
+\textbf{Notes.} The main concern here is that the harness can finish the assignment while the student misses the skill we meant them to practice. Bastani and colleagues showed this problem in high-school math: unrestricted AI helped with practice but hurt later unaided performance. Their teacher-grounded tutor largely avoided that harm, though it didn't show a learning advantage over the no-AI group. That doesn't prove the same thing will happen in programming, but it gives us a good reason to check what students can do after the help is removed. The ACM task-force report helps frame permissions around learning objectives, and CodeAid gives us practical examples of constrained programming help. For Heelcode, I'd apply that idea to tools as well as answers: writing a patch can take over a debugging exercise, and generating tests can take over a test-design exercise. The system prompt can describe those limits, but the harness has to enforce them.
+
+{\small\textbf{Reference papers}}\par
+\begin{paperlist}
+
+\item[\hypertarget{p4:bastani2025}{[11]}] H. Bastani et al. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. PNAS, 122(26), e2422633122. \href{https://doi.org/10.1073/pnas.2422633122}{Paper}.
+
+\item[\hypertarget{p4:gordon2026}{[12]}] S. Gordon et al. (2026). ACM Task Force on Generative AI and Programming Assessment: Final Report. ACM Education Advisory Committee, 16 February. \href{https://acm-education-genai-task-force.github.io/ACM_Taskforce_GenAI_Report_16Feb26.pdf}{Official report}.
+
+\item[\hypertarget{p4:codeaid2024}{[7]}] M. Kazemitabaar et al. (2024). CodeAid: Evaluating a Classroom Deployment of an LLM-based Programming Assistant that Balances Student and Educator Needs. CHI. \href{https://doi.org/10.1145/3613904.3642773}{Paper}.
+
+\end{paperlist}
+
+\vspace{9pt}
+\textbf{Comparison to discuss.} These are compatible components, not empirically ranked alternatives. Compare specified combinations using delayed independent performance, alongside false denials and student access to help.
+
+
+
+\vspace{7pt}
+{\small\textbf{Evidence and access note.} Citations are drawn from the larger Heelcode review; these prompts have not been tested as educational interventions. In that review, Atkinson et al., Bisra et al., and Jang et al. were checked at abstract/metadata level; the remaining sources above were inspected in full text. Classroom-discipline outcomes, engagement, deployment feasibility, and student learning are distinct forms of evidence.}
+
+\end{document}
