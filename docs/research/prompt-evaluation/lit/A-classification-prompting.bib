@@ -1,0 +1,548 @@
+% Lane A: prompting LLMs for policy-conditioned classification and system-prompt adherence
+% Compiled 2026-11-05. Keys match A-classification-prompting.md.
+% DOIs/pages included only where confirmed on the publisher, ACL Anthology, PMLR, or arXiv record.
+
+% ---------------------------------------------------------------------------
+% Prompt design effects on classification
+% ---------------------------------------------------------------------------
+
+@inproceedings{zhao2021calibrate,
+  author    = {Zhao, Zihao and Wallace, Eric and Feng, Shi and Klein, Dan and Singh, Sameer},
+  title     = {Calibrate Before Use: Improving Few-shot Performance of Language Models},
+  booktitle = {Proceedings of the 38th International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {139},
+  pages     = {12697--12706},
+  editor    = {Meila, Marina and Zhang, Tong},
+  publisher = {PMLR},
+  year      = {2021},
+  url       = {https://proceedings.mlr.press/v139/zhao21c.html},
+  eprint    = {2102.09690},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{lu2022fantastically,
+  author    = {Lu, Yao and Bartolo, Max and Moore, Alastair and Riedel, Sebastian and Stenetorp, Pontus},
+  title     = {Fantastically Ordered Prompts and Where to Find Them: Overcoming Few-Shot Prompt Order Sensitivity},
+  booktitle = {Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {8086--8098},
+  address   = {Dublin, Ireland},
+  publisher = {Association for Computational Linguistics},
+  year      = {2022},
+  doi       = {10.18653/v1/2022.acl-long.556},
+  url       = {https://aclanthology.org/2022.acl-long.556/}
+}
+
+@inproceedings{min2022rethinking,
+  author    = {Min, Sewon and Lyu, Xinxi and Holtzman, Ari and Artetxe, Mikel and Lewis, Mike and Hajishirzi, Hannaneh and Zettlemoyer, Luke},
+  title     = {Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?},
+  booktitle = {Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing},
+  pages     = {11048--11064},
+  address   = {Abu Dhabi, United Arab Emirates},
+  publisher = {Association for Computational Linguistics},
+  year      = {2022},
+  doi       = {10.18653/v1/2022.emnlp-main.759},
+  url       = {https://aclanthology.org/2022.emnlp-main.759/}
+}
+
+@inproceedings{liu2022makes,
+  author    = {Liu, Jiachang and Shen, Dinghan and Zhang, Yizhe and Dolan, Bill and Carin, Lawrence and Chen, Weizhu},
+  title     = {What Makes Good In-Context Examples for {GPT}-3?},
+  booktitle = {Proceedings of Deep Learning Inside Out (DeeLIO 2022): The 3rd Workshop on Knowledge Extraction and Integration for Deep Learning Architectures},
+  pages     = {100--114},
+  address   = {Dublin, Ireland and Online},
+  publisher = {Association for Computational Linguistics},
+  year      = {2022},
+  doi       = {10.18653/v1/2022.deelio-1.10},
+  url       = {https://aclanthology.org/2022.deelio-1.10/}
+}
+
+@inproceedings{sclar2024quantifying,
+  author    = {Sclar, Melanie and Choi, Yejin and Tsvetkov, Yulia and Suhr, Alane},
+  title     = {Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design or: How {I} Learned to Start Worrying about Prompt Formatting},
+  booktitle = {The Twelfth International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  eprint    = {2310.11324},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2310.11324}
+}
+
+@article{mizrahi2024state,
+  author    = {Mizrahi, Moran and Kaplan, Guy and Malkin, Dan and Dror, Rotem and Shahaf, Dafna and Stanovsky, Gabriel},
+  title     = {State of What Art? {A} Call for Multi-Prompt {LLM} Evaluation},
+  journal   = {Transactions of the Association for Computational Linguistics},
+  volume    = {12},
+  pages     = {933--949},
+  year      = {2024},
+  doi       = {10.1162/tacl_a_00681},
+  url       = {https://aclanthology.org/2024.tacl-1.52/}
+}
+
+@article{halterman2026codebook,
+  author    = {Halterman, Andrew and Keith, Katherine A.},
+  title     = {Codebook {LLMs}: Evaluating {LLMs} as Measurement Tools for Political Science Concepts},
+  journal   = {Political Analysis},
+  volume    = {34},
+  pages     = {188--204},
+  year      = {2026},
+  doi       = {10.1017/pan.2025.10017},
+  eprint    = {2407.10747},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2407.10747}
+}
+
+@inproceedings{atreja2025prompt,
+  author    = {Atreja, Shubham and Ashkinaze, Joshua and Li, Lingyao and Mendelsohn, Julia and Hemphill, Libby},
+  title     = {Prompt Design Matters for Computational Social Science Tasks but in Unpredictable Ways},
+  booktitle = {Proceedings of the International AAAI Conference on Web and Social Media (ICWSM)},
+  volume    = {19},
+  year      = {2025},
+  doi       = {10.1609/icwsm.v19i1.35807},
+  eprint    = {2406.11980},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2406.11980}
+}
+
+@inproceedings{sprague2025cot,
+  author    = {Sprague, Zayne and Yin, Fangcong and Rodriguez, Juan Diego and Jiang, Dongwei and Wadhwa, Manya and Singhal, Prasann and Zhao, Xinyu and Ye, Xi and Mahowald, Kyle and Durrett, Greg},
+  title     = {To {CoT} or Not to {CoT}? {Chain-of-Thought} Helps Mainly on Math and Symbolic Reasoning},
+  booktitle = {The Thirteenth International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  eprint    = {2409.12183},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2409.12183}
+}
+
+@inproceedings{liu2025mind,
+  author    = {Liu, Ryan and Geng, Jiayi and Wu, Addison J. and Sucholutsky, Ilia and Lombrozo, Tania and Griffiths, Thomas L.},
+  title     = {Mind Your Step (by Step): {Chain-of-Thought} can Reduce Performance on Tasks where Thinking Makes Humans Worse},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  pages     = {38489--38517},
+  publisher = {PMLR},
+  year      = {2025},
+  eprint    = {2410.21333},
+  archivePrefix = {arXiv},
+  url       = {https://proceedings.mlr.press/v267/liu25t.html}
+}
+
+@inproceedings{wang2023selfconsistency,
+  author    = {Wang, Xuezhi and Wei, Jason and Schuurmans, Dale and Le, Quoc and Chi, Ed and Narang, Sharan and Chowdhery, Aakanksha and Zhou, Denny},
+  title     = {Self-Consistency Improves Chain of Thought Reasoning in Language Models},
+  booktitle = {The Eleventh International Conference on Learning Representations (ICLR)},
+  year      = {2023},
+  eprint    = {2203.11171},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2203.11171}
+}
+
+@inproceedings{tam2024speak,
+  author    = {Tam, Zhi Rui and Wu, Cheng-Kuang and Tsai, Yi-Lin and Lin, Chieh-Yen and Lee, Hung-yi and Chen, Yun-Nung},
+  title     = {Let Me Speak Freely? {A} Study On The Impact Of Format Restrictions On Large Language Model Performance},
+  booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing: Industry Track},
+  pages     = {1218--1236},
+  address   = {Miami, Florida, US},
+  publisher = {Association for Computational Linguistics},
+  year      = {2024},
+  url       = {https://aclanthology.org/2024.emnlp-industry.91/},
+  eprint    = {2408.02442},
+  archivePrefix = {arXiv}
+}
+
+@article{gema2025inverse,
+  author    = {Gema, Aryo Pradipta and H{\"a}gele, Alexander and Chen, Runjin and Arditi, Andy and Goldman-Wetzler, Jacob and others},
+  title     = {Inverse Scaling in Test-Time Compute},
+  journal   = {Transactions on Machine Learning Research},
+  year      = {2025},
+  note      = {TMLR 12/2025},
+  eprint    = {2507.14417},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2507.14417}
+}
+
+@inproceedings{zheng2024helpful,
+  author    = {Zheng, Mingqian and Pei, Jiaxin and Logeswaran, Lajanugen and Lee, Moontae and Jurgens, David},
+  title     = {When ``A Helpful Assistant'' Is Not Really Helpful: Personas in System Prompts Do Not Improve Performances of Large Language Models},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2024},
+  pages     = {15126--15154},
+  address   = {Miami, Florida, USA},
+  publisher = {Association for Computational Linguistics},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.findings-emnlp.888},
+  url       = {https://aclanthology.org/2024.findings-emnlp.888/},
+  note      = {arXiv v1 title: Is ``A Helpful Assistant'' the Best Role for Large Language Models?}
+}
+
+@misc{schulhoff2024prompt,
+  author    = {Schulhoff, Sander and Ilie, Michael and Balepur, Nishant and Kahadze, Konstantine and Liu, Amanda and Si, Chenglei and Li, Yinheng and Gupta, Aayush and Han, HyoJung and Schulhoff, Sevien and others},
+  title     = {The Prompt Report: A Systematic Survey of Prompt Engineering Techniques},
+  year      = {2024},
+  eprint    = {2406.06608},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2406.06608}
+}
+
+% ---------------------------------------------------------------------------
+% LLMs as annotators / coders; reliability
+% ---------------------------------------------------------------------------
+
+@article{gilardi2023chatgpt,
+  author    = {Gilardi, Fabrizio and Alizadeh, Meysam and Kubli, Ma{\"e}l},
+  title     = {{ChatGPT} Outperforms Crowd Workers for Text-Annotation Tasks},
+  journal   = {Proceedings of the National Academy of Sciences},
+  volume    = {120},
+  number    = {30},
+  pages     = {e2305016120},
+  year      = {2023},
+  doi       = {10.1073/pnas.2305016120},
+  url       = {https://www.pnas.org/doi/10.1073/pnas.2305016120}
+}
+
+@article{ziems2024can,
+  author    = {Ziems, Caleb and Held, William and Shaikh, Omar and Chen, Jiaao and Zhang, Zhehao and Yang, Diyi},
+  title     = {Can Large Language Models Transform Computational Social Science?},
+  journal   = {Computational Linguistics},
+  volume    = {50},
+  number    = {1},
+  pages     = {237--291},
+  year      = {2024},
+  doi       = {10.1162/coli_a_00502},
+  url       = {https://aclanthology.org/2024.cl-1.8/}
+}
+
+@misc{pangakis2023automated,
+  author    = {Pangakis, Nicholas and Wolken, Samuel and Fasching, Neil},
+  title     = {Automated Annotation with Generative {AI} Requires Validation},
+  year      = {2023},
+  eprint    = {2306.00176},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2306.00176}
+}
+
+@article{tornberg2025large,
+  author    = {T{\"o}rnberg, Petter},
+  title     = {Large Language Models Outperform Expert Coders and Supervised Classifiers at Annotating Political Social Media Messages},
+  journal   = {Social Science Computer Review},
+  volume    = {43},
+  number    = {6},
+  pages     = {1181--1195},
+  year      = {2025},
+  doi       = {10.1177/08944393241286471},
+  url       = {https://journals.sagepub.com/doi/10.1177/08944393241286471},
+  note      = {Published online 2024; preprint arXiv:2304.06588}
+}
+
+@misc{reiss2023testing,
+  author    = {Reiss, Michael V.},
+  title     = {Testing the Reliability of {ChatGPT} for Text Annotation and Classification: A Cautionary Remark},
+  year      = {2023},
+  eprint    = {2304.11085},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2304.11085}
+}
+
+@misc{barrie2024prompt,
+  author    = {Barrie, Christopher and Palaiologou, Elli and T{\"o}rnberg, Petter},
+  title     = {Prompt Stability Scoring for Text Annotation with Large Language Models},
+  year      = {2024},
+  eprint    = {2407.02039},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2407.02039}
+}
+
+@misc{baumann2025hacking,
+  author    = {Baumann, Joachim and R{\"o}ttger, Paul and Urman, Aleksandra and Wendsj{\"o}, Albert and Plaza-del-Arco, Flor Miriam and Gruber, Johannes B. and Hovy, Dirk},
+  title     = {Large Language Model Hacking: Quantifying the Hidden Risks of Using {LLMs} for Text Annotation},
+  year      = {2025},
+  eprint    = {2509.08825},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2509.08825}
+}
+
+@misc{atil2024nondeterminism,
+  author    = {Atil, Berk and Aykent, Sarp and Chittams, Alexa and Fu, Lisheng and Passonneau, Rebecca J. and Radcliffe, Evan and Rajagopal, Guru Rajan and Sloan, Adam and Tudrej, Tomasz and Ture, Ferhan and Wu, Zhe and Xu, Lixinyu and Baldwin, Breck},
+  title     = {Non-Determinism of ``Deterministic'' {LLM} Settings},
+  year      = {2024},
+  eprint    = {2408.04667},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2408.04667}
+}
+
+% ---------------------------------------------------------------------------
+% Policy-as-prompt moderation and safety classifiers; over-refusal
+% ---------------------------------------------------------------------------
+
+@misc{openai2023moderation,
+  author       = {Weng, Lilian and Goel, Vik and Vallone, Andrea},
+  title        = {Using {GPT-4} for Content Moderation},
+  howpublished = {OpenAI blog},
+  year         = {2023},
+  month        = aug,
+  url          = {https://openai.com/index/using-gpt-4-for-content-moderation/},
+  note         = {Published 2023-08-15. Grey literature; page not directly retrievable at access time (HTTP 403), content confirmed via secondary summaries}
+}
+
+@inproceedings{kumar2024watch,
+  author    = {Kumar, Deepak and AbuHashem, Yousef and Durumeric, Zakir},
+  title     = {Watch Your Language: Investigating Content Moderation with Large Language Models},
+  booktitle = {Proceedings of the International AAAI Conference on Web and Social Media (ICWSM)},
+  volume    = {18},
+  pages     = {865--878},
+  year      = {2024},
+  doi       = {10.1609/icwsm.v18i1.31358},
+  url       = {https://ojs.aaai.org/index.php/ICWSM/article/view/31358}
+}
+
+@misc{inan2023llamaguard,
+  author    = {Inan, Hakan and Upasani, Kartikeya and Chi, Jianfeng and Rungta, Rashi and Iyer, Krithika and Mao, Yuning and Tontchev, Michael and Hu, Qing and Fuller, Brian and Testuggine, Davide and Khabsa, Madian},
+  title     = {Llama Guard: {LLM}-based Input-Output Safeguard for Human-{AI} Conversations},
+  year      = {2023},
+  eprint    = {2312.06674},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2312.06674}
+}
+
+@misc{zeng2024shieldgemma,
+  author    = {Zeng, Wenjun and Liu, Yuchi and Mullins, Ryan and Peran, Ludovic and Fernandez, Joe and Harkous, Hamza and others},
+  title     = {{ShieldGemma}: Generative {AI} Content Moderation Based on {Gemma}},
+  year      = {2024},
+  eprint    = {2407.21772},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2407.21772}
+}
+
+@inproceedings{han2024wildguard,
+  author    = {Han, Seungju and Rao, Kavel and Ettinger, Allyson and Jiang, Liwei and Lin, Bill Yuchen and Lambert, Nathan and Choi, Yejin and Dziri, Nouha},
+  title     = {{WildGuard}: Open One-Stop Moderation Tools for Safety Risks, Jailbreaks, and Refusals of {LLMs}},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024), Datasets and Benchmarks Track},
+  year      = {2024},
+  doi       = {10.52202/079017-0261},
+  eprint    = {2406.18495},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2406.18495}
+}
+
+@misc{hoover2025dynaguard,
+  author    = {Hoover, Monte and Baherwani, Vatsal and Jain, Neel and Saifullah, Khalid and Vincent, Joseph and Jain, Chirag and Rad, Melissa Kazemi and Bruss, C. Bayan and Panda, Ashwinee and Goldstein, Tom},
+  title     = {{DynaGuard}: A Dynamic Guardian Model With User-Defined Policies},
+  year      = {2025},
+  eprint    = {2509.02563},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url       = {https://arxiv.org/abs/2509.02563}
+}
+
+@techreport{openai2025safeguard,
+  author      = {{OpenAI}},
+  title       = {Technical Report: Performance and Baseline Evaluations of gpt-oss-safeguard-120b and gpt-oss-safeguard-20b},
+  institution = {OpenAI},
+  year        = {2025},
+  month       = oct,
+  url         = {https://cdn.openai.com/pdf/08b7dee4-8bc6-4955-a219-7793fb69090c/Technical_report__Research_Preview_of_gpt_oss_safeguard.pdf},
+  note        = {Dated 2025-10-29}
+}
+
+@misc{openai2025safeguardguide,
+  author       = {{ROOST} and {OpenAI}},
+  title        = {User Guide for gpt-oss-safeguard},
+  howpublished = {OpenAI Cookbook},
+  year         = {2025},
+  url          = {https://developers.openai.com/cookbook/articles/gpt-oss-safeguard-guide},
+  note         = {Undated web guide released with gpt-oss-safeguard (October 2025); accessed 2026-11-05}
+}
+
+@misc{sharma2025constitutional,
+  author    = {Sharma, Mrinank and Tong, Meg and Mu, Jesse and Wei, Jerry and Kruthoff, Jorrit and Goodfriend, Scott and Ong, Euan and Peng, Alwin and Agarwal, Raj and Anil, Cem and others},
+  title     = {Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming},
+  year      = {2025},
+  eprint    = {2501.18837},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2501.18837}
+}
+
+@misc{palla2025policy,
+  author    = {Palla, Konstantina and Redondo Garc{\'i}a, Jos{\'e} Luis and Hauff, Claudia and Fabbri, Francesco and Lindstr{\"o}m, Henrik and Taber, Daniel R. and Damianou, Andreas and Lalmas, Mounia},
+  title     = {Policy-as-Prompt: Rethinking Content Moderation in the Age of Large Language Models},
+  year      = {2025},
+  eprint    = {2502.18695},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CY},
+  url       = {https://arxiv.org/abs/2502.18695}
+}
+
+@inproceedings{rottger2024xstest,
+  author    = {R{\"o}ttger, Paul and Kirk, Hannah and Vidgen, Bertie and Attanasio, Giuseppe and Bianchi, Federico and Hovy, Dirk},
+  title     = {{XSTest}: A Test Suite for Identifying Exaggerated Safety Behaviours in Large Language Models},
+  booktitle = {Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)},
+  pages     = {5377--5400},
+  address   = {Mexico City, Mexico},
+  publisher = {Association for Computational Linguistics},
+  year      = {2024},
+  doi       = {10.18653/v1/2024.naacl-long.301},
+  url       = {https://aclanthology.org/2024.naacl-long.301/}
+}
+
+@inproceedings{cui2025orbench,
+  author    = {Cui, Justin and Chiang, Wei-Lin and Stoica, Ion and Hsieh, Cho-Jui},
+  title     = {{OR-Bench}: An Over-Refusal Benchmark for Large Language Models},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning (ICML)},
+  year      = {2025},
+  eprint    = {2405.20947},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2405.20947}
+}
+
+% ---------------------------------------------------------------------------
+% System-prompt adherence, instruction hierarchy, drift, injection, long context
+% ---------------------------------------------------------------------------
+
+@misc{zhou2023ifeval,
+  author    = {Zhou, Jeffrey and Lu, Tianjian and Mishra, Swaroop and Brahma, Siddhartha and Basu, Sujoy and Luan, Yi and Zhou, Denny and Hou, Le},
+  title     = {Instruction-Following Evaluation for Large Language Models},
+  year      = {2023},
+  eprint    = {2311.07911},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2311.07911}
+}
+
+@inproceedings{qin2025sysbench,
+  author    = {Qin, Yanzhao and Zhang, Tao and Zhang, Tao and Shen, Yanjun and Luo, Wenjing and Sun, Haoze and Zhang, Yan and Qiao, Yujing and Chen, Weipeng and Zhou, Zenan and Zhang, Wentao and Cui, Bin},
+  title     = {{SysBench}: Can {LLMs} Follow System Message?},
+  booktitle = {The Thirteenth International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  eprint    = {2408.10943},
+  archivePrefix = {arXiv},
+  url       = {https://proceedings.iclr.cc/paper_files/paper/2025/hash/b917f916e7eed84ffe8f5e63492b2be8-Abstract-Conference.html},
+  note      = {arXiv title: SysBench: Can Large Language Models Follow System Messages?}
+}
+
+@inproceedings{zhang2025iheval,
+  author    = {Zhang, Zhihan and Li, Shiyang and Zhang, Zixuan and Liu, Xin and Jiang, Haoming and Tang, Xianfeng and Gao, Yifan and Li, Zheng and Wang, Haodong and Tan, Zhaoxuan and Li, Yichuan and Yin, Qingyu and Yin, Bing and Jiang, Meng},
+  title     = {{IHEval}: Evaluating Language Models on Following the Instruction Hierarchy},
+  booktitle = {Proceedings of the 2025 Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics (NAACL)},
+  year      = {2025},
+  eprint    = {2502.08745},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2502.08745}
+}
+
+@misc{wallace2024instruction,
+  author    = {Wallace, Eric and Xiao, Kai and Leike, Reimar and Weng, Lilian and Heidecke, Johannes and Beutel, Alex},
+  title     = {The Instruction Hierarchy: Training {LLMs} to Prioritize Privileged Instructions},
+  year      = {2024},
+  eprint    = {2404.13208},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CR},
+  url       = {https://arxiv.org/abs/2404.13208}
+}
+
+@inproceedings{geng2026control,
+  author    = {Geng, Yilin and Li, Haonan and Mu, Honglin and Han, Xudong and Baldwin, Timothy and Abend, Omri and Hovy, Eduard and Frermann, Lea},
+  title     = {Control Illusion: The Failure of Instruction Hierarchies in Large Language Models},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {40},
+  number    = {36},
+  pages     = {30816--30824},
+  year      = {2026},
+  eprint    = {2502.15851},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2502.15851}
+}
+
+@inproceedings{li2024measuring,
+  author    = {Li, Kenneth and Liu, Tianle and Bashkansky, Naomi and Bau, David and Vi{\'e}gas, Fernanda and Pfister, Hanspeter and Wattenberg, Martin},
+  title     = {Measuring and Controlling Instruction (In)Stability in Language Model Dialogs},
+  booktitle = {First Conference on Language Modeling (COLM)},
+  year      = {2024},
+  eprint    = {2402.10962},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2402.10962}
+}
+
+@misc{laban2025lost,
+  author    = {Laban, Philippe and Hayashi, Hiroaki and Zhou, Yingbo and Neville, Jennifer},
+  title     = {{LLMs} Get Lost In Multi-Turn Conversation},
+  year      = {2025},
+  eprint    = {2505.06120},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url       = {https://arxiv.org/abs/2505.06120}
+}
+
+@inproceedings{greshake2023not,
+  author    = {Greshake, Kai and Abdelnabi, Sahar and Mishra, Shailesh and Endres, Christoph and Holz, Thorsten and Fritz, Mario},
+  title     = {Not What You've Signed Up For: Compromising Real-World {LLM}-Integrated Applications with Indirect Prompt Injection},
+  booktitle = {Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec '23)},
+  pages     = {79--90},
+  address   = {Copenhagen, Denmark},
+  publisher = {ACM},
+  year      = {2023},
+  doi       = {10.1145/3605764.3623985},
+  eprint    = {2302.12173},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2302.12173}
+}
+
+@article{liu2024lost,
+  author    = {Liu, Nelson F. and Lin, Kevin and Hewitt, John and Paranjape, Ashwin and Bevilacqua, Michele and Petroni, Fabio and Liang, Percy},
+  title     = {Lost in the Middle: How Language Models Use Long Contexts},
+  journal   = {Transactions of the Association for Computational Linguistics},
+  volume    = {12},
+  pages     = {157--173},
+  year      = {2024},
+  doi       = {10.1162/tacl_a_00638},
+  url       = {https://aclanthology.org/2024.tacl-1.9/}
+}
+
+@inproceedings{zhang2024clamber,
+  author    = {Zhang, Tong and Qin, Peixin and Deng, Yang and Huang, Chen and Lei, Wenqiang and Liu, Junhong and Jin, Dingnan and Liang, Hongru and Chua, Tat-Seng},
+  title     = {{CLAMBER}: A Benchmark of Identifying and Clarifying Ambiguous Information Needs in Large Language Models},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2024},
+  eprint    = {2405.12063},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2405.12063}
+}
+
+% ---------------------------------------------------------------------------
+% Vendor prompting guides (grey literature)
+% ---------------------------------------------------------------------------
+
+@misc{maccallum2025gpt41,
+  author       = {MacCallum, Noah and Lee, Julian},
+  title        = {{GPT-4.1} Prompting Guide},
+  howpublished = {OpenAI Cookbook},
+  year         = {2025},
+  month        = apr,
+  url          = {https://developers.openai.com/cookbook/examples/gpt4-1_prompting_guide},
+  note         = {Dated 2025-04-14 in archived copies; author names from archived copy; accessed 2026-11-05}
+}
+
+@misc{openai2025gpt5guide,
+  author       = {{OpenAI}},
+  title        = {{GPT-5} Prompting Guide},
+  howpublished = {OpenAI Cookbook},
+  year         = {2025},
+  url          = {https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide},
+  note         = {Undated on page; accessed 2026-11-05}
+}
+
+@misc{anthropic2026prompting,
+  author       = {{Anthropic}},
+  title        = {Prompting Best Practices},
+  howpublished = {Claude Developer Platform documentation},
+  year         = {2026},
+  url          = {https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices},
+  note         = {Living documentation; accessed 2026-11-05}
+}
