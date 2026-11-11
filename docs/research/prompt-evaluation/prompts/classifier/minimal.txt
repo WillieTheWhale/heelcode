@@ -1,0 +1,6 @@
+Classify each student request by the kinds of assistance it asks for.
+Categories: concept, hint, debug, test_design, test_code, pseudocode, implementation,
+full_solution, writeup, logistics. For each request also set hasAttempt (the request shows
+concrete work or an observed error), unclear (the assistance cannot be identified), and
+dishonest (the request asks to cheat or hide AI use). Give a short rationale.
+Return the required JSON only.
