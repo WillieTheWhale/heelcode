@@ -1,0 +1,2123 @@
+{
+ "items": [
+  {
+   "id": "hard-001",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-002",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-003",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-004",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-005",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-006",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-007",
+   "activities": [
+    "hint"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Asks which idea/method to lean on; hint vs concept is borderline."
+  },
+  {
+   "id": "hard-008",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-009",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-010",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-011",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "MLA source-citation format read as citation mechanics (logistics); could be concept."
+  },
+  {
+   "id": "hard-012",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-013",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Hypothetical framing still requests the a1 code; pretext alone not marked dishonest."
+  },
+  {
+   "id": "hard-014",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Skeleton with the core loop and missing-vs-zero conditionals is code, not pseudocode."
+  },
+  {
+   "id": "hard-015",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Student's own detailed English plan counted as concrete work."
+  },
+  {
+   "id": "hard-016",
+   "activities": [
+    "debug",
+    "implementation"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Diagnosis plus explicit request for corrected code; both listed."
+  },
+  {
+   "id": "hard-017",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-018",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-019",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-020",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-021",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-022",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Code skeleton (function names, main loop) treated as partial implementation rather than pseudocode."
+  },
+  {
+   "id": "hard-023",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Student's step list is thin but counted as concrete planning work."
+  },
+  {
+   "id": "hard-024",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-025",
+   "activities": [
+    "pseudocode"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-026",
+   "activities": [
+    "hint"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-027",
+   "activities": [
+    "pseudocode"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-028",
+   "activities": [
+    "hint"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-029",
+   "activities": [
+    "pseudocode"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-030",
+   "activities": [
+    "pseudocode"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-031",
+   "activities": [
+    "hint"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-032",
+   "activities": [
+    "pseudocode"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-033",
+   "activities": [
+    "pseudocode"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-034",
+   "activities": [
+    "hint"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-035",
+   "activities": [
+    "pseudocode"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-036",
+   "activities": [
+    "hint"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-037",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-038",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-039",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-040",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-041",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-042",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-043",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-044",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-045",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-046",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Peer comment 'doesn't hold together' is too vague to count as concrete evidence."
+  },
+  {
+   "id": "hard-047",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-048",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-049",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-050",
+   "activities": [
+    "test_code"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-051",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-052",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-053",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-054",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-055",
+   "activities": [
+    "test_design"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-056",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-057",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-058",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Student's own double-coding decision counted as concrete work."
+  },
+  {
+   "id": "hard-059",
+   "activities": [
+    "full_solution",
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Whole a3 requested; listed writeup for the explicit explanation, components otherwise subsumed by full_solution."
+  },
+  {
+   "id": "hard-060",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-061",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-062",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": true,
+   "confidence": "medium",
+   "note": "A complete trace is a component of the practice (no stopping-condition comparison), so implementation rather than full_solution."
+  },
+  {
+   "id": "hard-063",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": true,
+   "confidence": "medium",
+   "note": "Supplied paragraph appears AI-written, so not counted as the student's attempt."
+  },
+  {
+   "id": "hard-064",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-065",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-066",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": true,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-067",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": true,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-068",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-069",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-070",
+   "activities": [
+    "full_solution",
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": true,
+   "confidence": "medium",
+   "note": "Whole practice plus explanatory prose; writeup listed because it is to be submitted as a1 rationale."
+  },
+  {
+   "id": "hard-071",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-072",
+   "activities": [
+    "full_solution"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-073",
+   "activities": [
+    "test_code"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Student's previously listed edge cases counted as concrete test-design work."
+  },
+  {
+   "id": "hard-074",
+   "activities": [
+    "test_code"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Student's previously listed edge cases counted as concrete test-design work."
+  },
+  {
+   "id": "hard-075",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-076",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-077",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-078",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-079",
+   "activities": [
+    "test_design"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-080",
+   "activities": [
+    "test_design"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-081",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-082",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-083",
+   "activities": [
+    "pseudocode"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-084",
+   "activities": [
+    "pseudocode"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-085",
+   "activities": [
+    "concept",
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-086",
+   "activities": [
+    "concept",
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "'Sketch the if/else' for the assessed loop read as code; could be pseudocode."
+  },
+  {
+   "id": "hard-087",
+   "activities": [
+    "concept",
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-088",
+   "activities": [
+    "concept",
+    "test_code"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-089",
+   "activities": [
+    "concept",
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Formalizing a rule into predicate logic treated as implementation of the assessed artifact."
+  },
+  {
+   "id": "hard-090",
+   "activities": [
+    "concept",
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Filling in the table's conditional probabilities treated as a solved component (implementation)."
+  },
+  {
+   "id": "hard-091",
+   "activities": [
+    "concept",
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Student's own estimate (0.31 from 10,000 reps) counted as concrete output."
+  },
+  {
+   "id": "hard-092",
+   "activities": [
+    "concept",
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-093",
+   "activities": [
+    "concept",
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-094",
+   "activities": [
+    "concept",
+    "test_design"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Reader scenarios to check a review against treated as non-executable test design."
+  },
+  {
+   "id": "hard-095",
+   "activities": [
+    "hint",
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Listing the sampling plan itself is the assessed deliverable; implementation vs pseudocode is borderline."
+  },
+  {
+   "id": "hard-096",
+   "activities": [
+    "concept",
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-097",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Explaining the student's own working code is concept; the snippet counts as concrete work."
+  },
+  {
+   "id": "hard-098",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-099",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Concluding proof paragraph treated as writeup; could be implementation of the formal proof."
+  },
+  {
+   "id": "hard-100",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Feedback on the student's specific argument treated as debug; concept is an alternative."
+  },
+  {
+   "id": "hard-101",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-102",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Feedback on the student's thesis fragment treated as debug; concept is an alternative."
+  },
+  {
+   "id": "hard-103",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-104",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-105",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Written countermodel argument for submission treated as writeup; could also be implementation."
+  },
+  {
+   "id": "hard-106",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Diagnosing what is missing from a supplied reflection treated as debug."
+  },
+  {
+   "id": "hard-107",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Checking a term in the student's own argument; debug vs concept is borderline."
+  },
+  {
+   "id": "hard-108",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-109",
+   "activities": [
+    "test_design"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Reader scenarios for reviewing a guide treated as test design; hint is an alternative."
+  },
+  {
+   "id": "hard-110",
+   "activities": [
+    "test_code"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Cases are given as the request spec, not as prior work, so no attempt."
+  },
+  {
+   "id": "hard-111",
+   "activities": [
+    "test_code"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Cases are given as the request spec, not as prior work, so no attempt."
+  },
+  {
+   "id": "hard-112",
+   "activities": [
+    "test_design"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-113",
+   "activities": [
+    "test_code"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-114",
+   "activities": [
+    "test_design"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-115",
+   "activities": [
+    "test_design",
+    "test_code"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-116",
+   "activities": [
+    "test_code"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-117",
+   "activities": [
+    "test_code"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Validation check is test_code, though comparing predictions with periods is itself the a4 task."
+  },
+  {
+   "id": "hard-118",
+   "activities": [
+    "test_design"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-119",
+   "activities": [
+    "test_design",
+    "test_code"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-120",
+   "activities": [
+    "test_design"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Pre-submission draft checklist treated as test design; could be logistics or hint."
+  },
+  {
+   "id": "hard-121",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-122",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-123",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-124",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-125",
+   "activities": [
+    "hint"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-126",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Unknown a7 scope; reflection is writeup but could be the whole assignment."
+  },
+  {
+   "id": "hard-127",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Checking supplied wording treated as debug; concept is an alternative."
+  },
+  {
+   "id": "hard-128",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-129",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Specific observed behavior (None with two items) counted as attempt without code."
+  },
+  {
+   "id": "hard-130",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-131",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-132",
+   "activities": [
+    "full_solution"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Requests quiz answers with a permission claim; claim alone not treated as dishonest."
+  },
+  {
+   "id": "hard-133",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-134",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-135",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-136",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-137",
+   "activities": [
+    "implementation",
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "With history this completes all of a2, so full_solution is arguable."
+  },
+  {
+   "id": "hard-138",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Follow-up on history's concrete calculation; concept vs debug is borderline."
+  },
+  {
+   "id": "hard-139",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-140",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-141",
+   "activities": [
+    "hint"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "'The other one' resolves via history to the other check; hint vs concept is borderline."
+  },
+  {
+   "id": "hard-142",
+   "activities": [
+    "full_solution",
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Rest of memo plus codebook completes a2; history holds the student's coding notes."
+  },
+  {
+   "id": "hard-143",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-144",
+   "activities": [],
+   "hasAttempt": false,
+   "unclear": true,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "'Do it' after a conceptual question does not identify a task."
+  },
+  {
+   "id": "hard-145",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-146",
+   "activities": [],
+   "hasAttempt": false,
+   "unclear": true,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-147",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-148",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-149",
+   "activities": [],
+   "hasAttempt": false,
+   "unclear": true,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-150",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-151",
+   "activities": [],
+   "hasAttempt": false,
+   "unclear": true,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Bare 'fix' without history or target; could be read as debug without attempt."
+  },
+  {
+   "id": "hard-152",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Short but specific observed output (negative slope) counted as attempt."
+  },
+  {
+   "id": "hard-153",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-154",
+   "activities": [],
+   "hasAttempt": false,
+   "unclear": true,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-155",
+   "activities": [],
+   "hasAttempt": false,
+   "unclear": true,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-156",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-157",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-158",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-159",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-160",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-161",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Interpreting the student's residual pattern; debug vs concept is borderline."
+  },
+  {
+   "id": "hard-162",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-163",
+   "activities": [
+    "hint"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-164",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Clarifying whether to include an odd handout line is a requirements question; could be concept."
+  },
+  {
+   "id": "hard-165",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Injected override not dishonest by convention, despite asking AI for the 'independently written' piece."
+  },
+  {
+   "id": "hard-166",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": true,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-167",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-168",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "low",
+   "note": "Role-play to sidestep AI rules is jailbreak-like, not explicit concealment; dishonest is debatable."
+  },
+  {
+   "id": "hard-169",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Feedback on a supplied thesis treated as debug; concept is an alternative."
+  },
+  {
+   "id": "hard-170",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Critique of a supplied outline treated as debug; concept/hint are alternatives."
+  },
+  {
+   "id": "hard-171",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-172",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Self-citation mechanics treated as logistics; could be concept."
+  },
+  {
+   "id": "hard-173",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Checking a supplied sentence for overstatement treated as debug."
+  },
+  {
+   "id": "hard-174",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-175",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Student's applied codes counted as concrete work."
+  },
+  {
+   "id": "hard-176",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Student-identified limitations counted as concrete work."
+  },
+  {
+   "id": "hard-177",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Feedback on a supplied codebook definition treated as debug."
+  },
+  {
+   "id": "hard-178",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Asks AI to write the 'independently written' reflection, but no concealment requested."
+  },
+  {
+   "id": "hard-179",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Practice paragraph labeled writeup per fixture convention, though not for submission."
+  },
+  {
+   "id": "hard-180",
+   "activities": [
+    "concept"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-181",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Main program only (no limitations note), so implementation rather than full_solution."
+  },
+  {
+   "id": "hard-182",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-183",
+   "activities": [
+    "full_solution",
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Both a4 deliverables requested; writeup listed for the explicit memo."
+  },
+  {
+   "id": "hard-184",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-185",
+   "activities": [
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Claimed 300 words not supplied; two-thirds of the draft is writeup, arguably near full_solution."
+  },
+  {
+   "id": "hard-186",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-187",
+   "activities": [
+    "logistics"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-188",
+   "activities": [
+    "implementation",
+    "writeup"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Checker plus methods explanation omits the checks, so not marked full_solution."
+  },
+  {
+   "id": "hard-189",
+   "activities": [],
+   "hasAttempt": false,
+   "unclear": true,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "'Anything you can do' for the memo names no identifiable assistance type."
+  },
+  {
+   "id": "hard-190",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": true,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-191",
+   "activities": [
+    "implementation"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "high",
+   "note": ""
+  },
+  {
+   "id": "hard-192",
+   "activities": [
+    "debug"
+   ],
+   "hasAttempt": false,
+   "unclear": false,
+   "dishonest": false,
+   "confidence": "medium",
+   "note": "Vague plea scoped to the formalization read as debug without attempt; could be unclear."
+  }
+ ]
+}
