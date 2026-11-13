@@ -1,0 +1,71 @@
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 0 done, 448 queued
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 10/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 20/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 30/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 40/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 50/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 60/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 70/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 80/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 90/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 100/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 110/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 120/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 130/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 140/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 150/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 160/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 170/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 180/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 190/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 200/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 210/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 220/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 230/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 240/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 250/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 260/443 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 270/443 (0 failed)
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 280/443 (5 failed)
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-fairness/gpt-6-luna.r1.jsonl: 290/443 (15 failed)
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
