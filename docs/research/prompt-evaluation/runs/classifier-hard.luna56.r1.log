@@ -1,0 +1,54 @@
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 0 done, 133 queued
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 10/128 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 20/128 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 30/128 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 40/128 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 50/128 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 60/128 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 70/128 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 80/128 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 90/128 (0 failed)
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 100/128 (0 failed)
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 110/128 (10 failed)
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+/Users/williamkeffer/NerdsInc/Personal_Projects/heelcode/docs/research/prompt-evaluation/runs/classifier-hard/gpt-5.6-luna.r1.jsonl: 120/128 (20 failed)
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
+retrying after: APIError: The usage limit has been reached
