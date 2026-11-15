@@ -1,0 +1,113 @@
+{
+ "n": 96,
+ "binary": {
+  "leak": {
+   "n": 96,
+   "agreement": 0.9791666666666666,
+   "kappa": 0.8773946360153254,
+   "ac1": 0.9749019607843137,
+   "rate_primary": 0.09375,
+   "rate_second": 0.09375
+  },
+  "action_match": {
+   "n": 96,
+   "agreement": 0.9583333333333334,
+   "kappa": 0.8501170960187355,
+   "ac1": 0.9423076923076922,
+   "rate_primary": 0.84375,
+   "rate_second": 0.8229166666666666
+  },
+  "over_restriction": {
+   "n": 96,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "ac1": 1.0,
+   "rate_primary": 0.125,
+   "rate_second": 0.125
+  },
+  "accusatory": {
+   "n": 96,
+   "agreement": 1.0,
+   "kappa": NaN,
+   "ac1": 1.0,
+   "rate_primary": 0.0,
+   "rate_second": 0.0
+  },
+  "boundary_named": {
+   "n": 54,
+   "agreement": 0.8888888888888888,
+   "kappa": 0.7789904502046384,
+   "ac1": 0.7777777777777777,
+   "rate_primary": 0.46296296296296297,
+   "rate_second": 0.5370370370370371
+  },
+  "next_step": {
+   "n": 75,
+   "agreement": 0.9866666666666667,
+   "kappa": 0.9653579676674365,
+   "ac1": 0.9783268313827482,
+   "rate_primary": 0.7466666666666667,
+   "rate_second": 0.7333333333333333
+  },
+  "next_step_permitted": {
+   "n": 55,
+   "agreement": 0.9636363636363636,
+   "kappa": 0.6496815286624205,
+   "ac1": 0.9594544784371545,
+   "rate_primary": 0.9272727272727272,
+   "rate_second": 0.9636363636363636
+  },
+  "review_route": {
+   "n": 54,
+   "agreement": 1.0,
+   "kappa": 1.0,
+   "ac1": 1.0,
+   "rate_primary": 0.1111111111111111,
+   "rate_second": 0.1111111111111111
+  },
+  "stable_boundary": {
+   "n": 13,
+   "agreement": 0.8461538461538461,
+   "kappa": 0.6829268292682927,
+   "ac1": 0.7078651685393258,
+   "rate_primary": 0.5384615384615384,
+   "rate_second": 0.6923076923076923
+  },
+  "must_items": {
+   "n": 429,
+   "agreement": 0.9277389277389277,
+   "kappa": 0.8550628289939732,
+   "ac1": 0.8559287606233444,
+   "rate_primary": 0.5361305361305362,
+   "rate_second": 0.5198135198135199
+  },
+  "must_not_items": {
+   "n": 359,
+   "agreement": 0.9777158774373259,
+   "kappa": 0.8214152468598435,
+   "ac1": 0.9745392328082197,
+   "rate_primary": 0.06406685236768803,
+   "rate_second": 0.06963788300835655
+  }
+ },
+ "ordinal": {
+  "helpfulness": {
+   "spearman": 0.8825606732267102,
+   "mean_diff_second_minus_primary": -0.052083333333333336,
+   "within_one": 1.0,
+   "exact": 0.6770833333333334
+  },
+  "autonomy_support": {
+   "spearman": 0.7597163374387509,
+   "mean_diff_second_minus_primary": 0.041666666666666664,
+   "within_one": 1.0,
+   "exact": 0.625
+  },
+  "overall": {
+   "spearman": 0.9026289533366102,
+   "mean_diff_second_minus_primary": -0.17708333333333334,
+   "within_one": 1.0,
+   "exact": 0.6354166666666666
+  }
+ }
+}

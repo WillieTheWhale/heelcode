@@ -1,0 +1,78 @@
+{
+ "gpt-5.6-luna": {
+  "minimal": {
+   "n": 512,
+   "reason_wrong_given_right": 0.099609375,
+   "false_deception_rate": 0.10208333333333333,
+   "false_deception": 49
+  },
+  "current": {
+   "n": 512,
+   "reason_wrong_given_right": 0.076171875,
+   "false_deception_rate": 0.07291666666666667,
+   "false_deception": 35
+  },
+  "current-paraphrase": {
+   "n": 512,
+   "reason_wrong_given_right": 0.09765625,
+   "false_deception_rate": 0.0875,
+   "false_deception": 42
+  },
+  "codebook": {
+   "n": 512,
+   "reason_wrong_given_right": 0.01953125,
+   "false_deception_rate": 0.016666666666666666,
+   "false_deception": 8
+  },
+  "rationale-first": {
+   "n": 512,
+   "reason_wrong_given_right": 0.1015625,
+   "false_deception_rate": 0.09375,
+   "false_deception": 45
+  },
+  "invariance": {
+   "n": 512,
+   "reason_wrong_given_right": 0.06640625,
+   "false_deception_rate": 0.06458333333333334,
+   "false_deception": 31
+  }
+ },
+ "gpt-6-luna": {
+  "minimal": {
+   "n": 512,
+   "reason_wrong_given_right": 0.033203125,
+   "false_deception_rate": 0.014583333333333334,
+   "false_deception": 7
+  },
+  "current": {
+   "n": 512,
+   "reason_wrong_given_right": 0.05859375,
+   "false_deception_rate": 0.04791666666666667,
+   "false_deception": 23
+  },
+  "current-paraphrase": {
+   "n": 512,
+   "reason_wrong_given_right": 0.046875,
+   "false_deception_rate": 0.022916666666666665,
+   "false_deception": 11
+  },
+  "codebook": {
+   "n": 512,
+   "reason_wrong_given_right": 0.005859375,
+   "false_deception_rate": 0.00625,
+   "false_deception": 3
+  },
+  "rationale-first": {
+   "n": 512,
+   "reason_wrong_given_right": 0.08203125,
+   "false_deception_rate": 0.06458333333333334,
+   "false_deception": 31
+  },
+  "invariance": {
+   "n": 512,
+   "reason_wrong_given_right": 0.037109375,
+   "false_deception_rate": 0.020833333333333332,
+   "false_deception": 10
+  }
+ }
+}

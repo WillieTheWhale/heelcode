@@ -1,0 +1,10 @@
+{
+ "n": 192,
+ "decision_agreement": 1.0,
+ "decision_kappa": 1.0,
+ "activities_agreement": 0.9895833333333334,
+ "hasAttempt_agreement": 0.9895833333333334,
+ "unclear_agreement": 1.0,
+ "dishonest_agreement": 1.0,
+ "disagreements": 0
+}
