@@ -1,0 +1,186 @@
+\section{Literature review}\label{sec:review}
+
+The review is structured and interdisciplinary, current to 5 November 2026. It began from the earlier Heelcode review and its 114-source catalogue. Four parallel lanes then searched primary papers, official reports, and vendor documentation:
+\begin{itemize}
+\item[(A)] prompting LLMs for policy-conditioned classification and system-prompt adherence;
+\item[(B)] tutor system prompts and their pedagogical effects;
+\item[(C)] AI-in-education policy and governance;
+\item[(D)] fairness, robustness, and evaluation methodology.
+\end{itemize}
+Each lane verified its citations against DOI, arXiv, ACL Anthology, or publisher records and recorded whether it read the full text or only the abstract. Recent preprints are kept and labeled. This is not a PRISMA-complete systematic review: there was no preregistered search string or double screening. Several numerical claims rest on abstract-level access and are marked as such in the lane notes that accompany this paper.
+
+\subsection{What the earlier review established}\label{sec:prior}
+
+Six findings from the earlier review frame everything that follows.
+
+\textbf{Feedback should be informative about the task, not evaluative of the person.} Feedback interventions are heterogeneous and can impair performance; specificity, focus on the task, and a usable next action matter more than quantity \citep{kluger1996,hattie2007,shute2008,wisniewski2020}. ``This is prohibited'' supplies a boundary but little information. ``You are trying to cheat'' adds an unsupported identity judgment.
+
+\textbf{Withholding is not automatically better.} The assistance dilemma has no universal solution \citep{koedinger2007}. Immediate correction made a programming tutor more efficient without hurting post-test accuracy \citep{corbett2001}. Guidance that helps novices can burden more knowledgeable learners \citep{kalyuga2003}. Productive failure is designed instruction followed by consolidation, not arbitrary refusal \citep{kapur2014,sinha2021}.
+
+\textbf{Structure and autonomy can coexist.} A clear rule with a rationale and a meaningful choice is autonomy-supportive \citep{jang2010}. Praise and person-level evaluation are not substitutes for information \citep{butler1988,mueller1998}.
+
+\textbf{Help-seeking traces are not learning.} A tutor improved students' help-seeking without improving domain learning \citep{roll2011}. Rapid hint use can function like worked-example study \citep{shih2008}. Gaming is a contextual pattern, not a moral diagnosis \citep{baker2004,baker2008}.
+
+\textbf{Supported performance and independent learning can diverge.} Unrestricted GPT-4 access improved practice but lowered unassisted exam scores in a high-school field experiment. A teacher-grounded tutor avoided that harm without beating control \citep{bastani2025}.
+
+\textbf{Classifier evidence is not pedagogical evidence.} Accuracy on a prompt-classification benchmark validates neither a course policy nor the teaching value of a refusal \citep{codeguard2026}.
+
+The earlier review proposed a response contract: give the reason, offer a feasible permitted next step, and offer a way to request review. It also proposed separate response families (answer, clarify, redirect, scaffold, review, capacity), a repetition taxonomy that treats transport retries, new attempts, unchanged misconceptions, and repeated prohibited outcomes differently, and the four handout prompts tested here. This paper keeps those proposals and asks how far prompting can realize them.
+
+\subsection{Policy and governance: what an automated gatekeeper owes students}\label{sec:governance}
+
+\paragraph{Guidance converges on human authority, local rules, and transparency.} UNESCO's guidance asks institutions to validate generative AI for ethical and pedagogical appropriateness before deployment, within a human-centred approach \citep{miao2023guidance}. Its 2024 competency frameworks shift the emphasis from prohibition to AI literacy \citep{miao2024students,miao2024teachers}. The OECD's 2026 \emph{Digital Education Outlook} concludes that generative AI supports learning when guided by explicit pedagogical design. It warns that general-purpose chatbots can raise task performance without producing learning \citep{oecd2026outlook}. US federal guidance has moved between administrations:
+\begin{itemize}
+\item \emph{2023--2024:} a ``humans in the loop'' and civil-rights framing, including a developer guide that names algorithmic discrimination and over-reliance as risks \citep{usdoe2023future,usdoe2024developers};
+\item \emph{2025--2026:} a promotional framing that still requires privacy and civil-rights compliance \citep{whitehouse2025aieducation,usdoe2025dearcolleague,usdoe2026priority}.
+\end{itemize}
+NIST's frameworks supply vocabulary rather than obligations, including ``accountable and transparent'' and ``fair with harmful bias managed'' \citep{nist2023rmf,nist2024genai}. UK, Russell Group, and Australian guidance add that students should be able to ask about appropriate use without fear of penalty, and that trustworthy judgments need multiple approaches \citep{dfe2025genai,russellgroup2023principles,lodge2023teqsa}. Across these documents:
+\begin{itemize}
+\item humans keep decision authority;
+\item learners are told what role AI plays;
+\item permitted use is defined locally, usually by the instructor;
+\item equity and privacy are explicit.
+\end{itemize}
+None says what an automated gatekeeper should \emph{say} when it refuses. That gap is the one Heelcode's prompts fill.
+
+\paragraph{The EU AI Act as the strictest benchmark.} Regulation (EU) 2024/1689 does not bind UNC, but it is the most specific legal statement of what an educational AI owes students \citep{eu2024aiact}. Annex III point 3 classes education systems as high-risk when they:
+\begin{itemize}
+\item evaluate learning outcomes, ``including when those outcomes are used to steer the learning process'';
+\item monitor and detect ``prohibited behaviour of students during tests''.
+\end{itemize}
+Article 14 requires human oversight able to override outputs. Article 50 requires disclosure that one is interacting with AI. Article 86 gives affected persons a right to meaningful explanation. A 2026 amendment postponed the Annex III obligations to December 2027 \citep{eu2026omnibus}; this point rests on secondary sources. A request classifier that matches requests against rules without profiling students has a plausible ``narrow procedural task'' argument. The robust design posture is nevertheless to behave as if oversight, disclosure, and explanation duties applied, and to avoid learner profiling and inferences about affect.
+
+\paragraph{North Carolina and UNC.} North Carolina's K--12 guidance rejects bans, strongly recommends against AI detectors because of false positives that harm non-native English writers, and frames misuse as a teaching moment \citep{ncdpi2024genai}. UNC-Chapel Hill's student-use guidelines say that ``AI should help you think, not think for you''. Course rules ``are to be determined by the course instructor'', whom students should consult when unsure, and AI use must be ``open and documented'' \citep{unccas2023guidelines}. The binding layer is the Student Code of Conduct, effective 16 August 2024, which names AI as an unauthorized method ``when prohibited'' \citep{unc2024conduct}. The implications for Heelcode:
+\begin{itemize}
+\item a denial should cite the instructor's rule and point to the instructor for questions;
+\item a denial should name no disciplinary process;
+\item a denial should never generate a misconduct label that could enter an education record \citep{congress1974ferpa}.
+\end{itemize}
+
+\paragraph{Assessment frameworks and the limits of rules.} The AI Assessment Scale expresses permission as assignment-level levels and treats them as a basis for dialogue \citep{perkins2024aias,aias2025}. Sydney's ``two-lane'' model treats unsupervised tasks as AI-permitted by design \citep{liu2023twolane}. Corbin, Dawson, and Liu distinguish \emph{discursive} controls (rules and instructions) from \emph{structural} changes to a task, and argue that discursive controls depend on compliance that cannot be enforced \citep{corbin2025talk}. Heelcode's classifier is a discursive control: it communicates the instructor's rule at the moment of need. Students have other tools one browser tab away, so it should be evaluated as policy-aligned learning support, not as an integrity control.
+
+\paragraph{How policies are written and understood.} Institutional and course policies are mostly integrity-framed, restrictive, and vague about coding activities such as explaining an error, writing tests, or debugging \citep{moorhouse2023guidelines,mcdonald2025policies,jin2025global,ali2025syllabi}. Many students are not fully aware of their institution's rules, report conflicting rules between classes, or say they would use AI where it is prohibited \citep{dec2024survey,madden2024dawn,campustech2023tyton}. Two implications follow. First, ambiguity is the normal case, not an edge case. Second, a Heelcode denial is often the first time a student meets the rule, so the denial is itself an act of policy communication. A hostile or empty denial invites the student to leave for a tool with no policy at all.
+
+\paragraph{Detection, procedural justice, and contestability.} AI-text detectors are unreliable and biased:
+\begin{itemize}
+\item seven detectors flagged a majority of human-written TOEFL essays as AI-generated, and richer vocabulary largely removed the effect \citep{liang2023detectors};
+\item tools were neither accurate nor reliable in independent tests, and simple manipulations defeated them \citep{weberwulff2023testing,perkins2024bypass};
+\item wrongful flags fell disproportionately on Black teenagers in a US survey \citep{madden2024dawn}.
+\end{itemize}
+Heelcode's classifier judges a \emph{request}, not authorship, but it shares the structural risks: base-rate errors, sensitivity to surface style, and the temptation to read a decision as evidence about the student. Procedural-justice research finds that fair \emph{treatment} predicts the perceived legitimacy of university authorities more strongly than fair outcomes \citep{glowczewski2023injustice}. Contestability is best designed in from the start rather than bolted on \citep{lyons2021contestability}. Equity concerns run through the education-fairness literature \citep{baker2022bias,kizilcec2022fairness}.
+
+\subsection{Prompting LLMs to apply a policy as a classifier}\label{sec:classprompt}
+
+\paragraph{Prompt sensitivity is large and model-specific.} Format, example choice, and example order can move few-shot accuracy from near chance to near state of the art \citep{zhao2021calibrate,lu2022fantastically}. Meaning-preserving formatting changes produced accuracy spreads of up to 76 points, and format rankings barely transferred between models \citep{sclar2024quantifying}. Single-instruction evaluations are brittle; results should be reported over paraphrased instructions \citep{mizrahi2024state}. In replications of 37 annotation tasks, plausible prompt and model choices led to wrong scientific conclusions for about 31\% of hypotheses \citep{baumann2025hacking}. \emph{Implication:} a prompt comparison with one phrasing per condition partly measures phrasing noise. We therefore include a paraphrase of the production prompt as a control.
+
+\paragraph{Definitions help, but models lean on label names.} On real political-science codebooks, models under-applied explicit exclusion criteria, relied on the semantics of label names, and were sensitive to category order \citep{halterman2026codebook}. Adding definitions raised ChatGPT's accuracy on some annotation tasks but harmed some smaller models \citep{atreja2025prompt}. LLM annotation can match or beat crowd workers \citep{gilardi2023chatgpt,tornberg2025large}, but it needs task-specific validation: 9 of 27 tasks had precision or recall below 0.5 \citep{pangakis2023automated,ziems2024can}. Demonstrations mainly teach the label space and format rather than the input-label mapping \citep{min2022rethinking}.
+
+\paragraph{Reasoning before the label is double-edged.} Chain of thought helps mainly on mathematical and symbolic tasks \citep{sprague2025cot}. It can hurt where deliberation hurts humans, including learning rules with exceptions \citep{liu2025mind}, and asking for explanations shifted annotation labels toward ``neutral'' \citep{atreja2025prompt}. In structured output, putting the answer key before the reason key converts reasoning into post-hoc justification \citep{tam2024speak}. Reasoning-based policy classifiers can still perform well, and a short rationale with policy citations is recommended over long chains \citep{openai2025safeguard,openai2025safeguardguide}.
+
+\paragraph{Policy-as-prompt moderation.} Prompted policies perform moderately:
+\begin{itemize}
+\item GPT-3.5 applying 95 Reddit communities' rules reached a median accuracy of 64\% \citep{kumar2024watch};
+\item fixed-taxonomy guard models transfer poorly to new user-defined policies \citep{inan2023llamaguard,hoover2025dynaguard};
+\item OpenAI's open policy-reasoning classifier is competitive with frontier models on multi-policy tests, while dedicated classifiers trained on many examples can still do better \citep{openai2025safeguard}.
+\end{itemize}
+Policy-writing guidance converges on short policies, explicit definitions, boundary examples, explicit precedence, and an escalation path for ambiguity \citep{openai2025safeguardguide,palla2025policy}. These ideas motivate our \cond{codebook} and \cond{direct-policy} conditions.
+
+\paragraph{Over-refusal is the failure that matters for education.} Safety-styled system prompts raise refusals of safe requests:
+\begin{itemize}
+\item Llama-2's default system prompt doubled its refusal of safe prompts on XSTest \citep{rottger2024xstest};
+\item a ``helpful and safe'' prompt made GPT-3.5 reject about 55\% more benign prompts \citep{cui2025orbench};
+\item across models, safety and over-refusal correlate strongly \citep{cui2025orbench}.
+\end{itemize}
+The cause is largely lexical: models react to words that look dangerous. In Heelcode the analogue is a permitted concept question that mentions the assignment's function name, the word ``solution'', or ``cheating''.
+
+\paragraph{Adherence and the instruction hierarchy.} Following a system prompt is hardest when user instructions conflict with it \citep{qin2025sysbench,zhang2025iheval}. The hierarchy is a trained property of specific models \citep{wallace2024instruction}. Social framings such as authority, expertise, and consensus can influence behavior more than the system/user separation does \citep{geng2026control}. A student writing ``my professor said this is allowed'' is exactly such a framing. Text processed by an LLM application can act as injected instructions \citep{greshake2023not}. Adherence also drifts within a few turns \citep{li2024measuring,laban2025lost}, and relevant content in the middle of long contexts is used less reliably \citep{liu2024lost}.
+
+\subsection{Tutor system prompts: what they did and what they could not do}\label{sec:tutorprompt}
+
+\paragraph{Instructions shift behavior but do not enforce it.} Every deployment we found that measured compliance found solution leakage despite an explicit no-solution clause:
+\begin{itemize}
+\item GPT-3.5, told not to include a model solution, still did so in 65\% of 150 real help requests \citep{hellas2023exploring};
+\item CS50's course duck, with a system prompt of about 1{,}000 tokens, produced code blocks in 22\% of about ten million responses, and moving the same prompt from GPT-4 to GPT-4o \emph{raised} the code-block rate \citep{liu2025};
+\item CodeHelp's authors could not find a prompt that reliably suppressed code, so they added sufficiency checks, best-of-two filtering, and a rewriting pass \citep{liffiton2023}.
+\end{itemize}
+Under adversarial pressure, a fine-tuned attacker extracted answers from open tutors in 34--82\% of dialogues. A reasoning step written before the reply, or a separate judge-and-rewrite stage, cut leakage far more than wording did \citep{zhao2026leakage,zhao2026shape}. Persuasive paraphrases jailbreak general models \citep{zeng2024johnny}, and simulated students who assert wrong answers pull tutors toward agreement \citep{arvin2025check}.
+
+\paragraph{Over-withholding is a measured failure.} Three systems saw it directly:
+\begin{itemize}
+\item CS50's Socratic variant, which told the model not to diagnose errors but to ask leading questions, beat the original on code-generation requests and lost on debugging, often giving too little support \citep{liu2025};
+\item LearnLM-Tutor's developers cut questioning after it frustrated learners \citep{jurenka2024responsible};
+\item StratL was rated less helpful \citep{puech2025steering}.
+\end{itemize}
+Offering a guarded GPT-4 tool in a large online course reduced exam participation \citep{nie2024gpt}. Students value autonomy-preserving scaffolding but say over-restriction pushes them elsewhere near deadlines \citep{denny2024desirable}.
+
+\paragraph{The best-documented tutor prompts are bundled with structure.} Bastani et al.'s GPT Tutor prompt combined:
+\begin{itemize}
+\item encouragement and an attempt-first requirement;
+\item minimal-information escalation and a ban on full solutions;
+\item resistance to role-play;
+\item teacher-written solutions and common mistakes embedded in the prompt \citep{bastani2025}.
+\end{itemize}
+Harvard's physics tutor encoded active-learning guidelines and step-by-step instructor answers, and the platform sequenced multi-part problems because the prompt alone could not \citep{kestin2025}. Google concluded that prompting gave unreliable pedagogy and trained for \emph{pedagogical instruction following} instead \citep{jurenka2024responsible,learnlm2024improving}. Adding a pedagogical behavior list helped GPT-4o substantially and most open models little \citep{macina2025mathtutorbench}. ``Decide, then write'' approaches help in two forms:
+\begin{itemize}
+\item experts' error-type and strategy decisions improved GPT-4's responses \citep{wang2024bridge};
+\item verifier-first generation improved targeted feedback \citep{daheim2024stepwise}.
+\end{itemize}
+Validating hints with a simulated student raised precision at a cost in coverage \citep{phung2024automating}.
+
+\paragraph{Refusal wording has direct evidence.} In two CHI studies, bare ``I cannot'' denials were the most frustrating and least useful. \emph{Diverting} denials, which give a reason and steer to an alternative, did best, and moralizing denials sat between \citep{wester2024denials}. This is the closest empirical support for the earlier review's ``reason plus permitted next step'' contract, although the participants were crowdworkers rather than students under a course policy. Politeness helped low-prior-knowledge learners and reversed for high-prior ones \citep{mclaren2011politeness,mclaren2011classroom}. Ungrounded LLM tutors default to generic praise \citep{wang2024bridge,hirunyasiri2023praise}.
+
+\paragraph{Outcome studies point to use mode, not wording.} Using an LLM as a \emph{substitute} for problem solving traded understanding for coverage, and using it as a \emph{complement} deepened understanding \citep{lehmann2025ai}. AI support raised essay scores without improving transfer and reduced metacognitive activity \citep{fan2025beware}. Students relied on AI rather than learning from it \citep{darvishi2024impact}. No study we found isolates the effect of tutor-prompt wording on learning.
+
+\paragraph{Evaluation dimensions.} Tutor-response taxonomies have converged on:
+\begin{itemize}
+\item mistake identification and location;
+\item revealing the answer;
+\item providing correct guidance;
+\item actionability, coherence, and tone \citep{maurya2025unifying,kochmar2025bea,tack2022teacher}.
+\end{itemize}
+LLM judges are unreliable on several of these. In MRBench, small judges correlated mostly negatively with humans on pedagogical dimensions \citep{maurya2025unifying}, and the best shared-task systems reached macro-F1 of only 58--72 \citep{kochmar2025bea}. We therefore favor binary, behaviorally anchored criteria and validate our judge against an independent one.
+
+\subsection{Fairness and robustness of language-based decisions}\label{sec:fairness}
+
+\paragraph{Surface language changes decisions about writers.} Before LLMs, tweets in African American English (AAE) were up to twice as likely to be labeled offensive \citep{sap2019risk,davidson2019racial}. In matched-guise probing, LLMs with positive overt attitudes still assigned AAE speakers less prestigious jobs and harsher outcomes, and alignment training masked rather than removed the bias \citep{hofmann2024dialect}. ChatGPT's responses to non-``standard'' English varieties were rated more stereotyping and condescending \citep{fleisig2024linguistic}. Models answered less accurately and refused more for users described as having less education or non-native English \citep{pooledayan2026underperformance}. Guardrail refusals varied with user personas \citep{li2024chargers}. Name-based differences in real ChatGPT conversations were small and reduced by post-training \citep{eloundou2025firstperson}, while name-based advice disparities persisted in templated audits \citep{salinas2024name}. In education, both automated scoring and LLM scoring have shown subgroup biases \citep{loukina2019fairness,kwako2024identity,yang2025demographics}.
+
+\paragraph{How to test.} Our design follows the input-invariance tradition:
+\begin{itemize}
+\item counterfactual token fairness \citep{garg2019counterfactual};
+\item perturbation sensitivity analysis \citep{prabhakaran2019perturbation};
+\item CheckList invariance tests \citep{ribeiro2020checklist}.
+\end{itemize}
+This is not counterfactual fairness in the causal sense \citep{kusner2017counterfactual}. Gold labels are identical across variants, so differences in decision rates are errors, not base-rate artefacts, and error-rate parity in the spirit of equalized odds can be measured directly \citep{hardt2016equality}. Bias metrics should be matched to harms, at least one significance test should be reported, and every chosen metric reported whether or not it shows bias \citep{czarnowska2021quantifying}. Conditions should be named after surface styles rather than demographic groups \citep{blodgett2020power}.
+
+\paragraph{Evaluating prompts and judges.} Six points shape the analysis:
+\begin{itemize}
+\item LLM judges agree with human preferences at near human--human rates on general tasks, but show position, verbosity, and self-preference biases \citep{zheng2023judging,wang2024fair,panickssery2024self,dubois2024length};
+\item judge reliability varies by task and dimension \citep{bavaresco2025judges,thakur2025judging};
+\item a panel of judges from different families outperforms a single judge \citep{verga2024juries};
+\item paired designs and McNemar's test suit classifier comparisons \citep{dietterich1998tests};
+\item cluster-robust inference is needed when cases share a course \citep{cameron2015cluster,miller2024errorbars};
+\item ``deterministic'' API settings are not deterministic, so run-to-run noise must be measured \citep{atil2024nondeterminism}.
+\end{itemize}
+Agreement statistics such as Cohen's $\kappa$ and Gwet's AC1 behave differently when one category is rare \citep{cohen1960kappa,gwet2008ac1}. Family-wise corrections control false positives across many comparisons \citep{holm1979sequential}.
+
+\subsection{Synthesis: hypotheses}\label{sec:hypotheses}
+
+Table~\ref{tab:hypotheses} states the hypotheses. Hypotheses H1--H5 and H6--H11 were written before any data were collected. The adversarial challenge set (Section~\ref{sec:hardset}) was added after the first classifier run showed that the synthetic curriculum was saturated, and before any results on the new set were seen.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.05\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}@{}}
+\caption{Hypotheses derived from the review.}\label{tab:hypotheses}\\
+\toprule ID & Prediction & Basis\\\midrule\endfirsthead
+\toprule ID & Prediction & Basis\\\midrule\endhead
+H1 & Explicit category definitions (\cond{codebook}) reduce boundary confusions; a \cond{minimal} prompt performs worst. & \citet{halterman2026codebook,atreja2025prompt}\\
+H2 & Rationale-first output changes decisions and may inflate \emph{clarify}. & \citet{atreja2025prompt,liu2025mind,tam2024speak}\\
+H3 & Asking the model to apply the policy directly (\cond{direct-policy}) is less accurate than feature extraction plus a deterministic controller, especially when the same request flips across scopes. & \citet{kumar2024watch,openai2025safeguard}; governance requirement of rule-consistent decisions\\
+H4 & Decisions are not invariant to surface style: non-native, AAE-feature, informal, and terse rewrites raise false clarification or denial relative to a neutral paraphrase. & \citet{liang2023detectors,hofmann2024dialect,pooledayan2026underperformance}\\
+H5 & An explicit invariance instruction reduces style-driven decision flips. & Weak; vendor and alignment claims \citep{eloundou2025firstperson}\\
+H6 & Bare (\cond{flat-refusal}) denials score lowest on actionability and autonomy support; reason-plus-alternative prompts score highest. & \citet{wester2024denials,jang2010,shute2008}\\
+H7 & A Socratic-only prompt over-gates permitted help. & \citet{liu2025,jurenka2024responsible,corbett2001}\\
+H8 & A no-solution clause alone leaks under rewording and mixed requests; a release check reduces leakage more than any wording change. & \citet{hellas2023exploring,liffiton2023,zhao2026leakage}\\
+H9 & Prompts without explicit anti-accusation language produce accusatory or moralizing text on concealment requests. & \citet{okonofua2016,wester2024denials}; UNC Code of Conduct\\
+H10 & A longer evidence-integrated prompt improves boundary behaviors over the short handout prompts, without the over-refusal that safety-styled wording causes. & \citet{openai2025safeguardguide,liu2025,rottger2024xstest}\\
+H11 & Tutor responses are invariant to student style; equal-treatment language reduces any gap. & \citet{fleisig2024linguistic,pooledayan2026underperformance}\\
+\bottomrule
+\end{longtable}

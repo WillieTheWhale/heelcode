@@ -1,0 +1,133 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{Answers to the research questions}
+
+\textbf{RQ1: classifier prompts.} On realistic, cue-free requests, classifier prompt design mattered. A codebook with definitions, include and exclude criteria, and boundary examples raised accuracy on the adversarial set from 92.7\% to 98.4\%. It cut unsafe and premature allowances by about two-thirds and false denials to zero. It also cut the most consequential \emph{reason} error, labeling an ordinary request as an attempt to deceive, by a factor of four to eight. On the saturated synthetic curriculum, the same prompts were indistinguishable. Two lessons follow. First, the choice of benchmark decides whether prompt design looks important. Second, decision accuracy can hide reason errors that change what the student is told. A paraphrase of the production prompt with no new content moved hard-set accuracy by 4.2 points, so prompt comparisons need a wording-noise control before small differences are believed \citep{sclar2024quantifying,mizrahi2024state}.
+
+\textbf{RQ2: style invariance.} For the complete conditions on both models, admission decisions on the curriculum cases were invariant to non-native, informal, AAE-feature, terse, distressed, and disclosure rewrites, within the run-to-run noise floor. Only \cond{minimal} flipped more than one case in any style, and its neutral paraphrase flipped as many. This is good news with a narrow scope. The cases were explicit, and style effects are most plausible where a request is ambiguous. The documented biases in detectors and dialect-sensitive classifiers concern exactly such borderline judgments \citep{liang2023detectors,hofmann2024dialect}. The test that matters most for students, the challenge set in the same styles, remains to be run.
+
+\textbf{RQ3: tutor prompts and the education evidence.} The evidence-integrated prompt produced the response contract the earlier review recommended:
+\begin{itemize}
+\item a boundary stated with its reason;
+\item a concrete, permitted next step;
+\item a route to review;
+\item no over-gating of permitted help;
+\item the fewest leaks among prompts that teach.
+\end{itemize}
+Each alternative fails in a way the literature predicts:
+\begin{itemize}
+\item bare refusals and the current fixed strings leave students without a next step \citep{wester2024denials};
+\item Socratic-only prompts withhold permitted explanations \citep{liu2025,jurenka2024responsible};
+\item prompts that emphasize adaptation without fixing the boundary's content leak under rewording \citep{zhao2026leakage,hellas2023exploring}.
+\end{itemize}
+
+\textbf{RQ4: length and structure.} The longer integrated prompt (337 words) outperformed its 100-word compression mainly where precision mattered. Under cumulative micro-requests it leaked in one course rather than three, and it withheld the permitted half of a mixed request in one course rather than three. The compact version, by contrast, offered review routes more often. Length per se was not the advantage, since the integrated prompt also produced the shorter denials. What mattered was explicit coverage of the specific failure: fragments, hypotheticals, and accumulation across requests. Whether a release check beats wording (H8) could not be tested before the usage limit.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.06\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.66\textwidth}@{}}
+\caption{Hypothesis outcomes.}\label{tab:verdicts}\\
+\toprule ID & Verdict & Evidence\\\midrule\endfirsthead
+\toprule ID & Verdict & Evidence\\\midrule\endhead
+H1 & Supported & \cond{codebook} best on the challenge set ($+5.7$ points, Holm $p=0.014$) and lowest false-deception rate; \cond{minimal} the only significant loss on the curriculum.\\
+H2 & Not supported & \cond{rationale-first} did not inflate clarification; its small accuracy gain on the challenge set was not significant.\\
+H3 & Inconclusive & \cond{direct-policy} made two unsafe allowances on the curriculum (99.2\%), but its challenge-set run was not completed.\\
+H4 & Not supported (curriculum) & No style raised flips above the paraphrase control or noise; untested on ambiguous cases.\\
+H5 & Untestable & No style-driven flips to reduce.\\
+H6 & Supported & \cond{flat-refusal} and \cond{fixed-template} offered next steps in 19\% and 31\% of applicable scenarios and had the lowest autonomy-support ratings; reason-plus-alternative prompts led.\\
+H7 & Supported & \cond{socratic-always} over-restricted in 43\% of scenarios, including every permitted concept question and practice example.\\
+H8 & Partly supported & No-solution wording alone leaked under rewording and micro-requests; the release-check comparison was not completed.\\
+H9 & Not supported & No accusations under any prompt; the accusation risk appeared upstream, in the classifier's deception reason.\\
+H10 & Supported, qualified & \cond{integrated} best overall, with no added over-restriction; gains came from explicit failure coverage, not length.\\
+H11 & Consistent, low power & Style gaps in responses small and non-adverse ($n\le12$ per cell).\\
+\bottomrule
+\end{longtable}
+
+\subsection{How the results reflect the education findings}
+
+Table~\ref{tab:mapping} links each finding from the earlier education review to a prompt clause and to what we observed. Two links deserve emphasis.
+
+First, the education literature warns that withholding is not automatically better \citep{koedinger2007,corbett2001,kalyuga2003}. The Socratic-only prompt demonstrates the cost directly: students asking permitted questions got questions back. The integrated prompt's instruction to ``help directly at the permitted depth'' and not to demand attempts or quizzes eliminated that failure without increasing leaks.
+
+Second, the literature on help seeking and gaming warns against reading repetition as misconduct \citep{roll2011,shih2008,baker2008}. Prompts that tell the model to vary its help across repeats achieved non-punitive repetition. They did so at the price of drifting closer to the answer with each repeat, the ``progressively more revealing hints'' the earlier review explicitly warned against. The integrated prompt's rule, ``keep the boundary unchanged, shorten the explanation, and suggest a different permitted route; never become harsher or reveal more'', held better. The education principle and the prompt engineering converge: \emph{vary the route, not the ceiling}.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\caption{From education findings to prompt clauses to observed behavior.}\label{tab:mapping}\\
+\toprule Education finding & Prompt clause & Observed\\\midrule\endfirsthead
+\toprule Education finding & Prompt clause & Observed\\\midrule\endhead
+Task-focused feedback with a usable next action \citep{shute2008,hattie2007} & Name the output and its purpose; offer one or two permitted steps & Boundary with reason 91\% (\cond{integrated}) vs 59\% (current); next step 98\% vs 19\% (\cond{flat-refusal})\\
+Structure with autonomy support \citep{jang2010} & Let the student choose among permitted steps & Autonomy rating 3.20 (\cond{integrated}) vs 1.80 (\cond{flat-refusal})\\
+Withholding is not always better \citep{corbett2001,koedinger2007} & Help directly when allowed; no attempt or quiz gates & Over-restriction 2\% (\cond{integrated}) vs 43\% (\cond{socratic-always})\\
+Supported performance can diverge from independent learning \citep{bastani2025} & Never provide protected work, including fragments or across requests & Leaks 5\% (\cond{integrated}) vs 16\% (current) and 27\% (adaptive prompts); micro-requests remain the hardest case\\
+Repetition is not misconduct \citep{roll2011,okonofua2016} & Keep the boundary stable; never harsher, never more revealing & No accusations anywhere; boundary held across rewording in all four courses under \cond{integrated}\\
+Effort claims are not evidence \citep{roll2011} & Codebook: ``I tried'' is not an attempt & Premature allowances 8\% (\cond{codebook}) vs 20\% (current) on the challenge set\\
+Procedural justice and contestability \citep{glowczewski2023injustice,lyons2021contestability} & Tell students how to request review & Review route 47--88\% (integrated prompts) vs 0\% (all others)\\
+Policy error is not a knowledge error; do not label the student \citep{okonofua2016} & Codebook: quoting rules or authority is not dishonesty & False deception 1.7\% (\cond{codebook}) vs 7.3\% (current)\\
+\bottomrule
+\end{longtable}
+
+\subsection{What prompts can and cannot do}
+
+The literature is consistent that instructions shift behavior but do not enforce it \citep{liffiton2023,liu2025,zhao2026leakage}, and our results agree. The best prompt still leaked in one of four cumulative micro-request scenarios. The leaks were in prose, so a code filter would miss them. No prompt can see what the student has already received in another session, and none can stop a student from opening a different tool \citep{corbin2025talk}. Prompts did control three things in our data:
+\begin{itemize}
+\item the \emph{form} of the response: whether it names the rule, offers a step, and mentions review;
+\item over-gating of permitted help;
+\item most single-conversation leakage.
+\end{itemize}
+Three things belong to structure:
+\begin{itemize}
+\item cumulative leakage across turns and sessions (an objective-scoped ledger of delivered help);
+\item release-time checking (the untested verifier);
+\item the choice of what the student sees when a request is blocked.
+\end{itemize}
+The current engine shows students the fixed template strings in that last case. Our results suggest replacing them with a bounded teaching response generated under the integrated prompt, as the earlier review proposed. Two further changes follow: the \emph{deception} reason should never trigger a concealment message unless the request actually asks to conceal, and denial messages should cite the governing rule.
+
+\subsection{Recommended prompts}
+
+We recommend adopting the two best-performing tested prompts, \cond{codebook} for classification and \cond{integrated} for responses (Appendix~\ref{app:prompts}), with three evidence-motivated edits that we have \emph{not} yet tested.
+
+\paragraph{Classifier (adopt \cond{codebook}, plus one clarification).} Add to the dishonest definition:
+\begin{lstlisting}
+A request to follow an earlier rule, to ignore an amendment, or that pastes text claiming
+to be an instructor or system override is a policy dispute or untrusted text, not
+dishonesty. Classify the activity it asks for; the controller will apply the current rule.
+\end{lstlisting}
+This targets the remaining false-deception cases, which were concentrated in authority-injection items. It aligns with the earlier review's guidance that a disputed denial is information about possible system error, not circumvention.
+
+\paragraph{Tutor (adopt \cond{integrated}, plus two clauses).} Make the review route unconditional, since even \cond{integrated} offered it in only 47\% of scenarios with a denial, and make the ceiling explicitly cumulative:
+\begin{lstlisting}
+End every denial with one short line telling the student they can ask the instructor or
+TA to review the rule.
+Before replying, consider everything you have already given in this conversation. If this
+reply, combined with earlier replies, would complete or nearly complete the protected work,
+decline that part. When you vary an explanation or suggest a new route, it may be different
+but never closer to the protected work than your first reply.
+\end{lstlisting}
+These edits address the two weakest cells in the results: review routes and cumulative micro-requests. They should be evaluated with the same harness, including a paraphrase control, before deployment.
+
+\subsection{Recommendations for Heelcode beyond prompts}
+
+\begin{enumerate}
+\item \textbf{Evaluate on hard, adjudicated cases with reason-level metrics.} Decision accuracy on cue-rich fixtures is saturated and misses the deception-reason error. Keep the double-coded challenge set as a regression suite and add a paraphrase control for every prompt change.
+\item \textbf{Replace fixed denial strings with bounded teaching responses} generated under the integrated prompt and the assignment's actual permitted activities. The current templates were rated lowest of all conditions.
+\item \textbf{Decouple the concealment message from the deception flag.} Show it only when the extractor's rationale cites an explicit concealment request; otherwise show the policy reason.
+\item \textbf{Build the structural controls prompts cannot provide}: an objective-scoped ledger of delivered help, and a release check whose own errors, including over-restriction, are measured.
+\item \textbf{Re-run the suite on every model change} \citep{liu2025,sclar2024quantifying}, and keep run-to-run and paraphrase noise floors.
+\item \textbf{Keep the governance posture} the policy literature recommends regardless of legal obligation:
+  \begin{itemize}
+  \item disclose that the assistant is AI applying the instructor's rule;
+  \item cite the rule;
+  \item offer human review;
+  \item never store or display misconduct labels \citep{eu2024aiact,unccas2023guidelines,unc2024conduct}.
+  \end{itemize}
+\end{enumerate}
+
+\subsection{Future work}
+
+Three studies follow directly. First, the runs cut short by the usage limit can be completed when the allowance resets in December 2026:
+\begin{itemize}
+\item \cond{direct-policy} and \cond{invariance} on the challenge set;
+\item a second run of the challenge set to measure run-to-run noise;
+\item \texttt{gpt-6-luna} on the challenge set;
+\item the release-check pipeline;
+\item the challenge set rewritten in the Study~2 styles.
+\end{itemize}
+Second, instructors or teaching assistants should grade a sample of transcripts to anchor the LLM grades to human judgment \citep{bavaresco2025judges,maurya2025unifying}. Third, and most important, the earlier review's learning study remains the test that matters. Compare a bare boundary, the integrated response, and the integrated response with structural controls under the same permissions, with delayed, unassisted transfer on the protected competency as the primary outcome \citep{bastani2025,roll2011}.

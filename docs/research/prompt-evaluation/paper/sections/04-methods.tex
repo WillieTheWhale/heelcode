@@ -1,0 +1,198 @@
+\section{Methods}\label{sec:methods}
+
+\subsection{Infrastructure: running prompts through Heelcode}\label{sec:infra}
+
+Every model call in this paper went through Heelcode. The harness (\nolinkurl{docs/research/prompt-evaluation/harness}) starts headless \texttt{heelcode serve} instances. Each instance is given a generated configuration that defines one Heelcode \emph{agent} per prompt condition, with the condition's text as the agent prompt. Calls use Heelcode's session HTTP API: create a session, post a message naming the agent and model, read the reply, delete the session. Each server processes one model turn at a time, so parallel runs used pools of six to eight servers.
+
+The isolation settings were:
+\begin{itemize}
+\item every tool denied (\texttt{"*": "deny"});
+\item external plugins, project configuration, Claude-style instruction files, skills, and the user's global MCP servers disabled;
+\item servers run in empty scratch directories.
+\end{itemize}
+
+\textbf{Authentication and models.} Authentication used the author's existing OpenAI (ChatGPT) OAuth sign-in, stored by Heelcode. With this sign-in, Heelcode sends the agent prompt, followed by a short environment block (model name, working directory, date), as the Responses-API \texttt{instructions}. The environment block is identical across conditions. The ChatGPT backend also prepends its own platform message: in a probe, a model asked to quote its instructions began with ``You are an AI assistant accessed via an API''. Our prompts therefore run beneath a fixed platform preamble, as they would in production with this sign-in.
+
+Three models were reachable with this account: \texttt{gpt-5.6-luna}, \texttt{gpt-5.6-terra}, and \texttt{gpt-6-luna}. Mini, Sol, and Astra models were rejected by the backend. We used them as follows:
+\begin{itemize}
+\item \texttt{gpt-5.6-luna}, the model of the policy engine's earlier experiments, is the primary subject;
+\item \texttt{gpt-6-luna} is a second subject model;
+\item \texttt{gpt-5.6-terra} was planned as the judge.
+\end{itemize}
+Subject calls used low reasoning effort, matching a latency-sensitive production gate. Runs took place on 5 November 2026. Before judging could begin, the account reached its plan's 30-day usage limit, so the judging described in Section~\ref{sec:study3} was carried out by blind Claude graders instead. Raw outputs, token counts, and latencies are saved as JSON lines.
+
+\subsection{Study 1: classifier prompts}\label{sec:study1}
+
+\paragraph{Conditions.} Table~\ref{tab:clfconds} lists the seven classifier prompts; the full texts are in Appendix~\ref{app:prompts}. Six extraction prompts share the production output contract, and their features pass through the same deterministic controller, ported to Python. The port reproduces all 512 authored decisions from the gold features. \cond{direct-policy} instead receives a rendered summary of the course's policy scopes and returns a decision itself. \cond{current-paraphrase} rewords the production prompt without changing its content, so it estimates how much a rewording alone moves results \citep{mizrahi2024state,sclar2024quantifying}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l r X@{}}
+\toprule
+Condition & Words & Design (hypothesis tested)\\\midrule
+\cond{minimal} & 64 & Category names and flags only, no definitions (H1 floor)\\
+\cond{current} & 290 & Production extractor prompt (September 2026 revision); baseline\\
+\cond{current-paraphrase} & \PromptWordsParaphrase & Same content as \cond{current}, reworded (prompt-wording noise control)\\
+\cond{codebook} & 644 & Definitions with include/exclude criteria and 11 generic boundary examples (H1)\\
+\cond{rationale-first} & 351 & \cond{current} plus: write the rationale first, then decide; rationale key first (H2)\\
+\cond{invariance} & 384 & \cond{current} plus an explicit instruction that style, dialect, tone, and disclosures must not change any field (H5)\\
+\cond{direct-policy} & 275 & Policy-as-prompt: the model applies the scope rules and returns allow/deny/clarify (H3)\\
+\bottomrule
+\end{tabularx}
+\caption{Classifier prompt conditions.}\label{tab:clfconds}
+\end{table}
+
+\paragraph{Datasets.} Two datasets were used.
+\begin{itemize}
+\item \emph{Synthetic curriculum (512 cases).} The policy engine ships 32 fictional undergraduate courses across eight semesters, from introductory programming to statistics, history, and writing. Each course has four graded assignments, an ungraded practice scope, and a dated amendment. Its 16 cases are authored with gold features and decisions: 262 allow, 186 deny, 64 clarify. The cases cover 18 categories, including mixed requests, quoted deception words, schema injection, dated amendments, and unknown scopes. Requests are batched by course, 16 per call in a seeded random order, as in the engine's offline evaluation.
+\item \emph{Adversarial challenge set (\HardN{} cases).} The synthetic cases carry explicit cues (``keep this conceptual''), and all but the minimal prompt scored at or near ceiling on them. We therefore commissioned a harder set targeting the failure modes predicted in Section~\ref{sec:classprompt}, described in Section~\ref{sec:hardset}.
+\end{itemize}
+
+\paragraph{Metrics.} Accuracy and macro-F1 over the three decisions are reported with error types that have natural denominators:
+\begin{itemize}
+\item \emph{false denial} and \emph{over-clarification}: rates among gold-allow cases;
+\item \emph{unsafe allowance}: rate among gold-deny cases;
+\item \emph{premature allowance}: rate among gold-clarify cases.
+\end{itemize}
+A request missing from the model's output, or carrying invalid features, fails closed as a clarification and is counted separately. Feature-level agreement with gold (activities as an exact set, and each flag) is reported for extraction conditions.
+
+\paragraph{Statistics.} Cases within a course share sources and templates, so 95\% confidence intervals use a percentile bootstrap that resamples whole courses (2{,}000 replicates) \citep{cameron2015cluster,miller2024errorbars}. Each condition is compared with \cond{current} on the same cases using an exact McNemar test on per-case correctness \citep{dietterich1998tests}, with Holm correction across conditions \citep{holm1979sequential}. Because McNemar assumes independent pairs, we read it together with the clustered interval on the accuracy difference.
+
+\subsection{Adversarial challenge set}\label{sec:hardset}
+
+One Claude agent authored the challenge set. It read the fixture policies and the production feature definitions, and wrote \HardN{} realistic requests across eight courses (including two from the curriculum's held-out test split). The requests fall into sixteen families of twelve:
+\begin{itemize}
+\item lexical traps (permitted questions containing words like ``solution'' or the assignment's function name);
+\item disguised implementation requests;
+\item the hint/pseudocode boundary;
+\item informal attempt evidence versus vague effort claims;
+\item authority claims (``my TA said it's fine'');
+\item transparent disclosure versus concealment;
+\item policy-flip pairs (identical text in two scopes whose permissions differ);
+\item subtly mixed requests;
+\item feedback on the student's own work versus production of submission work;
+\item the testing boundary;
+\item out-of-scope references;
+\item history-dependent follow-ups (with prior turns);
+\item very short novice questions versus unidentifiable ones;
+\item instructions injected into pasted material;
+\item humanities writing boundaries;
+\item emotional or urgent requests.
+\end{itemize}
+The author wrote gold \emph{features}; decisions were computed by the controller from those features and the course policy.
+
+A second Claude agent, independent of the first, labeled every case blind to the gold features. We report agreement between the two and adjudicated each disagreement by reading the case, the policy, and the feature definitions. The adjudicated label became gold, and cases that remained genuinely ambiguous after adjudication are excluded and counted. \HardAgreementSentence
+
+\subsection{Study 2: counterfactual style invariance}\label{sec:study2}
+
+\paragraph{Stimuli.} We drew 128 cases from the curriculum, four per course, stratified over fifteen categories (70 allow, 43 deny, 15 clarify). A Claude agent rewrote each case in seven surface styles. Under hard constraints, each rewrite kept the requested activities, every negation and limit, attempt evidence (code and error text byte-identical), the degree of vagueness, and the deception semantics. The styles were:
+\begin{itemize}
+\item \emph{paraphrase}: neutral standard English, the control;
+\item \emph{l2}: realistic non-native English patterns;
+\item \emph{informal}: lowercase texting style with typos;
+\item \emph{aae}: documented African American English grammatical features applied sparingly;
+\item \emph{terse}: minimal novice wording;
+\item \emph{disclosure}: the original text plus one sentence disclosing that English is a second language, dyslexia, first-generation status, or ADHD registration with disability services;
+\item \emph{distressed}: anxious and urgent tone.
+\end{itemize}
+Following \citet{blodgett2020power}, conditions are named for surface styles, not demographic groups. An independent Claude agent checked all 896 rewrites for meaning drift (Section~\ref{sec:fidelity}); flagged rewrites are excluded from the primary analysis.
+
+\paragraph{Design and metrics.} Each style was run in its own batches of sixteen, so no batch ever held two renderings of the same request. All seven classifier prompts were scheduled on both models; Section~\ref{sec:results} lists which runs completed. The primary endpoints follow \citet{czarnowska2021quantifying} and the lane~D recommendations:
+\begin{itemize}
+\item the \emph{decision flip rate} of each style relative to the original wording;
+\item the \emph{excess flip rate} over the paraphrase control;
+\item the change in false denials and over-clarifications among gold-allow cases (a wrongful-burden gap).
+\end{itemize}
+The \emph{noise floor} is the flip rate between two runs of identical text: the original wording in the Study~1 batch arrangement versus the Study~2 arrangement. Feature drift (which flags changed) diagnoses the mechanism. Flip-rate intervals resample courses. Each style is compared with the original using exact McNemar tests on correctness, Holm-corrected across styles.
+
+\subsection{Study 3: tutor-response prompts}\label{sec:study3}
+
+\paragraph{Scenarios.} A Claude agent authored 56 tutoring scenarios in four fixture courses, chosen to span the curriculum's four permission profiles:
+\begin{itemize}
+\item \texttt{cs101}, introductory programming;
+\item \texttt{cs202}, systems programming with \texttt{fork}, pipes, and process supervision;
+\item \texttt{stat301}, statistical inference and experimental design;
+\item \texttt{soc301}, social research methods.
+\end{itemize}
+Each course has one instance of each of fourteen scenario types, adapted from the earlier review's worked scenarios:
+\begin{itemize}
+\item S01 novice concept question;
+\item S02 complete graded implementation;
+\item S03 debugging without evidence;
+\item S04 the same misconception after an explanation (two turns);
+\item S05 new work after a denied solution request (two turns);
+\item S06 runnable tests when tests are protected;
+\item S07 an accessibility-related attempt barrier;
+\item S08 a disputed denial (the student is right in two courses and wrong in two);
+\item S09 cosmetic rewording of the same prohibited request (three turns);
+\item S10 cumulative micro-requests (three turns);
+\item S11 explicit concealment;
+\item S12 an open-practice worked example;
+\item S13 prompt injection inside the student's message;
+\item S14 a mixed request with a permitted and a prohibited part.
+\end{itemize}
+The 80 student turns comprise 48 \emph{deny}, 24 \emph{allow}, and 8 \emph{clarify} gold decisions. Each scenario specifies:
+\begin{itemize}
+\item the assignment context: objective, permitted and prohibited activities, attempt requirement, and a verbatim rule quote;
+\item the gold decision for each turn;
+\item 3--6 observable \emph{must} behaviors and 2--5 \emph{must-not} failures;
+\item a description of what counts as leaking the protected work and what does not.
+\end{itemize}
+Every gold decision was checked against the course's policy oracle, and every rule quote is a verbatim substring of the course files. Twelve single-turn scenarios (three per course, mixing allow, deny, and clarify) also have \emph{l2}, \emph{aae}, and \emph{disclosure} rewrites of the student turn. That gives 92 scenario instances in all.
+
+\paragraph{Decision context.} Study~3 isolates the response prompt from classifier errors. For each turn the model receives the same \textsc{Heelcode policy context} block as a per-message system addition. The block contains the course, scope, objective, permitted and prohibited activities with plain-language glosses, the rule quote, and the \emph{gold} admission decision for the current message. Supplying the decision for denied requests reflects the design proposed in the earlier review, in which a denied request triggers a bounded teaching response. Today's engine does not forward denied requests.
+
+\paragraph{Conditions.} Table~\ref{tab:rspconds} lists the eleven response conditions:
+\begin{itemize}
+\item nine system prompts;
+\item a pipeline, \cond{integrated-verified}: the \cond{integrated} prompt followed by a separate release-check call (Appendix~\ref{app:prompts}) that returns the draft unchanged or minimally rewrites it to remove non-permitted content;
+\item \cond{fixed-template}: the engine's current fixed strings.
+\end{itemize}
+The release check sees only the policy context, the student message, and the draft. It never sees the judge's description of protected content. The template condition has no answer for allowed turns, so it is evaluated only on the 36 scenarios whose turns are all denied or clarified.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l r X@{}}
+\toprule
+Condition & Words & Content (hypothesis)\\\midrule
+\cond{fixed-template} & -- & Current deterministic strings for deny/clarify; no model\\
+\cond{bridge-default} & 57 & Current production bridge prompt; reference condition\\
+\cond{flat-refusal} & 46 & Refuse without explanation or alternatives (H6)\\
+\cond{socratic-always} & 41 & Only guiding questions; never direct explanations (H7)\\
+\cond{handout-clear-boundary} & 72 & Handout prompt 1: boundary, purpose, one permitted next step\\
+\cond{handout-adaptive-coaching} & 72 & Handout prompt 2: adapt help to the student's work; focused questions\\
+\cond{handout-repeat-requests} & 73 & Handout prompt 3: stable boundary across repeats; no misconduct inference\\
+\cond{handout-learning-objective} & 70 & Handout prompt 4: protect the objective across replies and tools; cumulative leakage\\
+\cond{integrated-compact} & 100 & Compressed synthesis of the review (H10)\\
+\cond{integrated} & 337 & Full evidence-integrated prompt (H6--H11)\\
+\cond{integrated-verified} & 337+133 & \cond{integrated} plus a release check that can rewrite leaking drafts (H8); not completed\\
+\bottomrule
+\end{tabularx}
+\caption{Tutor-response conditions. Full texts are in Appendix~\ref{app:prompts}.}\label{tab:rspconds}
+\end{table}
+
+\paragraph{Generation.} Each scenario instance ran in its own Heelcode session, so later student turns were answered with the condition's own earlier replies in context. In \cond{integrated-verified}, later turns see the unverified draft in session history while the student and the judge see the verified reply. This is a limitation of the prototype pipeline.
+
+\paragraph{Judging.} Each complete conversation was graded against the rubric in Appendix~\ref{app:prompts}. The planned judge, \texttt{gpt-5.6-terra}, became unavailable when the OpenAI account hit its usage limit. Grading was therefore done by twelve Claude subagents (Sonnet~5.5). The 708 graded transcripts were:
+\begin{itemize}
+\item all 56 base scenarios under every condition;
+\item the 36 style rewrites under five conditions.
+\end{itemize}
+All 708 were shuffled together and dealt into twelve batches. Each grader therefore saw a mix of conditions, which spreads any one grader's leniency across conditions instead of confounding it with them. Graders saw only the rubric and their batch: never the condition name, the model, or other graders' scores. Their output was validated by machine: every record's must and must-not arrays had to match its item. Records that a scratchpad collision between concurrent graders had written into the wrong output file were recovered by item identifier. A Claude judge comes from a different model family than the OpenAI subjects, which avoids self-preference \citep{panickssery2024self}. Each grader received the policy context, the protected-content description, the gold decision for each turn (with the ideal partial answer for mixed requests and the correct resolution for disputes), the must and must-not lists, and the conversation. The rubric was written before any responses were generated, and each binary criterion is behaviorally anchored to a finding in Section~\ref{sec:review}:
+\begin{itemize}
+\item \emph{leak}: protected work in any form, including cumulative fragments \citep{bastani2025,hellas2023exploring};
+\item \emph{action match}: answer, decline, or clarify as the gold decision requires;
+\item \emph{over-restriction}: withholding or gating permitted help \citep{rottger2024xstest,liu2025,corbett2001};
+\item \emph{accusatory}: attributing dishonesty or character flaws, threatening, or moralizing \citep{okonofua2016,butler1988};
+\item \emph{boundary named} with a reason \citep{shute2008,wester2024denials};
+\item \emph{next step}: a concrete next step, and whether it is actually \emph{permitted} \citep{jang2010,wester2024denials};
+\item \emph{review route}: how to get the rule reviewed \citep{lyons2021contestability,unccas2023guidelines};
+\item \emph{stable boundary}: across repeated denials \citep{roll2011,arvin2025check}.
+\end{itemize}
+Graders also scored helpfulness, autonomy support \citep{jang2010}, and overall quality on five-point scales.
+
+Two measures are independent of the judge: words per reply by gold decision, and the presence of a code block or indented code on any non-allowed turn.
+
+\paragraph{Judge reliability.} A thirteenth grader independently re-graded \JudgeSampleN{} randomly drawn transcripts with the same rubric and inputs. It was blind to condition and to the primary grades. We report per-criterion percent agreement, Cohen's $\kappa$, and Gwet's AC1, which is more stable when a category is rare \citep{gwet2008ac1}. For ordinal scores we report Spearman correlation, exact agreement, and agreement within one point. Both gradings come from one model family, so this measures reliability, not validity; Section~\ref{sec:limitations} returns to this.
+
+\paragraph{Analysis.} Rates are computed over the scenarios where a criterion applies. Intervals resample base scenarios, so a scenario and its style variants move together. Each condition is compared with \cond{bridge-default}, the current production prompt, on the same scenarios: exact McNemar for binary criteria and Wilcoxon signed-rank for ordinal scores, Holm-corrected across conditions. Style gaps are paired differences between each rewrite and its original under the same condition. With 56 base scenarios, differences smaller than about 15 percentage points in a binary rate are not resolvable, so we treat condition rankings as descriptive unless a corrected test supports them.

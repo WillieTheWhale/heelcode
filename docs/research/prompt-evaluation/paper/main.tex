@@ -1,0 +1,81 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array,tabularx,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb}
+\usepackage{listings}
+\usepackage[authoryear,round,sort]{natbib}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{caption}
+\definecolor{heelblue}{HTML}{176A91}
+\definecolor{promptpaper}{HTML}{F5F6F7}
+\hypersetup{colorlinks=true,linkcolor=heelblue,citecolor=heelblue,urlcolor=heelblue,
+  pdftitle={Prompting at the Policy Boundary},pdfauthor={William Keffer},bookmarksdepth=2}
+\setcounter{tocdepth}{1}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Prompting at the policy boundary}
+\fancyhead[R]{\small Heelcode research}
+\fancyfoot[C]{\thepage}
+\emergencystretch=2em
+\captionsetup{font=small,labelfont=bf}
+\lstset{basicstyle=\fontsize{8.6}{10.2}\selectfont\ttfamily,columns=fullflexible,keepspaces=true,
+  breaklines=true,showstringspaces=false,frame=single,framerule=0.3pt,rulecolor=\color{heelblue},
+  backgroundcolor=\color{promptpaper},framesep=4pt,xleftmargin=6pt,xrightmargin=6pt}
+\newcommand{\cond}[1]{\textsf{#1}}
+\input{results-macros}
+
+\begin{document}
+
+\begin{titlepage}
+\vspace*{1.1in}
+{\color{heelblue}\Large Heelcode research}\par
+\vspace{0.3in}
+{\Huge\bfseries Prompting at the\par Policy Boundary}\par
+\vspace{0.3in}
+{\Large A literature review and empirical evaluation of classifier\par and tutor system prompts for an educational coding agent}\par
+\vspace{0.6in}
+{\large William Keffer\par University of North Carolina at Chapel Hill\par 5 November 2026}\par
+\vfill
+{\small\textbf{Reading guide.} Section~\ref{sec:review} is the literature review; Sections~\ref{sec:methods}--\ref{sec:results} report three studies run through Heelcode; Section~\ref{sec:discussion} gives the recommended prompts. Appendix~\ref{app:prompts} reproduces every prompt verbatim. All outcomes are measures of system behavior, not of student learning.}
+\end{titlepage}
+
+\section*{Abstract}
+\input{abstract}
+
+\vspace{1em}
+\textbf{Data and code.} Prompts, datasets, harness, raw model outputs, grades, and analysis scripts are in \nolinkurl{docs/research/prompt-evaluation/} of the Heelcode repository. Literature notes for the four review lanes are in its \nolinkurl{lit/} folder.
+\clearpage
+\tableofcontents
+\clearpage
+
+\input{sections/01-introduction}
+\input{sections/02-review}
+\input{sections/03-system}
+\input{sections/04-methods}
+\input{sections/05-results}
+\input{sections/06-discussion}
+\input{sections/07-limitations}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/08-appendix}
+
+\end{document}

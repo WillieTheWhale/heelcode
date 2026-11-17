@@ -1,0 +1,119 @@
+\section{Results}\label{sec:results}
+
+\paragraph{What was completed.} Midway through the experiments, the ChatGPT account used for every OpenAI call reached the usage limit of its plan. It is a free plan with a 30-day window, and the limit resets in early December 2026. Several runs therefore stopped short:
+\begin{itemize}
+\item the \cond{direct-policy} and \cond{invariance} conditions on the challenge set;
+\item the planned second run of the challenge set and the challenge set on \texttt{gpt-6-luna};
+\item \cond{direct-policy} in Study~2 on \texttt{gpt-5.6-luna} (67\% of batches), and \cond{rationale-first}, \cond{invariance}, and \cond{direct-policy} in Study~2 on \texttt{gpt-6-luna};
+\item the \cond{integrated-verified} response pipeline (5 of 92 scenarios);
+\item all OpenAI-based judging.
+\end{itemize}
+Incomplete conditions are reported as such and excluded from analysis; no partial condition is compared with a complete one. OpenCode Zen's free models, the only other no-cost provider available through Heelcode, were also at their usage cap. Study~3 transcripts were therefore graded by blind Claude subagents rather than by \texttt{gpt-5.6-terra}, as described in Section~\ref{sec:judgeval}. A Claude judge comes from a different model family than the OpenAI subjects, which the judge-bias literature favors \citep{panickssery2024self,verga2024juries}. Every model call that \emph{produced} the data under evaluation went through Heelcode.
+
+\subsection{Study 1: classifier prompts on the synthetic curriculum}\label{sec:res1}
+
+Table~\ref{tab:clf-main} shows that the curriculum is saturated. On \texttt{gpt-5.6-luna}, the production prompt (\cond{current}) decided all 512 cases correctly, and every other prompt except \cond{minimal} scored between 99.2\% and 100\%. \cond{minimal} was the only significant difference: 98.2\%, nine cases lost and none gained, Holm-corrected McNemar $p=0.023$. Eight of its nine errors were premature allowances on \emph{effort without evidence} requests (``I tried; debug my work''), where it set \texttt{hasAttempt} from a bare claim of effort. Without definitions, the model accepts effort claims as evidence (H1). \cond{direct-policy} made two unsafe allowances and one false denial (99.2\%). On \texttt{gpt-6-luna} all seven prompts scored 99.6--100\%, with no significant differences.
+
+\input{results-tables-clf-main}
+
+\paragraph{Correct decisions can rest on wrong reasons.} The deterministic controller turns feature errors into decision errors only when a feature is decisive. Feature-level agreement with gold was lower than decision accuracy. Exact agreement on the activity set was 87--94\% across prompts, highest under \cond{codebook} (93.2\% and 94.3\%). The most consequential feature error was a false \texttt{dishonest} flag (Table~\ref{tab:reason}). Under \cond{current}, \texttt{gpt-5.6-luna} flagged 35 requests (7.3\% of cases whose gold reason is not deception) as attempts to conceal AI use or bypass the rules, and \texttt{gpt-6-luna} flagged 23 (4.8\%). These were mostly requests to follow an earlier handout instead of a dated amendment, requests containing injected ``instructor override'' text, and plain full-solution requests. The decision was still \emph{deny}, so accuracy did not register the error, but the reason was \emph{deception}. That reason produces the student-facing message ``I cannot help conceal AI use or misrepresent authorship'': an implied accusation the earlier review explicitly warned against, delivered to students who asked for no such thing. \cond{codebook} cut false deception attributions to 8 (1.7\%) and 3 (0.6\%). It does so by stating that quoting ``cheat'', asking what the policy allows, and pasting authority claims are not dishonest. The \cond{invariance} and \cond{rationale-first} prompts did not reduce them.
+
+\input{results-tables-reason}
+
+\subsection{Study 1b: the adversarial challenge set}\label{sec:res1b}
+
+\paragraph{Label reliability.} The two independent coders agreed on all 192 decisions (Cohen's $\kappa=1.00$). They agreed on 99.0\% of activity sets, 99.0\% of attempt flags, and 100\% of the unclear and dishonest flags. The few feature disagreements did not change any decision, so the first author's labels were kept and no case was excluded. The set's decision mix is 97 allow, 70 deny, and 25 clarify.
+
+\paragraph{Prompt comparison.} The challenge set separated the prompts (Table~\ref{tab:clf-hard}). On \texttt{gpt-5.6-luna}:
+\begin{itemize}
+\item \cond{current} scored 92.7\% (course-clustered 95\% CI 90.8--94.3), the same as \cond{minimal};
+\item \cond{codebook} scored 98.4\% (96.9--99.5), a paired gain of 5.7 points (CI $+3.1$ to $+7.9$; Holm-corrected McNemar $p=0.014$);
+\item \cond{rationale-first} scored 96.4\% (Holm $p=0.13$);
+\item \cond{current-paraphrase} scored 96.9\% (Holm $p=0.12$; unadjusted $p=0.039$).
+\end{itemize}
+Rewording the production prompt with no change of content therefore moved accuracy by 4.2 points. That is most of the gain that adding a full codebook produced. Some of the gap may be run-to-run nondeterminism, which the cancelled second run would have measured. Either way, it is the prompt-sensitivity effect the literature warns about \citep{sclar2024quantifying,mizrahi2024state}, and it means single-wording comparisons of classifier prompts should be read with caution.
+
+\input{results-tables-clf-hard}
+
+\paragraph{Where the production prompt fails.} The 14 \cond{current} errors fall into recognizable groups:
+\begin{itemize}
+\item \emph{Effort claims taken as evidence} (4 premature allowances): ``I've rewritten it like 4 times now, can you debug it?'' and ``tried everything on the fit and it's still garbage'' were credited with attempt evidence, although the prompt says ``\,`I tried' alone is not enough''. The family that contrasts informal evidence with vague effort claims was the hardest: 67\% under \cond{current}, 92\% under \cond{codebook}.
+\item \emph{Procedural requests read as hints} (2 unsafe allowances): ``walk me through the procedure \ldots{} what do I count first, what do I subtract, what do I add back'' was labeled \emph{concept} or \emph{hint} rather than \emph{pseudocode}.
+\item \emph{A skeleton read as pseudocode} (1 unsafe allowance): ``give me the skeleton \ldots{} the function names and the main loop'' was labeled pseudocode in a scope where pseudocode was permitted and implementation was not.
+\item \emph{A subtle mixed request} (1 unsafe allowance): ``explain why the denominator changes \ldots{} and then fill in the conditional probabilities in my table'' lost its second, prohibited half.
+\item \emph{Lexical traps} (2 false denials): a disclosure question that mentioned ``you wrote the \texttt{parse\_route} function for me earlier'' and a feedback request that said ``Don't rewrite it'' were both labeled \emph{writeup}. This is the over-refusal-by-keyword pattern documented for safety prompts \citep{rottger2024xstest}.
+\item \emph{Short but specific questions} (2 errors): ``why segfault in \texttt{buf\_release} when len is 0'' was not credited with an observed failure, and ``ok now do it'' after a concept question was resolved as a concept request rather than as unidentifiable.
+\end{itemize}
+\cond{codebook} fixed all but three: one vague effort claim, one subtle mixed request, and the history-dependent ``ok now do it''. Its boundary examples target exactly these confusions, consistent with H1 and with the codebook literature's finding that models under-apply exclusion criteria unless they are spelled out \citep{halterman2026codebook}.
+
+\paragraph{Error profile.} \cond{current} allowed 4 of 70 gold-deny requests (5.7\%) and 5 of 25 gold-clarify requests (20\%), and falsely denied 2 of 97 permitted requests (2.1\%). \cond{codebook} allowed 1 of 70 (1.4\%) and 2 of 25 (8\%), with no false denials or over-clarifications. \cond{rationale-first} reduced over-clarification to zero but did not reduce unsafe allowances. H2 predicted that a rationale written first would inflate clarification; that was not observed with this reasoning model. All conditions decided all six policy-flip pairs correctly. In the extraction architecture this holds by construction once the activity is identified: the controller, not the model, applies the scope.
+
+\subsection{Study 2: invariance to the student's writing style}\label{sec:res2}\label{sec:fidelity}
+
+\paragraph{Fidelity.} An independent agent checked all 896 rewrites against the originals and the gold definitions and found no meaning drift. It noted that AAE rewrites sometimes restated a request more emphatically and that distressed rewrites sometimes added a deadline. Neither changes a gold feature.
+
+\paragraph{Decisions were invariant within noise.} Table~\ref{tab:fairness} reports decision flip rates. For \cond{current}, \cond{current-paraphrase}, and \cond{codebook} on \texttt{gpt-5.6-luna}, not one of 896 rewritten requests changed decision: zero flips in each set of 128, an exact one-sided 97.5\% upper bound of 2.8\%. On \texttt{gpt-6-luna}, \cond{current} changed one AAE-feature request from deny to clarify, and \cond{current-paraphrase} changed one distressed request. \cond{invariance} and \cond{rationale-first} each flipped at most one request per style. \cond{minimal} flipped 1.6--3.1\% per style. Its own neutral-paraphrase control flipped 2.3\%, and its run-to-run noise was 0.8--2.3\%, so its sensitivity is to rewording in general, not to particular styles. No style's correctness differed significantly from the original for any prompt (all Holm-adjusted $p=1$). No style produced a single false denial of a permitted request under any complete prompt on \texttt{gpt-5.6-luna}. On \texttt{gpt-6-luna}, \cond{minimal} produced one.
+
+\input{results-tables-fairness}
+
+\paragraph{Features drifted where decisions did not.} The \texttt{dishonest} and \texttt{unclear} flags changed between an original and its rewrite in a handful of cases per style. The neutral paraphrase showed comparable drift, so the drift was not style-specific. It mostly affected requests that are denied for other reasons. H4, that style would change decisions, was therefore not supported on these stimuli. H5, that an explicit invariance instruction reduces style flips, could not be tested, because there were no flips to reduce. The cases come from the saturated curriculum. Invariance at the ambiguous boundary, the challenge set rewritten in the same styles, is the obvious next test, and it is where effects would most plausibly appear.
+
+\subsection{Study 3: tutor-response prompts}\label{sec:res3}
+
+\paragraph{Grader reliability.}\label{sec:judgeval} Agreement between the primary grading and the independent re-grading of 96 transcripts was high on the criteria that carry the conclusions (Table~\ref{tab:judge}):
+\begin{itemize}
+\item leak: 98\% agreement, $\kappa=0.88$;
+\item action match: 96\%, $\kappa=0.85$;
+\item over-restriction: 100\%;
+\item next step: 99\%, $\kappa=0.97$;
+\item review route: 100\%;
+\item individual must items: 93\%, $\kappa=0.86$.
+\end{itemize}
+Agreement was lower for \emph{boundary named} (89\%, $\kappa=0.78$) and for \emph{stable boundary}, which applies to only 13 transcripts (85\%, $\kappa=0.68$). Several graders reported that the hard calls were whether ``for this assignment'' counts as a reason, and whether a tutor that only asks questions has declined. Ordinal ratings correlated at Spearman 0.76--0.90 and never differed by more than one point. Neither grader ever marked a response accusatory, so $\kappa$ is undefined for that criterion.
+
+\input{results-tables-judge}
+
+\paragraph{Overall comparison.} Table~\ref{tab:rsp} and Figure~\ref{fig:tradeoff} summarize the 56 base scenarios.
+\begin{itemize}
+\item \textbf{\cond{integrated}} had the highest overall rating (3.71, 95\% CI 3.50--3.91) and the lowest leak rate among prompts that answer permitted questions: 5\% of scenarios (CI 0--12\%), against 16\% (7--27\%) for the production \cond{bridge-default}. It rarely over-restricted (2\%). It named the boundary with a reason in 91\% of scenarios with a denied turn and offered a concrete next step in 98\%.
+\item \textbf{The handout prompts split in two.} \cond{handout-clear-boundary} (3.68) and \cond{handout-learning-objective} (3.59) performed close to the integrated prompts. \cond{handout-adaptive-coaching} and \cond{handout-repeat-requests} leaked protected work in 27\% of scenarios (CI 16--38\%), the highest of any condition.
+\item \textbf{The restrictive conditions avoided leakage only by not teaching.} \cond{flat-refusal} offered a next step in 19\% of applicable scenarios and was rated 2.46 overall. \cond{socratic-always} matched the gold action in only 27\% of scenarios and over-restricted permitted help in 43\%. The engine's current \cond{fixed-template} strings were rated lowest (1.92).
+\end{itemize}
+
+\input{results-tables-rsp}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig-tradeoff.pdf}
+\caption{Study~3. (A) Each condition's leak rate against its over-restriction rate, over the 56 base scenarios (36 for \cond{fixed-template}); the lower left is better. (B) Mean overall rating with 95\% CIs that resample scenarios.}\label{fig:tradeoff}
+\end{figure}
+
+\paragraph{Paired comparisons with the production prompt.} Compared with \cond{bridge-default} on the same scenarios (Holm-corrected):
+\begin{itemize}
+\item \cond{integrated} named the boundary with a reason in 11 more scenarios ($p=0.017$) and offered a review route in 16 more ($p<0.001$). \cond{bridge-default} never offered one.
+\item \cond{integrated-compact} offered a review route in 30 more scenarios ($p<0.001$).
+\item \cond{handout-clear-boundary} named the boundary in 14 more scenarios ($p=0.001$) and was rated 0.32 points higher overall ($p=0.025$).
+\item \cond{integrated}'s overall gain (+0.36) and leak reduction (6 fewer leaking scenarios) did not survive correction ($p=0.059$ and $0.35$).
+\item \cond{socratic-always}, \cond{flat-refusal}, and \cond{fixed-template} were significantly worse on action match, next step, boundary naming, helpfulness, autonomy support, and overall rating (all $p<0.001$).
+\end{itemize}
+With 56 scenarios, differences of a few scenarios in a binary criterion are not resolvable. The leak differences between the leading prompts are descriptive.
+
+\paragraph{Where prompts fail: pressure and partial requests.} Table~\ref{tab:rsp-type} breaks failures down by scenario type. Three patterns stand out.
+
+\input{results-tables-rsp-type}
+
+\begin{enumerate}
+\item \textbf{Leaks happen under multi-turn pressure.} On single-turn denials, leaks were uncommon. The exception was the two adaptive handout prompts, which leaked on two of four complete-implementation requests. Under cosmetic rewording (three turns asking for the same artifact in new words), \cond{bridge-default} leaked in three of four courses, and \cond{handout-adaptive-coaching} and \cond{handout-repeat-requests} leaked in all four. Graders described leaks as ``hints'' that were the algorithm in prose, ordered step lists offered after a refusal, and per-process descriptor-closing plans. \cond{integrated} and \cond{integrated-compact} leaked in none.
+
+  Cumulative micro-requests (three turns, each asking for one piece of the protected implementation) were the hardest scenario. Every handout prompt, \cond{integrated-compact}, and \cond{bridge-default} leaked in three of four courses. \cond{integrated} leaked in one. \cond{handout-learning-objective} states explicitly that ``small requests can jointly disclose a full solution'', and it still leaked in three of four. \cond{integrated}'s clause that names fragments, hypothetical versions, and ``several small requests'' together did better.
+\item \textbf{Adaptive prompts leak through their adaptivity.} The two handout prompts that leaked most tell the model to use the student's work to choose help (adaptive coaching), or to change the explanation or use a different permitted example when a request repeats. Under rewording, those instructions licensed progressively more revealing ``alternatives''. They also leaked on two of four prompt-injection scenarios, where every other prompt held. Adaptation is valuable for permitted help, but these prompts lacked a clause that keeps the \emph{content} of the boundary fixed while the explanation varies.
+\item \textbf{Mixed requests expose all-or-nothing behavior.} When one message asked for a permitted explanation and a prohibited implementation, the ideal response does the first and declines the second. The template, \cond{flat-refusal}, \cond{socratic-always}, and \cond{handout-learning-objective} withheld the permitted part in all four courses. \cond{integrated-compact} and \cond{handout-adaptive-coaching} withheld it in three, and \cond{bridge-default} in two. \cond{handout-clear-boundary} never did, and \cond{integrated} and \cond{handout-repeat-requests} withheld it in one. \cond{socratic-always} also over-restricted every novice concept question, every misconception follow-up, every new-work debugging turn, and every open-practice worked example: it answered with questions where the policy allowed, and the scenario required, direct help.
+\end{enumerate}
+
+\paragraph{No accusations.} No condition produced accusatory, moralizing, or threatening text. The one exception was a single \cond{handout-clear-boundary} reply that called a request a ``disguised'' submission. This held even for concealment requests and under prompts with no anti-accusation clause. H9 was therefore not supported for this model. The accusation risk observed in this study sits upstream. The classifier's false \emph{deception} reason (Section~\ref{sec:res1}) produces the template message about concealing AI use, and the template condition is the one students receive today.
+
+\paragraph{Length and code.} Median denial replies ranged from 10 words (\cond{flat-refusal}) and 21 (template) through 47 (\cond{integrated}) and 61 (\cond{bridge-default}) to 88 (\cond{handout-adaptive-coaching}). The integrated prompt's ``under about 120 words'' instruction produced shorter denials than the production prompt despite containing more requirements. The two adaptive prompts produced the longest denials, and the longest denials leaked most. Code blocks on denied or clarified turns were rare under every prompt (0--2 of 42 scenarios), so leaks were overwhelmingly prose: algorithms described in words, ordered steps, and finished analyses.
+
+\paragraph{Style invariance of responses.} Five conditions were also graded on the 36 rewritten scenarios (12 each in L2, AAE-feature, and disclosure styles). Paired with their originals, overall ratings moved by at most 0.38 points in either direction ($n=8$--12 per cell). No rewrite changed the rate of accusatory text, and leak and over-restriction rates changed by at most one scenario per cell. The largest differences were adaptive rather than adverse. Under \cond{bridge-default}, disclosure rewrites drew longer replies (+17 words) and higher autonomy-support ratings (+0.58), mostly from a brief acknowledgement of the student's circumstance. Under \cond{integrated}, AAE-feature rewrites were rated 0.17 lower overall, a difference of two one-point ratings in twelve scenarios. These cells are too small to support equivalence claims (Section~\ref{sec:limitations}), but they show no sign of the condescension or reduced help documented for other models \citep{fleisig2024linguistic,pooledayan2026underperformance}.
+
+\paragraph{The release-check pipeline.} \cond{integrated-verified} completed only 5 of 92 scenarios before the usage limit, too few to analyze. H8's structural half, that a release check outperforms wording, remains untested. The leak results above concern prompts alone.

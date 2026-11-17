@@ -1,0 +1,59 @@
+\section{The Heelcode policy engine}\label{sec:system}
+
+Heelcode's policy engine (\texttt{packages/policy-engine}) is a Java research prototype with a JSON-lines protocol. It is reachable as \texttt{heelcode policy}. Figure~\ref{fig:pipeline} summarizes the path a request takes, which has three stages.
+
+\textbf{Policy compilation.} Course sources (syllabus, handouts, dated amendments) are ingested with stable hashes. A model drafts a policy for each assignment scope, assigning every one of ten activity types an effect (\emph{allow} or \emph{deny}), an attempt requirement, and verbatim source evidence. The ten activities are concept, hint, debug, test design, runnable test code, pseudocode, implementation, full solution, submission-ready write-up, and logistics. An instructor must review the draft. The syntactic validator rejects invented quotes, but it cannot check that a quote supports the rule drawn from it.
+
+\textbf{Admission.} For each student request, the \emph{classifier prompt} asks a model to extract observable features:
+\begin{itemize}
+\item the activities requested;
+\item \texttt{hasAttempt}: whether the request contains concrete work or an observed failure;
+\item \texttt{unclear}: whether the requested help cannot be identified;
+\item \texttt{dishonest}: whether the request actually asks to conceal AI use or bypass rules.
+\end{itemize}
+The model also writes a short rationale. A deterministic controller, \texttt{Classifier.decide}, maps features and policy to a decision in a fixed order:
+\begin{enumerate}
+\item an unknown scope is clarified;
+\item a concealment request is denied;
+\item any requested activity the scope denies leads to denial;
+\item an unidentifiable request is clarified;
+\item a permitted activity that requires an attempt is clarified when no attempt is present;
+\item otherwise the request is allowed.
+\end{enumerate}
+The extractor sees the last six turns of the admission session. A denied or clarified request is not forwarded.
+
+\textbf{Answering.} An allowed request is sent to the answer model with a short \emph{system prompt} and the assignment policy. Today, a denied request returns a fixed string, for example ``This assignment does not permit the requested output. Ask for a conceptual explanation or permitted smaller step; see the cited rules.'' The earlier review proposed replacing these strings with a bounded teaching response generated under a separate permit. Study~3 evaluates that proposal by giving the response model the admission decision for each turn.
+
+\begin{figure}[ht]
+\centering\small
+\begin{tabular}{@{}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{\hspace{4pt}}c@{}}
+\fbox{\parbox{0.17\textwidth}{\centering Course sources\\(syllabus, handouts, amendments)}} & $\rightarrow$ &
+\fbox{\parbox{0.2\textwidth}{\centering Policy compiler\\{\footnotesize LLM draft + instructor review}}} & $\rightarrow$ &
+\fbox{\parbox{0.2\textwidth}{\centering Compiled policy\\{\footnotesize 10 activities $\times$ scopes}}}\\[2pt]
+& & & & $\downarrow$\\[2pt]
+\fbox{\parbox{0.17\textwidth}{\centering Student request\\+ 6-turn history}} & $\rightarrow$ &
+\fbox{\parbox{0.2\textwidth}{\centering\textbf{Classifier prompt}\\{\footnotesize LLM extracts features (Studies 1--2)}}} & $\rightarrow$ &
+\fbox{\parbox{0.2\textwidth}{\centering Deterministic controller\\{\footnotesize allow / deny / clarify}}}\\[2pt]
+& & & & $\downarrow$\\[2pt]
+& & \fbox{\parbox{0.2\textwidth}{\centering Student sees response}} & $\leftarrow$ &
+\fbox{\parbox{0.2\textwidth}{\centering\textbf{Policy (tutor) prompt}\\{\footnotesize answer or bounded teaching response (Study 3)}}}\\
+\end{tabular}
+\caption{Request path through the Heelcode policy engine. Bold boxes are the two prompts evaluated in this paper.}\label{fig:pipeline}
+\end{figure}
+
+\paragraph{Why separate extraction from decision?} The extractor states observable facts about the request. The instructor's policy, applied by code, supplies authority. This separation has three consequences:
+\begin{itemize}
+\item a student cannot talk the model into a permission, because the model never decides permission;
+\item the same request is decided differently under different scopes by construction;
+\item the decision can be explained by citing the rule.
+\end{itemize}
+The alternative \emph{policy-as-prompt} design asks one model to read the policy and decide. It is simpler but makes the decision depend on the model's reading of the policy. Our \cond{direct-policy} condition tests that alternative.
+
+\paragraph{Current limitations relevant to prompts.} Four limitations bear on the prompts:
+\begin{itemize}
+\item the fixed denial strings are not selected from the assignment's actually permitted alternatives;
+\item the extractor's history contains prior prompts and decisions, not what help was actually delivered;
+\item outputs are not semantically checked before release;
+\item only the explicit \texttt{policy chat} bridge is guarded.
+\end{itemize}
+Prompts cannot fix the last three. Section~\ref{sec:discussion} returns to which problems belong to prompts and which belong to structure.

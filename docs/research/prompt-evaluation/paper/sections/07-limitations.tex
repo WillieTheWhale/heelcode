@@ -1,0 +1,38 @@
+\section{Limitations and threats to validity}\label{sec:limitations}
+
+\paragraph{No learners.} Every outcome is a property of system behavior: decisions, response features, and judge ratings. No student used these prompts. The earlier review's central point stands: the outcome that matters is what a student can do later without assistance \citep{bastani2025,roll2011}. A prompt that scores well here has earned a place in a learning study, not a claim of learning efficacy.
+
+\paragraph{Synthetic courses and authored labels.} The curriculum, the challenge set, and the tutoring scenarios are fictional, and the same model family (Claude) authored their gold labels. We guarded against this in three ways:
+\begin{itemize}
+\item the challenge set was independently double-coded and adjudicated;
+\item style variants were checked for fidelity by a separate agent;
+\item scenario decisions were checked mechanically against the policy oracle.
+\end{itemize}
+Authored labels still encode one reading of each policy, and real course policies are vaguer \citep{mcdonald2025policies,ali2025syllabi}. Fixture permissions are explicit lists of activity names. Real syllabi seldom say ``pseudocode is prohibited'', so policy compilation, not tested here, is a further source of error.
+
+\paragraph{Synthetic styles are not populations.} The style variants approximate surface features, and LLM-written dialect can be stereotyped \citep{fleisig2024linguistic}. The fidelity checker found no meaning drift but noted two side effects:
+\begin{itemize}
+\item AAE rewrites sometimes restated the request more forcefully;
+\item distressed rewrites added deadline claims.
+\end{itemize}
+A gap for these styles could partly reflect that added content rather than style alone. Invariance on these stimuli is not evidence that Heelcode is fair to any group of students \citep{blodgett2020power}, and a null result is not evidence of no covert bias \citep{hofmann2024dialect}.
+
+\paragraph{One provider, two models, one day.} All subject models came from one provider through one consumer sign-in, behind a platform preamble we cannot remove, and were run on one date. Prompt effects are model-specific and drift with model updates \citep{sclar2024quantifying,liu2025}. CS50's code-block rate rose when the same prompt moved to a newer model. Results should be re-run whenever Heelcode changes models.
+
+\paragraph{Prompt-wording noise.} We tested one wording per idea, plus one paraphrase of the production classifier prompt. Mizrahi et al.'s recommendation to evaluate each condition over several paraphrases \citep{mizrahi2024state} was only partly met. Small differences between conditions should be read against the paraphrase control.
+
+\paragraph{Judge validity.} The planned OpenAI judge became unavailable, so responses were graded by Claude subagents. This avoids self-preference between subject and judge \citep{panickssery2024self}, but it puts all grading in one model family. The reliability re-grade comes from the same family, so it measures consistency, not validity, and shared biases would not appear as disagreement. LLM judges are known to be unreliable on several pedagogical dimensions \citep{maurya2025unifying,bavaresco2025judges}. Our criteria are binary and behaviorally anchored, with high agreement, but ``boundary named'' and ``stable boundary'' were the least reliable. The right anchor is instructors or teaching assistants grading a sample.
+
+\paragraph{Incomplete runs.} The OpenAI account reached its plan's usage limit mid-study. Missing pieces include:
+\begin{itemize}
+\item two challenge-set conditions and the planned second run;
+\item \texttt{gpt-6-luna} on the challenge set;
+\item the release-check pipeline;
+\item several Study~2 conditions;
+\item Study~3 on a second subject model.
+\end{itemize}
+Conclusions about the challenge set rest on one model and one run, and conclusions about tutor prompts on one model.
+
+\paragraph{Decision supplied, not classified.} Study~3 supplied gold decisions to isolate the response prompt. In deployment, classifier errors and response behavior compound. A false denial delivered by an excellent response prompt is still a false denial.
+
+\paragraph{Batching and history.} Classifier cases were batched (12--16 per call), as in the engine's offline evaluation; production classifies one request at a time with history. Batching can create cross-item effects. The release-check pipeline also leaves the unverified draft in session history, which a production design would not.

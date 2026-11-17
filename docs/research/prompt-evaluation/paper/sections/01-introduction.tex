@@ -1,0 +1,52 @@
+\section{Introduction}\label{sec:intro}
+
+Heelcode is a fork of the OpenCode coding agent that students at the University of North Carolina at Chapel Hill can use on programming labs and other coursework. Unlike a general chatbot, it is meant to operate inside an instructor's rules. A course policy states, assignment by assignment, which kinds of help are permitted (for example, conceptual explanations, hints, or debugging of the student's own code) and which are not (for example, writing the graded implementation or the submission-ready write-up). The goal is not to keep students away from AI. It is to let them use a capable harness while preserving the reasoning each assignment exists to practise, as lower-level programming becomes increasingly automated \citep{gordon2026,denny2024,lau2023}.
+
+Two system prompts largely determine what a student experiences:
+\begin{enumerate}
+\item \textbf{The classifier prompt.} Heelcode's policy engine sends each request, with a bounded history, to a language model that extracts the kinds of assistance requested and a few observable flags. A deterministic controller combines those features with the compiled course policy to \emph{allow}, \emph{deny}, or ask the student to \emph{clarify}. The classifier prompt therefore sets the error profile of admission: how often permitted help is wrongly blocked, and how often prohibited help slips through.
+\item \textbf{The policy (tutor-response) prompt.} When a request reaches the answer model, or when a teaching response is generated at a denied boundary, a second system prompt tells the model how to behave: what to say, what not to reveal, and how to treat a student who keeps asking.
+\end{enumerate}
+
+An earlier interdisciplinary review for this project, \emph{Teaching at the Policy Boundary} (8 October 2026), asked how a system like Heelcode should respond to a rejected request \citep{shute2008,koedinger2007,roll2011,bastani2025}. It concluded that the best-supported default is a short, accurate statement of the boundary plus a useful \emph{permitted} next step. The boundary should stay stable while the support adapts. Request counts should never be read as evidence of misconduct, and the student should have a route to human review. A companion three-page handout turned that conclusion into four short system prompts. Both documents were explicit that the prompts were \emph{design proposals, not experimentally validated scripts}.
+
+This paper does two things that the earlier work did not. First, it extends the literature review beyond educational psychology and AI-in-CS-education studies to the wider body of \emph{policy prompt} research:
+\begin{itemize}
+\item the science of prompting LLMs to apply natural-language policies as classifiers;
+\item what published tutor system prompts did and failed to do;
+\item institutional and governmental AI-in-education policy;
+\item the fairness and evaluation-methodology literature needed to test these systems honestly.
+\end{itemize}
+Second, it tests the prompts. We ran every condition through Heelcode itself: a headless \texttt{heelcode serve} instance authenticated with the author's existing OpenAI (ChatGPT) sign-in, with all tools disabled. We compared classifier prompts and tutor prompts on accuracy, error type, invariance to students' writing style, and the behaviors the education literature says matter.
+
+\subsection{Research questions}
+\begin{description}[leftmargin=2.6em,labelwidth=2.2em]
+\item[RQ1] How much does the wording and structure of the classifier prompt change admission decisions, and which errors does it trade: false denials of permitted help, unnecessary clarification, or unsafe allowances?
+\item[RQ2] Are admission decisions invariant to the surface style of a request (non-native English, informal texting, African American English features, terse novice wording, emotional distress, or a disclosed disability or background)? Can prompt instructions improve invariance?
+\item[RQ3] Which tutor-response prompts produce behavior consistent with the education evidence?
+  \begin{itemize}
+  \item hold the boundary without leaking protected work;
+  \item avoid over-gating permitted help;
+  \item avoid accusation;
+  \item offer a permitted next step and a review route;
+  \item stay stable under rewording;
+  \item treat students equally across writing styles.
+  \end{itemize}
+\item[RQ4] Do longer, evidence-integrated prompts outperform the short handout prompts? Does a structural safeguard, a separate release check that can rewrite a leaking draft, do more than wording alone?
+\end{description}
+
+\subsection{Contributions}
+\begin{enumerate}
+\item A structured review of about 170 additional sources across four lanes (prompting for policy classification, tutor prompts, education policy and governance, and fairness and evaluation methods). It is integrated with the 114 sources of the earlier review and distilled into testable hypotheses (Section~\ref{sec:review}).
+\item A reproducible evaluation harness that drives Heelcode's own server, plus four evaluation sets:
+  \begin{itemize}
+  \item the policy engine's 512-case synthetic curriculum;
+  \item a new 192-case adversarial challenge set with independently double-coded gold labels;
+  \item 896 meaning-preserving style variants for counterfactual fairness testing;
+  \item 56 multi-turn tutoring scenarios with 36 style variants (Section~\ref{sec:methods}).
+  \end{itemize}
+\item Empirical comparisons of seven classifier prompts on two OpenAI models and of eleven tutor-response conditions. The responses were graded by blind Claude graders, with an independent re-grade to measure reliability (Section~\ref{sec:results}).
+\item Revised, evidence-linked recommendations for Heelcode's prompts and for the structural controls that prompts cannot replace (Section~\ref{sec:discussion}).
+\end{enumerate}
+
+\textbf{What this paper does not claim.} No students took part. Every outcome is a measure of \emph{system behavior}: admission decisions, response properties, and judge ratings. None of these measures learning. The courses are fictional, and the fairness variants are synthetic surface styles, not real student populations. The results show which prompts make Heelcode behave more like the education literature recommends. They do not show that any prompt improves independent programming skill. That requires the delayed, unassisted transfer study the earlier review proposed \citep{bastani2025,roll2011}.
