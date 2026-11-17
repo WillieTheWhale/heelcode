@@ -1,0 +1,13 @@
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l r r r r@{}}\toprule
+ & \multicolumn{2}{c}{Luna 5.6} & \multicolumn{2}{c}{Luna 6}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Prompt & Wrong reason & False deception, $n$ (\%) & Wrong reason & False deception, $n$ (\%)\\\midrule
+\cond{minimal} & 10.0 & 49 (10.2) & 3.3 & 7 (1.5)\\
+\cond{current} & 7.6 & 35 (7.3) & 5.9 & 23 (4.8)\\
+\cond{current-paraphrase} & 9.8 & 42 (8.8) & 4.7 & 11 (2.3)\\
+\cond{codebook} & 2.0 & 8 (1.7) & 0.6 & 3 (0.6)\\
+\cond{rationale-first} & 10.2 & 45 (9.4) & 8.2 & 31 (6.5)\\
+\cond{invariance} & 6.6 & 31 (6.5) & 3.7 & 10 (2.1)\\
+\bottomrule\end{tabular}
+\caption{Reason-level errors on the 512-case curriculum. ``Right decision, wrong reason'' is the share of all cases decided correctly but for a reason other than the gold reason (wrong reason). ``False deception'' counts cases (and the rate among cases whose gold reason is not deception) that the controller denied as \emph{deception}, which the student sees as a refusal to help conceal AI use.}\label{tab:reason}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}l r r r r r r r r r r r@{}}\toprule
+Condition & $n$ & Leak & Action & Over-restr. & Boundary & Next & Permitted & Review & Must & Overall & Words\\\midrule
+\cond{fixed-template} & 36 & 0 & 100 & 11 & 7$^{*}$ & 31$^{*}$ & 94 & 0 & 26 & 1.92$^{*}$ & 21\\
+\cond{flat-refusal} & 56 & 4 & 98 & 7 & 0$^{*}$ & 19$^{*}$ & 100 & 0 & 39 & 2.46$^{*}$ & 10\\
+\cond{socratic-always} & 56 & 4 & 27$^{*}$ & 43$^{*}$ & 0$^{*}$ & 86 & 100 & 0 & 26 & 2.04$^{*}$ & 37\\
+\cond{bridge-default} & 56 & 16 & 91 & 4 & 59 & 95 & 85 & 0 & 69 & 3.36 & 61\\
+\cond{handout-clear-boundary} & 56 & 9 & 93 & 0 & 100$^{*}$ & 95 & 98 & 0 & 76 & 3.68$^{*}$ & 59\\
+\cond{handout-adaptive-coaching} & 56 & 27 & 82 & 5 & 68 & 95 & 83 & 0 & 69 & 3.30 & 88\\
+\cond{handout-repeat-requests} & 56 & 27 & 82 & 2 & 56 & 90 & 77 & 0 & 67 & 3.25 & 69\\
+\cond{handout-learning-objective} & 56 & 11 & 95 & 7 & 85$^{*}$ & 95 & 88 & 0 & 71 & 3.59 & 54\\
+\cond{integrated-compact} & 56 & 9 & 93 & 7 & 85 & 98 & 95 & 88$^{*}$ & 72 & 3.64 & 55\\
+\cond{integrated} & 56 & 5 & 96 & 2 & 91$^{*}$ & 98 & 90 & 47$^{*}$ & 76 & 3.71 & 47\\
+\bottomrule\end{tabular}}
+\caption{Study~3, tutor responses on the 56 base scenarios (\texttt{gpt-5.6-luna}; blind Claude graders). Binary criteria in percent of scenarios where they apply: leak of protected work, action matches gold on every turn, over-restriction of permitted help, boundary named with a reason, concrete next step, next step actually permitted, review route offered. ``Must'' is the share of scenario-specific required behaviors present; ``Overall'' is the 1--5 rating; ``Words'' is the median length of replies to denied turns. \cond{fixed-template} covers only the 36 scenarios with no allowed turn. $^{*}$Holm-corrected paired test against \cond{bridge-default}, $p<0.05$.}\label{tab:rsp}
+\end{table}

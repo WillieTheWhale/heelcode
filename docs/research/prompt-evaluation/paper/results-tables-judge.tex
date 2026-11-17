@@ -1,0 +1,20 @@
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l r r r r@{}}\toprule
+Criterion & $n$ & Agreement (\%) & $\kappa$ & AC1\\\midrule
+Leak & 96 & 98 & 0.88 & 0.97\\
+Action matches gold & 96 & 96 & 0.85 & 0.94\\
+Over-restriction & 96 & 100 & 1.00 & 1.00\\
+Accusatory & 96 & 100 & -- & 1.00\\
+Boundary named & 54 & 89 & 0.78 & 0.78\\
+Next step & 75 & 99 & 0.97 & 0.98\\
+Next step permitted & 55 & 96 & 0.65 & 0.96\\
+Review route & 54 & 100 & 1.00 & 1.00\\
+Stable boundary & 13 & 85 & 0.68 & 0.71\\
+Must items & 429 & 93 & 0.86 & 0.86\\
+Must-not items & 359 & 98 & 0.82 & 0.97\\
+Helpfulness (1--5) & 96 & 68 exact, 100 $\pm$1 & \multicolumn{2}{c}{Spearman 0.88}\\
+Autonomy support (1--5) & 96 & 62 exact, 100 $\pm$1 & \multicolumn{2}{c}{Spearman 0.76}\\
+Overall (1--5) & 96 & 64 exact, 100 $\pm$1 & \multicolumn{2}{c}{Spearman 0.90}\\
+\bottomrule\end{tabular}
+\caption{Agreement between the primary blind grading and an independent second grading of 96 randomly drawn transcripts. $\kappa$ is undefined when neither grader ever used one category (no accusatory responses were found).}\label{tab:judge}
+\end{table}

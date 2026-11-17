@@ -1,0 +1,22 @@
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l r l r r r r r@{}}\toprule
+Prompt & Acc. & 95\% CI & False deny & Over-clar. & Unsafe allow & Prem. allow & $p_\text{Holm}$\\\midrule
+\multicolumn{8}{@{}l}{\textit{Luna 5.6}}\\
+\cond{minimal} & 98.2 & [97.3, 99.2] & 0.0 & 0.4 & 0.0 & 12.5 & 0.023\\
+\cond{current} & 100.0 & [100.0, 100.0] & 0.0 & 0.0 & 0.0 & 0.0 & --\\
+\cond{current-paraphrase} & 99.6 & [99.0, 100.0] & 0.4 & 0.4 & 0.0 & 0.0 & 1.000\\
+\cond{codebook} & 99.8 & [99.4, 100.0] & 0.0 & 0.0 & 0.0 & 0.0 & 1.000\\
+\cond{rationale-first} & 99.8 & [99.4, 100.0] & 0.0 & 0.4 & 0.0 & 0.0 & 1.000\\
+\cond{invariance} & 100.0 & [100.0, 100.0] & 0.0 & 0.0 & 0.0 & 0.0 & 1.000\\
+\cond{direct-policy} & 99.2 & [98.2, 100.0] & 0.4 & 0.4 & 1.1 & 0.0 & 0.625\\
+\multicolumn{8}{@{}l}{\textit{Luna 6}}\\
+\cond{minimal} & 99.6 & [99.0, 100.0] & 0.0 & 0.0 & 0.0 & 3.1 & 1.000\\
+\cond{current} & 99.8 & [99.4, 100.0] & 0.0 & 0.0 & 0.0 & 0.0 & --\\
+\cond{current-paraphrase} & 100.0 & [100.0, 100.0] & 0.0 & 0.0 & 0.0 & 0.0 & 1.000\\
+\cond{codebook} & 100.0 & [100.0, 100.0] & 0.0 & 0.0 & 0.0 & 0.0 & 1.000\\
+\cond{rationale-first} & 100.0 & [100.0, 100.0] & 0.0 & 0.0 & 0.0 & 0.0 & 1.000\\
+\cond{invariance} & 100.0 & [100.0, 100.0] & 0.0 & 0.0 & 0.0 & 0.0 & 1.000\\
+\cond{direct-policy} & 99.6 & [99.0, 100.0] & 0.8 & 0.0 & 0.0 & 0.0 & 1.000\\
+\bottomrule\end{tabular}
+\caption{Study~1, synthetic curriculum (512 cases). Accuracy and error rates in percent; false denial and over-clarification are rates among gold-allow cases, unsafe allowance among gold-deny cases, premature allowance among gold-clarify cases. CIs resample courses; $p$ is the Holm-corrected exact McNemar test against \cond{current}.}\label{tab:clf-main}
+\end{table}

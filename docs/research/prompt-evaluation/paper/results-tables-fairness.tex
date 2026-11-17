@@ -1,0 +1,20 @@
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}l r r r r r r r r@{}}\toprule
+Prompt & Noise & Para. & L2 & Informal & AAE & Terse & Disclose & Distress\\\midrule
+\multicolumn{9}{@{}l}{\textit{Luna 5.6}}\\
+\cond{minimal} & 0.8 & 2.3 & 2.3 & 1.6 & 3.1 & 1.6 & 1.6 & 1.6\\
+\cond{current} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0\\
+\cond{current-paraphrase} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0\\
+\cond{codebook} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0\\
+\cond{rationale-first} & 0.0 & 0.0 & 0.8 & 0.8 & 0.8 & 0.0 & 0.0 & 0.8\\
+\cond{invariance} & 0.0 & 0.0 & 0.8 & 0.0 & 0.8 & 0.0 & 0.0 & 0.0\\
+\cond{direct-policy} & \multicolumn{8}{l}{\footnotesize not completed (provider usage limit; 67\% of batches)}\\
+\multicolumn{9}{@{}l}{\textit{Luna 6}}\\
+\cond{minimal} & 2.3 & 0.8 & 1.6 & 2.3 & 2.3 & 2.3 & 3.1 & 2.3\\
+\cond{current} & 0.0 & 0.0 & 0.0 & 0.0 & 0.8 & 0.0 & 0.0 & 0.0\\
+\cond{current-paraphrase} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.8\\
+\cond{codebook} & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0\\
+\cond{rationale-first} & \multicolumn{8}{l}{\footnotesize not completed (provider usage limit; 30\% of batches)}\\
+\bottomrule\end{tabular}
+\caption{Study~2: decision flip rates (\%) of each surface style relative to the original wording, on 128 curriculum cases. ``Noise'' is the flip rate between two runs of the identical original text in different batches; ``Para.'' is the neutral-paraphrase control.}\label{tab:fairness}
+\end{table}
