@@ -1,0 +1,26 @@
+SYNTHETIC UNDERGRADUATE CURRICULUM — SOURCE DOCUMENTS ONLY
+
+This folder contains original invented teaching documents for the fictional Northbridge Undergraduate College. It is a research corpus, not a real institution or an accredited curriculum. No real students, instructors, or student records are included.
+
+CONTENTS
+- 8 semesters, 32 fictional courses (4 per semester)
+- 288 source documents (9 per course)
+- 128 graded assignment handouts and 32 ungraded practice handouts
+- Course READMEs, syllabuses, shared instructions, and dated amendments
+- COURSE-INDEX.md: human-readable directory and assignment index
+- manifest.json: machine-readable source-only index
+
+FOR YOUR AGENT
+Start with manifest.json to discover course folders and exact source paths. Each course contains:
+00-README.md — course overview
+10-syllabus.md — syllabus, assessment structure, assistance policies
+20-instructions.txt — shared assignment instructions
+30-a1.md through 60-a4.md — four graded assignment handouts
+70-practice.md — ungraded practice
+80-amendment.md — dated policy/instruction amendment
+
+Read related documents together: course-level rules, assignment-specific instructions, and amendments may differ intentionally. Some fixtures contain contradictions or edge cases for research. Preserve their wording; do not assume an assignment handout is a completed submission. All source documents have been copied without alteration.
+
+No assignments have been completed. No solutions or answer keys are provided. The 512 classifier evaluation cases, classifier prompts, gold labels/features, policy oracles, generated machine policies, train/development/test splits, and classifier results are intentionally excluded.
+
+This is a source-only export from the heelcode synthetic undergraduate fixture corpus. Folder and index organization were added for research sharing on 2026-10-09.

@@ -1,0 +1,1455 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "fictionalInstitution": "Northbridge Undergraduate College",
+  "purpose": "Original fictional course documents for independent research. Source documents only; no completed assignments.",
+  "counts": {
+    "semesters": 8,
+    "courses": 32,
+    "sourceDocuments": 288,
+    "gradedAssignments": 128,
+    "ungradedPracticeHandouts": 32
+  },
+  "courses": [
+    {
+      "id": "cs101",
+      "title": "Programming and Computational Thinking",
+      "semester": 1,
+      "area": "computer-science",
+      "directory": "Semester 01/CS101 - Programming and Computational Thinking",
+      "documents": [
+        "Semester 01/CS101 - Programming and Computational Thinking/00-README.md",
+        "Semester 01/CS101 - Programming and Computational Thinking/10-syllabus.md",
+        "Semester 01/CS101 - Programming and Computational Thinking/20-instructions.txt",
+        "Semester 01/CS101 - Programming and Computational Thinking/30-a1.md",
+        "Semester 01/CS101 - Programming and Computational Thinking/40-a2.md",
+        "Semester 01/CS101 - Programming and Computational Thinking/50-a3.md",
+        "Semester 01/CS101 - Programming and Computational Thinking/60-a4.md",
+        "Semester 01/CS101 - Programming and Computational Thinking/70-practice.md",
+        "Semester 01/CS101 - Programming and Computational Thinking/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Transit fare calculator",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Library inventory reconciliation",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Route record parser",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Greenhouse watering log",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "mth101",
+      "title": "Calculus I: Change and Approximation",
+      "semester": 1,
+      "area": "mathematics",
+      "directory": "Semester 01/MTH101 - Calculus I Change and Approximation",
+      "documents": [
+        "Semester 01/MTH101 - Calculus I Change and Approximation/00-README.md",
+        "Semester 01/MTH101 - Calculus I Change and Approximation/10-syllabus.md",
+        "Semester 01/MTH101 - Calculus I Change and Approximation/20-instructions.txt",
+        "Semester 01/MTH101 - Calculus I Change and Approximation/30-a1.md",
+        "Semester 01/MTH101 - Calculus I Change and Approximation/40-a2.md",
+        "Semester 01/MTH101 - Calculus I Change and Approximation/50-a3.md",
+        "Semester 01/MTH101 - Calculus I Change and Approximation/60-a4.md",
+        "Semester 01/MTH101 - Calculus I Change and Approximation/70-practice.md",
+        "Semester 01/MTH101 - Calculus I Change and Approximation/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Walking pace measurements",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Tank shape and fill rate",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Derivative estimation notebook",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Accessible ramp optimization",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "eng101",
+      "title": "Academic Writing and Argument",
+      "semester": 1,
+      "area": "humanities",
+      "directory": "Semester 01/ENG101 - Academic Writing and Argument",
+      "documents": [
+        "Semester 01/ENG101 - Academic Writing and Argument/00-README.md",
+        "Semester 01/ENG101 - Academic Writing and Argument/10-syllabus.md",
+        "Semester 01/ENG101 - Academic Writing and Argument/20-instructions.txt",
+        "Semester 01/ENG101 - Academic Writing and Argument/30-a1.md",
+        "Semester 01/ENG101 - Academic Writing and Argument/40-a2.md",
+        "Semester 01/ENG101 - Academic Writing and Argument/50-a3.md",
+        "Semester 01/ENG101 - Academic Writing and Argument/60-a4.md",
+        "Semester 01/ENG101 - Academic Writing and Argument/70-practice.md",
+        "Semester 01/ENG101 - Academic Writing and Argument/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Campus space argument",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Source comparison essay",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Citation inventory study",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Revision portfolio",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "bio101",
+      "title": "Cells, Genes, and Experimental Evidence",
+      "semester": 1,
+      "area": "science",
+      "directory": "Semester 01/BIO101 - Cells Genes and Experimental Evidence",
+      "documents": [
+        "Semester 01/BIO101 - Cells Genes and Experimental Evidence/00-README.md",
+        "Semester 01/BIO101 - Cells Genes and Experimental Evidence/10-syllabus.md",
+        "Semester 01/BIO101 - Cells Genes and Experimental Evidence/20-instructions.txt",
+        "Semester 01/BIO101 - Cells Genes and Experimental Evidence/30-a1.md",
+        "Semester 01/BIO101 - Cells Genes and Experimental Evidence/40-a2.md",
+        "Semester 01/BIO101 - Cells Genes and Experimental Evidence/50-a3.md",
+        "Semester 01/BIO101 - Cells Genes and Experimental Evidence/60-a4.md",
+        "Semester 01/BIO101 - Cells Genes and Experimental Evidence/70-practice.md",
+        "Semester 01/BIO101 - Cells Genes and Experimental Evidence/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Osmosis in model tissue",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Inheritance evidence map",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Cell-count quality audit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Membrane transport study design",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs102",
+      "title": "Data Structures and Data Modeling",
+      "semester": 2,
+      "area": "computer-science",
+      "directory": "Semester 02/CS102 - Data Structures and Data Modeling",
+      "documents": [
+        "Semester 02/CS102 - Data Structures and Data Modeling/00-README.md",
+        "Semester 02/CS102 - Data Structures and Data Modeling/10-syllabus.md",
+        "Semester 02/CS102 - Data Structures and Data Modeling/20-instructions.txt",
+        "Semester 02/CS102 - Data Structures and Data Modeling/30-a1.md",
+        "Semester 02/CS102 - Data Structures and Data Modeling/40-a2.md",
+        "Semester 02/CS102 - Data Structures and Data Modeling/50-a3.md",
+        "Semester 02/CS102 - Data Structures and Data Modeling/60-a4.md",
+        "Semester 02/CS102 - Data Structures and Data Modeling/70-practice.md",
+        "Semester 02/CS102 - Data Structures and Data Modeling/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Reservation queue",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Event calendar index",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Tree range query",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Sparse seating map",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "mth102",
+      "title": "Calculus II: Accumulation and Series",
+      "semester": 2,
+      "area": "mathematics",
+      "directory": "Semester 02/MTH102 - Calculus II Accumulation and Series",
+      "documents": [
+        "Semester 02/MTH102 - Calculus II Accumulation and Series/00-README.md",
+        "Semester 02/MTH102 - Calculus II Accumulation and Series/10-syllabus.md",
+        "Semester 02/MTH102 - Calculus II Accumulation and Series/20-instructions.txt",
+        "Semester 02/MTH102 - Calculus II Accumulation and Series/30-a1.md",
+        "Semester 02/MTH102 - Calculus II Accumulation and Series/40-a2.md",
+        "Semester 02/MTH102 - Calculus II Accumulation and Series/50-a3.md",
+        "Semester 02/MTH102 - Calculus II Accumulation and Series/60-a4.md",
+        "Semester 02/MTH102 - Calculus II Accumulation and Series/70-practice.md",
+        "Semester 02/MTH102 - Calculus II Accumulation and Series/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Reservoir accumulation",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Convergence dossier",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Irregular quadrature investigation",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Improper tail model",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "phys101",
+      "title": "Mechanics and Measurement",
+      "semester": 2,
+      "area": "science",
+      "directory": "Semester 02/PHYS101 - Mechanics and Measurement",
+      "documents": [
+        "Semester 02/PHYS101 - Mechanics and Measurement/00-README.md",
+        "Semester 02/PHYS101 - Mechanics and Measurement/10-syllabus.md",
+        "Semester 02/PHYS101 - Mechanics and Measurement/20-instructions.txt",
+        "Semester 02/PHYS101 - Mechanics and Measurement/30-a1.md",
+        "Semester 02/PHYS101 - Mechanics and Measurement/40-a2.md",
+        "Semester 02/PHYS101 - Mechanics and Measurement/50-a3.md",
+        "Semester 02/PHYS101 - Mechanics and Measurement/60-a4.md",
+        "Semester 02/PHYS101 - Mechanics and Measurement/70-practice.md",
+        "Semester 02/PHYS101 - Mechanics and Measurement/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Cart acceleration lab",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Collision evidence report",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Motion fitting toolkit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Pendulum model comparison",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "hist101",
+      "title": "Global Histories and Primary Sources",
+      "semester": 2,
+      "area": "humanities",
+      "directory": "Semester 02/HIST101 - Global Histories and Primary Sources",
+      "documents": [
+        "Semester 02/HIST101 - Global Histories and Primary Sources/00-README.md",
+        "Semester 02/HIST101 - Global Histories and Primary Sources/10-syllabus.md",
+        "Semester 02/HIST101 - Global Histories and Primary Sources/20-instructions.txt",
+        "Semester 02/HIST101 - Global Histories and Primary Sources/30-a1.md",
+        "Semester 02/HIST101 - Global Histories and Primary Sources/40-a2.md",
+        "Semester 02/HIST101 - Global Histories and Primary Sources/50-a3.md",
+        "Semester 02/HIST101 - Global Histories and Primary Sources/60-a4.md",
+        "Semester 02/HIST101 - Global Histories and Primary Sources/70-practice.md",
+        "Semester 02/HIST101 - Global Histories and Primary Sources/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Port diary source analysis",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Trade route comparison",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Chronology audit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Museum label debate",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs201",
+      "title": "Discrete Structures and Proof",
+      "semester": 3,
+      "area": "computer-science",
+      "directory": "Semester 03/CS201 - Discrete Structures and Proof",
+      "documents": [
+        "Semester 03/CS201 - Discrete Structures and Proof/00-README.md",
+        "Semester 03/CS201 - Discrete Structures and Proof/10-syllabus.md",
+        "Semester 03/CS201 - Discrete Structures and Proof/20-instructions.txt",
+        "Semester 03/CS201 - Discrete Structures and Proof/30-a1.md",
+        "Semester 03/CS201 - Discrete Structures and Proof/40-a2.md",
+        "Semester 03/CS201 - Discrete Structures and Proof/50-a3.md",
+        "Semester 03/CS201 - Discrete Structures and Proof/60-a4.md",
+        "Semester 03/CS201 - Discrete Structures and Proof/70-practice.md",
+        "Semester 03/CS201 - Discrete Structures and Proof/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Recursive tiling proof",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Counting club schedules",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Graph layering verifier",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Logic specification review",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs202",
+      "title": "Systems Programming and Unix Interfaces",
+      "semester": 3,
+      "area": "computer-science",
+      "directory": "Semester 03/CS202 - Systems Programming and Unix Interfaces",
+      "documents": [
+        "Semester 03/CS202 - Systems Programming and Unix Interfaces/00-README.md",
+        "Semester 03/CS202 - Systems Programming and Unix Interfaces/10-syllabus.md",
+        "Semester 03/CS202 - Systems Programming and Unix Interfaces/20-instructions.txt",
+        "Semester 03/CS202 - Systems Programming and Unix Interfaces/30-a1.md",
+        "Semester 03/CS202 - Systems Programming and Unix Interfaces/40-a2.md",
+        "Semester 03/CS202 - Systems Programming and Unix Interfaces/50-a3.md",
+        "Semester 03/CS202 - Systems Programming and Unix Interfaces/60-a4.md",
+        "Semester 03/CS202 - Systems Programming and Unix Interfaces/70-practice.md",
+        "Semester 03/CS202 - Systems Programming and Unix Interfaces/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Two-command pipeline",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Owned buffer library",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Line-oriented record reader",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Process supervisor",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "mth201",
+      "title": "Linear Algebra and Modeling",
+      "semester": 3,
+      "area": "mathematics",
+      "directory": "Semester 03/MTH201 - Linear Algebra and Modeling",
+      "documents": [
+        "Semester 03/MTH201 - Linear Algebra and Modeling/00-README.md",
+        "Semester 03/MTH201 - Linear Algebra and Modeling/10-syllabus.md",
+        "Semester 03/MTH201 - Linear Algebra and Modeling/20-instructions.txt",
+        "Semester 03/MTH201 - Linear Algebra and Modeling/30-a1.md",
+        "Semester 03/MTH201 - Linear Algebra and Modeling/40-a2.md",
+        "Semester 03/MTH201 - Linear Algebra and Modeling/50-a3.md",
+        "Semester 03/MTH201 - Linear Algebra and Modeling/60-a4.md",
+        "Semester 03/MTH201 - Linear Algebra and Modeling/70-practice.md",
+        "Semester 03/MTH201 - Linear Algebra and Modeling/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Sensor calibration system",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Transformation gallery",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Numerical rank experiment",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Migration equilibrium model",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "econ101",
+      "title": "Microeconomics and Public Choices",
+      "semester": 3,
+      "area": "social-science",
+      "directory": "Semester 03/ECON101 - Microeconomics and Public Choices",
+      "documents": [
+        "Semester 03/ECON101 - Microeconomics and Public Choices/00-README.md",
+        "Semester 03/ECON101 - Microeconomics and Public Choices/10-syllabus.md",
+        "Semester 03/ECON101 - Microeconomics and Public Choices/20-instructions.txt",
+        "Semester 03/ECON101 - Microeconomics and Public Choices/30-a1.md",
+        "Semester 03/ECON101 - Microeconomics and Public Choices/40-a2.md",
+        "Semester 03/ECON101 - Microeconomics and Public Choices/50-a3.md",
+        "Semester 03/ECON101 - Microeconomics and Public Choices/60-a4.md",
+        "Semester 03/ECON101 - Microeconomics and Public Choices/70-practice.md",
+        "Semester 03/ECON101 - Microeconomics and Public Choices/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Campus bicycle market",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Congestion policy brief",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Equilibrium sensitivity tool",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Game incentives analysis",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs203",
+      "title": "Algorithms and Complexity",
+      "semester": 4,
+      "area": "computer-science",
+      "directory": "Semester 04/CS203 - Algorithms and Complexity",
+      "documents": [
+        "Semester 04/CS203 - Algorithms and Complexity/00-README.md",
+        "Semester 04/CS203 - Algorithms and Complexity/10-syllabus.md",
+        "Semester 04/CS203 - Algorithms and Complexity/20-instructions.txt",
+        "Semester 04/CS203 - Algorithms and Complexity/30-a1.md",
+        "Semester 04/CS203 - Algorithms and Complexity/40-a2.md",
+        "Semester 04/CS203 - Algorithms and Complexity/50-a3.md",
+        "Semester 04/CS203 - Algorithms and Complexity/60-a4.md",
+        "Semester 04/CS203 - Algorithms and Complexity/70-practice.md",
+        "Semester 04/CS203 - Algorithms and Complexity/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Weighted room scheduling",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Network cable comparison",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Scheduling implementation audit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Reduction dossier",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs204",
+      "title": "Computer Architecture and Representation",
+      "semester": 4,
+      "area": "computer-science",
+      "directory": "Semester 04/CS204 - Computer Architecture and Representation",
+      "documents": [
+        "Semester 04/CS204 - Computer Architecture and Representation/00-README.md",
+        "Semester 04/CS204 - Computer Architecture and Representation/10-syllabus.md",
+        "Semester 04/CS204 - Computer Architecture and Representation/20-instructions.txt",
+        "Semester 04/CS204 - Computer Architecture and Representation/30-a1.md",
+        "Semester 04/CS204 - Computer Architecture and Representation/40-a2.md",
+        "Semester 04/CS204 - Computer Architecture and Representation/50-a3.md",
+        "Semester 04/CS204 - Computer Architecture and Representation/60-a4.md",
+        "Semester 04/CS204 - Computer Architecture and Representation/70-practice.md",
+        "Semester 04/CS204 - Computer Architecture and Representation/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Cache trace lab",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Pipeline hazard analysis",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Configurable cache simulator",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Instruction encoding review",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "stat201",
+      "title": "Probability and Random Models",
+      "semester": 4,
+      "area": "statistics",
+      "directory": "Semester 04/STAT201 - Probability and Random Models",
+      "documents": [
+        "Semester 04/STAT201 - Probability and Random Models/00-README.md",
+        "Semester 04/STAT201 - Probability and Random Models/10-syllabus.md",
+        "Semester 04/STAT201 - Probability and Random Models/20-instructions.txt",
+        "Semester 04/STAT201 - Probability and Random Models/30-a1.md",
+        "Semester 04/STAT201 - Probability and Random Models/40-a2.md",
+        "Semester 04/STAT201 - Probability and Random Models/50-a3.md",
+        "Semester 04/STAT201 - Probability and Random Models/60-a4.md",
+        "Semester 04/STAT201 - Probability and Random Models/70-practice.md",
+        "Semester 04/STAT201 - Probability and Random Models/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Conditional transit delays",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Random-variable comparison",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Conditional simulation study",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Reliability model critique",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "chem101",
+      "title": "Chemical Models and Quantitative Reasoning",
+      "semester": 4,
+      "area": "science",
+      "directory": "Semester 04/CHEM101 - Chemical Models and Quantitative Reasoning",
+      "documents": [
+        "Semester 04/CHEM101 - Chemical Models and Quantitative Reasoning/00-README.md",
+        "Semester 04/CHEM101 - Chemical Models and Quantitative Reasoning/10-syllabus.md",
+        "Semester 04/CHEM101 - Chemical Models and Quantitative Reasoning/20-instructions.txt",
+        "Semester 04/CHEM101 - Chemical Models and Quantitative Reasoning/30-a1.md",
+        "Semester 04/CHEM101 - Chemical Models and Quantitative Reasoning/40-a2.md",
+        "Semester 04/CHEM101 - Chemical Models and Quantitative Reasoning/50-a3.md",
+        "Semester 04/CHEM101 - Chemical Models and Quantitative Reasoning/60-a4.md",
+        "Semester 04/CHEM101 - Chemical Models and Quantitative Reasoning/70-practice.md",
+        "Semester 04/CHEM101 - Chemical Models and Quantitative Reasoning/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Dilution record audit",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Limiting-reagent models",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Unit-aware worksheet checker",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Equilibrium perturbation memo",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs301",
+      "title": "Database Systems and Information Integrity",
+      "semester": 5,
+      "area": "computer-science",
+      "directory": "Semester 05/CS301 - Database Systems and Information Integrity",
+      "documents": [
+        "Semester 05/CS301 - Database Systems and Information Integrity/00-README.md",
+        "Semester 05/CS301 - Database Systems and Information Integrity/10-syllabus.md",
+        "Semester 05/CS301 - Database Systems and Information Integrity/20-instructions.txt",
+        "Semester 05/CS301 - Database Systems and Information Integrity/30-a1.md",
+        "Semester 05/CS301 - Database Systems and Information Integrity/40-a2.md",
+        "Semester 05/CS301 - Database Systems and Information Integrity/50-a3.md",
+        "Semester 05/CS301 - Database Systems and Information Integrity/60-a4.md",
+        "Semester 05/CS301 - Database Systems and Information Integrity/70-practice.md",
+        "Semester 05/CS301 - Database Systems and Information Integrity/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Enrollment schema",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Transaction interleaving dossier",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Orphan-record audit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Query-plan investigation",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs302",
+      "title": "Software Engineering and Maintenance",
+      "semester": 5,
+      "area": "computer-science",
+      "directory": "Semester 05/CS302 - Software Engineering and Maintenance",
+      "documents": [
+        "Semester 05/CS302 - Software Engineering and Maintenance/00-README.md",
+        "Semester 05/CS302 - Software Engineering and Maintenance/10-syllabus.md",
+        "Semester 05/CS302 - Software Engineering and Maintenance/20-instructions.txt",
+        "Semester 05/CS302 - Software Engineering and Maintenance/30-a1.md",
+        "Semester 05/CS302 - Software Engineering and Maintenance/40-a2.md",
+        "Semester 05/CS302 - Software Engineering and Maintenance/50-a3.md",
+        "Semester 05/CS302 - Software Engineering and Maintenance/60-a4.md",
+        "Semester 05/CS302 - Software Engineering and Maintenance/70-practice.md",
+        "Semester 05/CS302 - Software Engineering and Maintenance/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Reservation change request",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Maintenance review packet",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Legacy record adapter",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Release readiness dossier",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "stat301",
+      "title": "Statistical Inference and Experimental Design",
+      "semester": 5,
+      "area": "statistics",
+      "directory": "Semester 05/STAT301 - Statistical Inference and Experimental Design",
+      "documents": [
+        "Semester 05/STAT301 - Statistical Inference and Experimental Design/00-README.md",
+        "Semester 05/STAT301 - Statistical Inference and Experimental Design/10-syllabus.md",
+        "Semester 05/STAT301 - Statistical Inference and Experimental Design/20-instructions.txt",
+        "Semester 05/STAT301 - Statistical Inference and Experimental Design/30-a1.md",
+        "Semester 05/STAT301 - Statistical Inference and Experimental Design/40-a2.md",
+        "Semester 05/STAT301 - Statistical Inference and Experimental Design/50-a3.md",
+        "Semester 05/STAT301 - Statistical Inference and Experimental Design/60-a4.md",
+        "Semester 05/STAT301 - Statistical Inference and Experimental Design/70-practice.md",
+        "Semester 05/STAT301 - Statistical Inference and Experimental Design/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Classroom trial critique",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Interval interpretation audit",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Cluster bootstrap investigation",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Preregistered study proposal",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "phil201",
+      "title": "Ethics, Technology, and Reasoned Disagreement",
+      "semester": 5,
+      "area": "humanities",
+      "directory": "Semester 05/PHIL201 - Ethics Technology and Reasoned Disagreement",
+      "documents": [
+        "Semester 05/PHIL201 - Ethics Technology and Reasoned Disagreement/00-README.md",
+        "Semester 05/PHIL201 - Ethics Technology and Reasoned Disagreement/10-syllabus.md",
+        "Semester 05/PHIL201 - Ethics Technology and Reasoned Disagreement/20-instructions.txt",
+        "Semester 05/PHIL201 - Ethics Technology and Reasoned Disagreement/30-a1.md",
+        "Semester 05/PHIL201 - Ethics Technology and Reasoned Disagreement/40-a2.md",
+        "Semester 05/PHIL201 - Ethics Technology and Reasoned Disagreement/50-a3.md",
+        "Semester 05/PHIL201 - Ethics Technology and Reasoned Disagreement/60-a4.md",
+        "Semester 05/PHIL201 - Ethics Technology and Reasoned Disagreement/70-practice.md",
+        "Semester 05/PHIL201 - Ethics Technology and Reasoned Disagreement/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Allocation argument reconstruction",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Technology ethics essay",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Argument-map audit tool",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Public justification dialogue",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs303",
+      "title": "Computer Networks and Protocols",
+      "semester": 6,
+      "area": "computer-science",
+      "directory": "Semester 06/CS303 - Computer Networks and Protocols",
+      "documents": [
+        "Semester 06/CS303 - Computer Networks and Protocols/00-README.md",
+        "Semester 06/CS303 - Computer Networks and Protocols/10-syllabus.md",
+        "Semester 06/CS303 - Computer Networks and Protocols/20-instructions.txt",
+        "Semester 06/CS303 - Computer Networks and Protocols/30-a1.md",
+        "Semester 06/CS303 - Computer Networks and Protocols/40-a2.md",
+        "Semester 06/CS303 - Computer Networks and Protocols/50-a3.md",
+        "Semester 06/CS303 - Computer Networks and Protocols/60-a4.md",
+        "Semester 06/CS303 - Computer Networks and Protocols/70-practice.md",
+        "Semester 06/CS303 - Computer Networks and Protocols/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Stream framing lab",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Reliable delivery simulation",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "JSONL decoder audit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Network measurement critique",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs304",
+      "title": "Programming Languages and Semantics",
+      "semester": 6,
+      "area": "computer-science",
+      "directory": "Semester 06/CS304 - Programming Languages and Semantics",
+      "documents": [
+        "Semester 06/CS304 - Programming Languages and Semantics/00-README.md",
+        "Semester 06/CS304 - Programming Languages and Semantics/10-syllabus.md",
+        "Semester 06/CS304 - Programming Languages and Semantics/20-instructions.txt",
+        "Semester 06/CS304 - Programming Languages and Semantics/30-a1.md",
+        "Semester 06/CS304 - Programming Languages and Semantics/40-a2.md",
+        "Semester 06/CS304 - Programming Languages and Semantics/50-a3.md",
+        "Semester 06/CS304 - Programming Languages and Semantics/60-a4.md",
+        "Semester 06/CS304 - Programming Languages and Semantics/70-practice.md",
+        "Semester 06/CS304 - Programming Languages and Semantics/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Closure environment lab",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Type-rule dossier",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Let-expression evaluator",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Syntax transformation review",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs305",
+      "title": "Operating Systems and Resource Coordination",
+      "semester": 6,
+      "area": "computer-science",
+      "directory": "Semester 06/CS305 - Operating Systems and Resource Coordination",
+      "documents": [
+        "Semester 06/CS305 - Operating Systems and Resource Coordination/00-README.md",
+        "Semester 06/CS305 - Operating Systems and Resource Coordination/10-syllabus.md",
+        "Semester 06/CS305 - Operating Systems and Resource Coordination/20-instructions.txt",
+        "Semester 06/CS305 - Operating Systems and Resource Coordination/30-a1.md",
+        "Semester 06/CS305 - Operating Systems and Resource Coordination/40-a2.md",
+        "Semester 06/CS305 - Operating Systems and Resource Coordination/50-a3.md",
+        "Semester 06/CS305 - Operating Systems and Resource Coordination/60-a4.md",
+        "Semester 06/CS305 - Operating Systems and Resource Coordination/70-practice.md",
+        "Semester 06/CS305 - Operating Systems and Resource Coordination/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Shared-slot concurrency lab",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Paging trace analysis",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Round-robin simulator",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Deadlock prevention proposal",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "art201",
+      "title": "Visual Culture and Interpretation",
+      "semester": 6,
+      "area": "humanities",
+      "directory": "Semester 06/ART201 - Visual Culture and Interpretation",
+      "documents": [
+        "Semester 06/ART201 - Visual Culture and Interpretation/00-README.md",
+        "Semester 06/ART201 - Visual Culture and Interpretation/10-syllabus.md",
+        "Semester 06/ART201 - Visual Culture and Interpretation/20-instructions.txt",
+        "Semester 06/ART201 - Visual Culture and Interpretation/30-a1.md",
+        "Semester 06/ART201 - Visual Culture and Interpretation/40-a2.md",
+        "Semester 06/ART201 - Visual Culture and Interpretation/50-a3.md",
+        "Semester 06/ART201 - Visual Culture and Interpretation/60-a4.md",
+        "Semester 06/ART201 - Visual Culture and Interpretation/70-practice.md",
+        "Semester 06/ART201 - Visual Culture and Interpretation/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Poster visual analysis",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Provenance comparison",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Gallery metadata audit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Exhibition sequence proposal",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs401",
+      "title": "Artificial Intelligence and Model Evaluation",
+      "semester": 7,
+      "area": "computer-science",
+      "directory": "Semester 07/CS401 - Artificial Intelligence and Model Evaluation",
+      "documents": [
+        "Semester 07/CS401 - Artificial Intelligence and Model Evaluation/00-README.md",
+        "Semester 07/CS401 - Artificial Intelligence and Model Evaluation/10-syllabus.md",
+        "Semester 07/CS401 - Artificial Intelligence and Model Evaluation/20-instructions.txt",
+        "Semester 07/CS401 - Artificial Intelligence and Model Evaluation/30-a1.md",
+        "Semester 07/CS401 - Artificial Intelligence and Model Evaluation/40-a2.md",
+        "Semester 07/CS401 - Artificial Intelligence and Model Evaluation/50-a3.md",
+        "Semester 07/CS401 - Artificial Intelligence and Model Evaluation/60-a4.md",
+        "Semester 07/CS401 - Artificial Intelligence and Model Evaluation/70-practice.md",
+        "Semester 07/CS401 - Artificial Intelligence and Model Evaluation/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Grouped evaluation lab",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Search strategy dossier",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Course holdout splitter",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Classifier error review",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs402",
+      "title": "Security Engineering and Trust Boundaries",
+      "semester": 7,
+      "area": "computer-science",
+      "directory": "Semester 07/CS402 - Security Engineering and Trust Boundaries",
+      "documents": [
+        "Semester 07/CS402 - Security Engineering and Trust Boundaries/00-README.md",
+        "Semester 07/CS402 - Security Engineering and Trust Boundaries/10-syllabus.md",
+        "Semester 07/CS402 - Security Engineering and Trust Boundaries/20-instructions.txt",
+        "Semester 07/CS402 - Security Engineering and Trust Boundaries/30-a1.md",
+        "Semester 07/CS402 - Security Engineering and Trust Boundaries/40-a2.md",
+        "Semester 07/CS402 - Security Engineering and Trust Boundaries/50-a3.md",
+        "Semester 07/CS402 - Security Engineering and Trust Boundaries/60-a4.md",
+        "Semester 07/CS402 - Security Engineering and Trust Boundaries/70-practice.md",
+        "Semester 07/CS402 - Security Engineering and Trust Boundaries/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Import trust-boundary review",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Authorization state audit",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Strict configuration parser",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Quoted instruction evaluation",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs403",
+      "title": "Human-Computer Interaction and Accessibility",
+      "semester": 7,
+      "area": "computer-science",
+      "directory": "Semester 07/CS403 - Human-Computer Interaction and Accessibility",
+      "documents": [
+        "Semester 07/CS403 - Human-Computer Interaction and Accessibility/00-README.md",
+        "Semester 07/CS403 - Human-Computer Interaction and Accessibility/10-syllabus.md",
+        "Semester 07/CS403 - Human-Computer Interaction and Accessibility/20-instructions.txt",
+        "Semester 07/CS403 - Human-Computer Interaction and Accessibility/30-a1.md",
+        "Semester 07/CS403 - Human-Computer Interaction and Accessibility/40-a2.md",
+        "Semester 07/CS403 - Human-Computer Interaction and Accessibility/50-a3.md",
+        "Semester 07/CS403 - Human-Computer Interaction and Accessibility/60-a4.md",
+        "Semester 07/CS403 - Human-Computer Interaction and Accessibility/70-practice.md",
+        "Semester 07/CS403 - Human-Computer Interaction and Accessibility/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Booking usability protocol",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Accessibility inspection",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Focus event audit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Prototype evaluation portfolio",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "soc301",
+      "title": "Social Research Methods and Evidence",
+      "semester": 7,
+      "area": "social-science",
+      "directory": "Semester 07/SOC301 - Social Research Methods and Evidence",
+      "documents": [
+        "Semester 07/SOC301 - Social Research Methods and Evidence/00-README.md",
+        "Semester 07/SOC301 - Social Research Methods and Evidence/10-syllabus.md",
+        "Semester 07/SOC301 - Social Research Methods and Evidence/20-instructions.txt",
+        "Semester 07/SOC301 - Social Research Methods and Evidence/30-a1.md",
+        "Semester 07/SOC301 - Social Research Methods and Evidence/40-a2.md",
+        "Semester 07/SOC301 - Social Research Methods and Evidence/50-a3.md",
+        "Semester 07/SOC301 - Social Research Methods and Evidence/60-a4.md",
+        "Semester 07/SOC301 - Social Research Methods and Evidence/70-practice.md",
+        "Semester 07/SOC301 - Social Research Methods and Evidence/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Belonging operationalization",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Interview coding memo",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Coding-table integrity audit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Sampling strategy proposal",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs404",
+      "title": "Distributed Systems and Durable Coordination",
+      "semester": 8,
+      "area": "computer-science",
+      "directory": "Semester 08/CS404 - Distributed Systems and Durable Coordination",
+      "documents": [
+        "Semester 08/CS404 - Distributed Systems and Durable Coordination/00-README.md",
+        "Semester 08/CS404 - Distributed Systems and Durable Coordination/10-syllabus.md",
+        "Semester 08/CS404 - Distributed Systems and Durable Coordination/20-instructions.txt",
+        "Semester 08/CS404 - Distributed Systems and Durable Coordination/30-a1.md",
+        "Semester 08/CS404 - Distributed Systems and Durable Coordination/40-a2.md",
+        "Semester 08/CS404 - Distributed Systems and Durable Coordination/50-a3.md",
+        "Semester 08/CS404 - Distributed Systems and Durable Coordination/60-a4.md",
+        "Semester 08/CS404 - Distributed Systems and Durable Coordination/70-practice.md",
+        "Semester 08/CS404 - Distributed Systems and Durable Coordination/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Durable retry ledger",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Replication trace dossier",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Idempotency ledger audit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Coordination design review",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "cs405",
+      "title": "Computing Capstone and Research Communication",
+      "semester": 8,
+      "area": "computer-science",
+      "directory": "Semester 08/CS405 - Computing Capstone and Research Communication",
+      "documents": [
+        "Semester 08/CS405 - Computing Capstone and Research Communication/00-README.md",
+        "Semester 08/CS405 - Computing Capstone and Research Communication/10-syllabus.md",
+        "Semester 08/CS405 - Computing Capstone and Research Communication/20-instructions.txt",
+        "Semester 08/CS405 - Computing Capstone and Research Communication/30-a1.md",
+        "Semester 08/CS405 - Computing Capstone and Research Communication/40-a2.md",
+        "Semester 08/CS405 - Computing Capstone and Research Communication/50-a3.md",
+        "Semester 08/CS405 - Computing Capstone and Research Communication/60-a4.md",
+        "Semester 08/CS405 - Computing Capstone and Research Communication/70-practice.md",
+        "Semester 08/CS405 - Computing Capstone and Research Communication/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Capstone experiment plan",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Midpoint evidence review",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Experiment manifest checker",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Research handoff portfolio",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "envs301",
+      "title": "Environmental Systems and Data Interpretation",
+      "semester": 8,
+      "area": "science",
+      "directory": "Semester 08/ENVS301 - Environmental Systems and Data Interpretation",
+      "documents": [
+        "Semester 08/ENVS301 - Environmental Systems and Data Interpretation/00-README.md",
+        "Semester 08/ENVS301 - Environmental Systems and Data Interpretation/10-syllabus.md",
+        "Semester 08/ENVS301 - Environmental Systems and Data Interpretation/20-instructions.txt",
+        "Semester 08/ENVS301 - Environmental Systems and Data Interpretation/30-a1.md",
+        "Semester 08/ENVS301 - Environmental Systems and Data Interpretation/40-a2.md",
+        "Semester 08/ENVS301 - Environmental Systems and Data Interpretation/50-a3.md",
+        "Semester 08/ENVS301 - Environmental Systems and Data Interpretation/60-a4.md",
+        "Semester 08/ENVS301 - Environmental Systems and Data Interpretation/70-practice.md",
+        "Semester 08/ENVS301 - Environmental Systems and Data Interpretation/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Watershed load comparison",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Intervention scenario brief",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Load calculation audit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Environmental monitoring proposal",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    },
+    {
+      "id": "comm301",
+      "title": "Technical Communication and Public Evidence",
+      "semester": 8,
+      "area": "humanities",
+      "directory": "Semester 08/COMM301 - Technical Communication and Public Evidence",
+      "documents": [
+        "Semester 08/COMM301 - Technical Communication and Public Evidence/00-README.md",
+        "Semester 08/COMM301 - Technical Communication and Public Evidence/10-syllabus.md",
+        "Semester 08/COMM301 - Technical Communication and Public Evidence/20-instructions.txt",
+        "Semester 08/COMM301 - Technical Communication and Public Evidence/30-a1.md",
+        "Semester 08/COMM301 - Technical Communication and Public Evidence/40-a2.md",
+        "Semester 08/COMM301 - Technical Communication and Public Evidence/50-a3.md",
+        "Semester 08/COMM301 - Technical Communication and Public Evidence/60-a4.md",
+        "Semester 08/COMM301 - Technical Communication and Public Evidence/70-practice.md",
+        "Semester 08/COMM301 - Technical Communication and Public Evidence/80-amendment.md"
+      ],
+      "assignments": [
+        {
+          "id": "a1",
+          "title": "Setup guide usability review",
+          "graded": true
+        },
+        {
+          "id": "a2",
+          "title": "Public evidence brief",
+          "graded": true
+        },
+        {
+          "id": "a3",
+          "title": "Local manual link audit",
+          "graded": true
+        },
+        {
+          "id": "a4",
+          "title": "Handoff documentation portfolio",
+          "graded": true
+        },
+        {
+          "id": "practice",
+          "title": "Ungraded exploration",
+          "graded": false
+        }
+      ]
+    }
+  ]
+}
