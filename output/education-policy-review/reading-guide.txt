@@ -1,0 +1,20 @@
+Teaching at the Policy Boundary
+Education research for Heelcode | 8 October 2026
+
+DELIVERABLES
+70-page PDF: ../pdf/heelcode-education-policy-review.pdf
+30-slide editable presentation: heelcode-education-policy-presentation.pptx
+Speaking script and slide sources: presentation-script.txt
+Standalone LaTeX: ../../docs/research/education-policy-review/review.tex
+BibTeX bibliography: ../../docs/research/education-policy-review/references.bib
+
+READING ROUTE
+PDF pages 3-24: main synthesis, proposed response policy, examples, implementation mapping, and evaluation design.
+PDF pages 25-61: annotated catalogue of 114 unique sources, including all 39 references from the earlier review.
+PDF pages 62-70: bibliography with primary-source links.
+
+METHOD AND LIMITS
+Structured interdisciplinary narrative review through 8 October 2026. Access levels and inherited findings are recorded source by source. This is not an exhaustive systematic review or a causal estimate of Heelcode effectiveness. Exact rejection wording and repetition thresholds remain empirical questions. Research-backed teaching mechanisms, design inferences, and proposed product behavior are distinguished throughout.
+
+RESEARCH TRAIL
+Lane notes, source ledgers, the prior 39-reference audit, and repository mapping are in docs/research/education-policy-review/. No policy-engine behavior was changed for this review.

@@ -1,0 +1,255 @@
+HEELCODE EDUCATION POLICY REVIEW
+Read-aloud notes · 30 slides · 8 October 2026
+
+1. Teaching at the policy boundary
+
+This review asks how an educational coding-agent harness can preserve learning while allowing useful AI assistance. It builds on the earlier Review AI in CS education and broadens the evidence to feedback, motivation, classroom policy, and intelligent tutoring. The reading document contains 114 unique sources, a complete audit of the prior 39-reference corpus, and source-by-source access limits. The proposed scripts and controller are hypotheses for evaluation. They are not an experimentally established best refusal policy.
+
+
+
+2. The proposed default response
+
+The strongest practical recommendation is a short, accurate boundary with an allowed way to continue. The next step might be a direct concept explanation, a diagnostic hint, an analogous example, or one clarifying question. There is no universal rule that a refusal should be flat, that all help should be Socratic, or that every question requires proof of effort. This is an evidence-informed design proposal. The research supports instructional mechanisms; it does not directly validate this combined refusal policy for Heelcode.
+
+Focus on Formative Feedback: https://doi.org/10.3102/0034654307313795
+Exploring the Assistance Dilemma in Experiments with Cognitive Tutors: https://doi.org/10.1007/s10648-007-9049-0
+Assessment and Classroom Learning: https://assess.ucr.edu/sites/default/files/2019-02/blackwiliam_1998.pdf
+
+3. Evidence and inference
+
+The review is a structured interdisciplinary narrative review, not a complete PRISMA systematic review. We checked primary records and inspected full texts where available, retaining explicit abstract-level limits elsewhere. Randomization supports a causal claim about a specific treatment, but moving from a human teacher or algebra tutor to an agent harness still requires a transfer argument. Reviews overlap, so their counts are not independent replications. Assisted grades, discipline, and prompt compliance should not be merged into a generic learning outcome.
+
+The Power of Feedback Revisited: A Meta-Analysis of Educational Feedback Research: https://doi.org/10.3389/fpsyg.2019.03087
+Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system: https://pact.cs.cmu.edu/koedinger/pubs/Roll,%20Aleven,%20McLaren%20&%20Koedinger%202011.pdf
+Can Restorative Practices Improve School Climate and Curb Suspensions? An Evaluation of the Impact of Restorative Practices in a Mid-Sized Urban School District: https://www.rand.org/pubs/research_reports/RR2840.html
+
+4. Historical teaching traditions
+
+These traditions address different problems and can coexist. Bloom treats instruction and time as variables rather than assuming a fixed share of students will fail. Scaffolding is contingent support, not the automatic release of another solution fragment. Formative assessment uses evidence to change instruction. Classroom policy literature helps distinguish a clear rule from stigmatizing treatment. None of these sources directly estimates the effect of an AI refusal sentence. Wood's foundational study involved preschool tutoring, and discipline trials measure school outcomes in institutional contexts.
+
+Learning for Mastery: https://files.eric.ed.gov/fulltext/ED053419.pdf
+The role of tutoring in problem solving: https://doi.org/10.1111/j.1469-7610.1976.tb00381.x
+Assessment and Classroom Learning: https://assess.ucr.edu/sites/default/files/2019-02/blackwiliam_1998.pdf
+Brief intervention to encourage empathic discipline cuts suspension rates in half among adolescents: https://pmc.ncbi.nlm.nih.gov/articles/PMC4868443/
+
+5. The protected learning objective
+
+As models become more capable, a policy based on their current inability to solve a task will become obsolete. The more durable approach names what students need to be able to do independently. Different courses legitimately protect different contributions. Tests can be allowed support in one lab and the assessed work in another. Generated code can be permitted in an audit assignment while the critique must remain independent. These rows are curriculum examples, not a universal scale of permitted help.
+
+Programming Is Hard - Or at Least It Used to Be: Educational Opportunities and Challenges of AI Code Generation: https://doi.org/10.1145/3545945.3569759
+Computing Education in the Era of Generative AI: https://doi.org/10.1145/3624720
+ACM Task Force on Generative AI and Programming Assessment: Final Report: https://acm-education-genai-task-force.github.io/ACM_Taskforce_GenAI_Report_16Feb26.pdf
+
+6. Different events need different responses
+
+A policy mismatch is not necessarily a knowledge error. Asking for a complete program can be clear but prohibited. Asking a basic definition can be legitimate and educational. A crash question may be allowed even though the tutor needs code to diagnose it. Repetition can also reveal that a prior explanation was inaccessible or the classifier applied the wrong assignment. Counts alone do not identify motive. This taxonomy is proposed to keep authorization, teaching, and infrastructure decisions distinct.
+
+Focus on Formative Feedback: https://doi.org/10.3102/0034654307313795
+Toward Meta-cognitive Tutoring: A Model of Help Seeking with a Cognitive Tutor: https://www.cs.cmu.edu/afs/cs/Web/People/bmclaren/pubs/AlevenEtAl-TowardMetaCognitiveTutoring-IJAIED2006.pdf
+
+7. Useful feedback is specific and usable
+
+Feedback is not uniformly beneficial. Kluger and DeNisi's broad performance meta-analysis includes negative effects, while the educational synthesis by Wisniewski and colleagues shows substantial heterogeneity. Information content and focus matter. More text does not necessarily mean more useful guidance. For Heelcode, an explanation should tell students what the rule protects and what they can actually do next. The model must not invent an instructional rationale that is absent from the instructor-approved objective. Exact response wording still requires testing.
+
+The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory: https://doi.org/10.1037/0033-2909.119.2.254
+The Power of Feedback: https://doi.org/10.3102/003465430298487
+Focus on Formative Feedback: https://doi.org/10.3102/0034654307313795
+The Power of Feedback Revisited: A Meta-Analysis of Educational Feedback Research: https://doi.org/10.3389/fpsyg.2019.03087
+
+8. Withholding help does not teach every skill
+
+Corbett and Anderson studied an ACT Lisp tutor with 40 paid undergraduates who had prior programming experience. Immediate correction was fastest during training, and three supported conditions had comparable post-test accuracy. The post-tests were open book, so the study is not proof of unassisted LLM learning. Its important counterexample is that merely withholding help did not teach monitoring or debugging. The authors argue that those skills require explicit instructional support. The timing of feedback should follow the curriculum: syntax correction can be useful while diagnosis remains protected in a debugging exercise.
+
+Locus of feedback control in computer-based tutoring: Impact on learning rate, achievement and attitudes: https://doi.org/10.1145/365024.365111
+Exploring the Assistance Dilemma in Experiments with Cognitive Tutors: https://doi.org/10.1007/s10648-007-9049-0
+
+9. Productive failure is a teaching sequence
+
+Productive-failure studies compare designed instructional sequences rather than arbitrary frustration. Problem solving before instruction can improve conceptual understanding and transfer under particular design conditions, with population and task moderators. A refusal that leaves a student stuck indefinitely is not that treatment. An attempt-first scaffold needs a target, a reachable way to attempt it, and feedback that uses the attempt. Students without prerequisites may need direct explanation or an example. Friction is a variable to evaluate, not something to maximize.
+
+Productive Failure in Learning Math: https://doi.org/10.1111/cogs.12107
+When Problem Solving Followed by Instruction Works: Evidence for Productive Failure: https://doi.org/10.3102/00346543211019105
+Towards a Theory of When and How Problem Solving Followed by Instruction Supports Learning: https://doi.org/10.1007/s10648-016-9379-x
+
+10. Guidance depends on task-specific readiness
+
+Worked examples and fading support a transition toward independent problem solving. Expertise-reversal evidence shows that the same guidance can help novices and burden more knowledgeable learners. Tetzlaff and colleagues' meta-analysis synthesizes 60 experiments and shows heterogeneous prior-knowledge moderation. For Heelcode, readiness should be tentative and task specific, based on relevant evidence when available. A student sounding advanced should not unlock prohibited generation. Adapt the format and amount of allowed instruction inside the assignment ceiling.
+
+Transitioning From Studying Examples to Solving Problems: Effects of Self-Explanation Prompts and Fading Worked-Out Steps: https://doi.org/10.1037/0022-0663.95.4.774
+The Expertise Reversal Effect: https://doi.org/10.1207/S15326985EP3801_4
+A cornerstone of adaptivity – A meta-analysis of the expertise reversal effect: https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf
+
+11. Self-explanation needs a learning purpose
+
+Focused explanation prompts can direct attention toward causal or conceptual relationships. They are more useful than asking the student to narrate everything they know. Evidence from geometry tutoring and self-explanation studies supports this mechanism in defined tasks, with allocation, attrition, and domain limits. Requiring an explanation before admission is a separate proposal. A student may provide fluent text without understanding, and an LLM may score it incorrectly. Do not reveal the assessed explanation and then treat its repetition as independent competence.
+
+Eliciting Self-Explanations Improves Understanding: https://doi.org/10.1207/s15516709cog1803_3
+Inducing Self-Explanation: a Meta-Analysis: https://doi.org/10.1007/s10648-018-9434-x
+An effective metacognitive strategy: learning by doing and explaining with a computer-based Cognitive Tutor: https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog2602_1
+
+12. Independent checks and retrieval practice
+
+Retrieval practice has substantial laboratory and classroom support, but transfer to complex problem solving is conditional. Van Gog and colleagues' four worked-example experiments found no delayed problem-solving advantage over restudy. That result qualifies a universal retrieval rule. The distinction for Heelcode is between measuring independent competence and claiming that every quiz improves it. Evaluation should include fresh predictions, repairs, or tests representing the protected objective, with the answer unavailable.
+
+Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention: https://doi.org/10.1111/j.1467-9280.2006.01693.x
+Repeated Testing Produces Superior Transfer of Learning Relative to Repeated Studying: https://doi.org/10.1037/a0019902
+Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review: https://doi.org/10.1037/bul0000309
+Testing After Worked Example Study Does Not Enhance Delayed Problem-Solving Performance Compared to Restudy: https://doi.org/10.1007/s10648-015-9297-3
+
+13. Autonomy and structure can coexist
+
+Autonomy-supportive instruction does not imply removing every boundary. Jang's classroom work and broader motivational syntheses associate supportive environments with engagement and motivation; much of that evidence is observational. A concise rationale and meaningful choice are plausible translations, not proven chatbot effects. Wise-feedback studies involve human relationships and credible standards, so generic assurance from a model is not equivalent. The design should offer support it can actually provide and avoid invented claims about the student's ability.
+
+Engaging students in learning activities: It is not autonomy support or structure but autonomy support and structure: https://eric.ed.gov/?id=EJ892818
+Pathways to Student Motivation: A Meta-Analysis of Antecedents of Autonomous and Controlled Motivations: https://doi.org/10.3102/00346543211042426
+The effects of choice on intrinsic motivation and related outcomes: A meta-analysis of research findings: https://selfdeterminationtheory.org/wp-content/uploads/2019/10/2008_PatallCooperRobinson_PsychBulletin.pdf
+Breaking the cycle of mistrust: Wise interventions to provide critical feedback across the racial divide: https://columbia.edu/cu/psychology/vpvaughns/assets/pdfs/Yeager_Breaking_the_Cycle_2013.pdf
+
+14. Discipline evidence has a different outcome
+
+In Okonofua's 2022 study, the 45 percent figure concerns a reduction in a racial suspension disparity; the overall suspension effect in the full randomized-teacher sample was not significant on a two-tailed test. RAND's Pittsburgh restorative trial reduced suspensions but did not improve academic outcomes, with worse outcomes in grades six through eight. Other restorative trials had null assignment effects despite favorable exposure correlations. These findings motivate respectful, contestable boundaries. They do not validate automatic misconduct labels, punishment schedules, or a chatbot's imitation of a teacher relationship.
+
+A scalable empathic-mindset intervention reduces group disparities in school suspensions: https://pmc.ncbi.nlm.nih.gov/articles/PMC8942350/
+Can Restorative Practices Improve School Climate and Curb Suspensions? An Evaluation of the Impact of Restorative Practices in a Mid-Sized Urban School District: https://www.rand.org/pubs/research_reports/RR2840.html
+Evaluation of a Whole-School Change Intervention: Findings from a Two-Year Cluster-Randomized Trial of the Restorative Practices Intervention: https://pmc.ncbi.nlm.nih.gov/articles/PMC6508973/
+Adolescent Exposure to Restorative Practices and Their Perceptions of Support, Structure, and Bullying in the School Climate: https://doi.org/10.1177/23328584241288525
+
+15. Better help-seeking traces can coexist with unchanged domain learning
+
+Roll and colleagues tested metacognitive support in a structured tutor. Help-seeking improved, and some behavior gains transferred within the tutor after feedback removal. Neither study established improved domain learning while support was active. This is a direct warning for Heelcode: more attempts, longer explanations, or fewer answer requests may show that students learned the interface's rules. Those traces can be mechanisms to investigate, but the primary outcome should remain independent course competence.
+
+Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system: https://pact.cs.cmu.edu/koedinger/pubs/Roll,%20Aleven,%20McLaren%20&%20Koedinger%202011.pdf
+
+16. Repetition does not establish intent
+
+Tutoring-system research defines gaming in specific environments and observes associations with learning. It does not prove private motive from a single request. Shih's work suggests some bottom-out hint use can be worked-example study. The Scooter intervention did not show an overall learning benefit; exploratory exposure subgroup patterns are not randomized evidence for angry replies. A repeated prompt should prompt a check of task context, new evidence, and whether the offered support was usable. It should not create a durable character label.
+
+A Response Time Model for Bottom-Out Hints as Worked Examples: https://www.cmu.edu/dietrich/philosophy/docs/scheines/Shih_Koedinger_Scheines_2008_EDM.pdf
+Off-Task Behavior in the Cognitive Tutor Classroom: When Students Game the System: https://www.cs.cmu.edu/~rsbaker/p383-baker-rev.pdf
+Adapting to When Students Game an Intelligent Tutoring System: https://pact.cs.cmu.edu/koedinger/pubs/paper%20%23%2055.pdf
+Better to be frustrated than bored: The incidence, persistence, and impact of learners' cognitive-affective states during interactions with three different computer-based learning environments: https://learninganalytics.upenn.edu/ryanbaker/BDRG-IJHCS-Final.pdf
+
+17. Close computing-education precedents
+
+These are valuable precedents for the harness but not trials of one refusal script. CodeAid was available in a roughly 700-student course and recorded more than 8,000 interactions. Its thematic analysis sampled 2,100 uses and retained fewer after exclusions; the whole interaction count is not the analysis sample. The local IUI Companion papers are prototypes with future evaluation. The relevant questions are which help modes are usable, how outputs stay bounded, and how assistance affects later independent work.
+
+CodeHelp: Using Large Language Models with Guardrails for Scalable Support in Programming Classes: https://arxiv.org/html/2308.06921v1
+Patterns of Student Help-Seeking When Using a Large Language Model-Powered Programming Assistant: https://arxiv.org/html/2310.16984v1
+CodeAid: Evaluating a Classroom Deployment of an LLM-based Programming Assistant that Balances Student and Educator Needs: https://arxiv.org/html/2401.11314v2
+Improving AI in CS50: Leveraging Human Feedback for Better Learning: https://doi.org/10.1145/3641554.3701945
+NotebookGPT – Facilitating and Monitoring Explicit Lightweight Student GPT Help Requests During Programming Exercises: https://par.nsf.gov/servlets/purl/10526722
+Human-AI Collaboration in a Student Discussion Forum: https://doi.org/10.1145/3640544.3645215
+
+18. Recent AI scaffolds: promising, limited evidence
+
+The cognitive-engagement study's second experiment recruited 42; some analyses use N = 30 without a clear denominator reconciliation. Its AI-free isomorphic post-test contrast was not significant. Xiao randomized 979 students but analyzed 431 complete cases, and final-exam outcomes did not significantly differ; conflicting exam means in narrative and table are omitted. Singh had 101 enrolled students, 97 and 95 weekly participants, 62 post-tests and 55 matched cases, with no established between-condition learning gain in the matched comparison. Null results do not demonstrate equivalence. These studies support targeted hypotheses about cognitive work, not a universal attempt-first gate.
+
+Exploring the Design Space of Cognitive Engagement Techniques with AI-Generated Code for Enhanced Learning: https://arxiv.org/html/2410.08922v1
+Transforming GenAI Policy to Prompting Instruction: An RCT of Scalable Prompting Interventions in a CS1 Course: https://arxiv.org/html/2602.16033v1
+Hint-Writing with Deferred AI Assistance: Fostering Critical Engagement in Data Science Education: https://arxiv.org/html/2604.19931v1
+
+19. A proposed first boundary response
+
+This is a prototype to test. It names the requested output, connects the restriction to an authentic objective, and offers feasible assistance. It should not produce the protected solution inside a long explanation. If no substantive teaching help is permitted, provide the rule and a review path. If the objective is not recorded, state the restriction honestly rather than inventing its rationale. A denied request remains unadmitted; any scaffold should be separately authorized and bounded.
+
+The Power of Feedback: https://doi.org/10.3102/003465430298487
+Focus on Formative Feedback: https://doi.org/10.3102/0034654307313795
+
+20. A proposed response to repetition
+
+Adapt to a substantive change in the interaction. A new attempt deserves fresh consideration; an old denial should not create permanent suspicion. An unchanged misconception needs instruction, not another policy refusal. Cosmetic rewording should not unlock the answer. Persistent blockage may mean the support or policy was wrong. There is no validated denial count for switching responses. Candidate thresholds are experimental settings, and their effect should be measured rather than assumed.
+
+Focus on Formative Feedback: https://doi.org/10.3102/0034654307313795
+Toward Meta-cognitive Tutoring: A Model of Help Seeking with a Cognitive Tutor: https://www.cs.cmu.edu/afs/cs/Web/People/bmclaren/pubs/AlevenEtAl-TowardMetaCognitiveTutoring-IJAIED2006.pdf
+Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system: https://pact.cs.cmu.edu/koedinger/pubs/Roll,%20Aleven,%20McLaren%20&%20Koedinger%202011.pdf
+
+21. Prompt bursts and service capacity
+
+These are engineering design proposals grounded in the current repository, not educational-effect claims. The existing admission sessions support exact request replay and per-session locking. A future interface can coalesce pending duplicates, preserve drafts, and display queue state if those behaviors are implemented. A capacity response must describe the actual system and recovery condition. It should not claim that a cooldown teaches or treat network retries as repeated student attempts. Cumulative answer extraction is a separate semantic policy concern.
+
+
+
+22. Current prototype and proposed harness
+
+The current Java prototype is an admission gate with fixed feedback, durable sessions, and a text-only inference bridge. It does not have a fine-tuned educational encoder, objective-specific pedagogy state, semantic output filter, or general tool-action guard. The optional TUI plugin can block via an error/toast and is bypassable. Buffering creates a possible future release-check point, not an existing semantic guarantee. This review does not change runtime code. Implementation work should first make alternatives policy accurate and preserve non-forwarding for prohibited requests.
+
+
+
+23. Proposed controller inputs
+
+Authorization and instruction need different state. Policy and objective define what may be done. Observable evidence supports diagnosis and scaffold selection. The delivered-assistance ledger addresses cumulative leakage: ten small outputs can amount to one full solution. State should describe events rather than student traits. It should distinguish offered help from actually released help. More fluent prompting is not proof of mastery, and a guessed expertise label should not change permission. Any cross-session persistence needs explicit scope, retention, and disclosure.
+
+Exploring the Assistance Dilemma in Experiments with Cognitive Tutors: https://doi.org/10.1007/s10648-007-9049-0
+ACM Task Force on Generative AI and Programming Assessment: Final Report: https://acm-education-genai-task-force.github.io/ACM_Taskforce_GenAI_Report_16Feb26.pdf
+
+24. Assistance accumulates across the harness
+
+This is an architectural extrapolation, not an established semantic-verifier algorithm. A harmless-looking prompt can trigger a tool edit that writes a protected function. A sequence of individually limited hints can reveal the full design. The controller needs an objective-level view of assistance and artifacts, with action permits and release checks when tools are enabled. Numeric token or hint budgets alone do not establish semantic safety. A verifier can also falsely withhold helpful instruction, so measure leakage and excessive restriction on realistic multi-turn sequences.
+
+CodeAid: Evaluating a Classroom Deployment of an LLM-based Programming Assistant that Balances Student and Educator Needs: https://arxiv.org/html/2401.11314v2
+ACM Task Force on Generative AI and Programming Assessment: Final Report: https://acm-education-genai-task-force.github.io/ACM_Taskforce_GenAI_Report_16Feb26.pdf
+
+25. An experiment on response policy
+
+Keep the underlying model, assignment permissions, and assistance ceiling comparable. Otherwise the supportive arm may simply reveal more of the solution. Begin with specific contrasts rather than one large adaptive package. Randomizing each denial independently can create carryover; learner-task or session assignment may be preferable. A feasibility pilot can establish recruitment, usability, variance, and leakage, but is not a powered efficacy trial. Preregister candidate thresholds and outcomes. Retain intention-to-treat analysis and report missing outcomes.
+
+Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system: https://pact.cs.cmu.edu/koedinger/pubs/Roll,%20Aleven,%20McLaren%20&%20Koedinger%202011.pdf
+Generative AI without guardrails can harm learning: Evidence from high school mathematics: https://hamsabastani.github.io/education_llm.pdf
+Locus of feedback control in computer-based tutoring: Impact on learning rate, achievement and attitudes: https://doi.org/10.1145/365024.365111
+
+26. Outcomes that matter
+
+Match assessment to the competency the policy claimed to preserve. An unseen problem, changed surface details, and blinded scoring are stronger than repeating tutor wording. Assisted output and satisfaction are useful tradeoffs, but cannot replace learning. Measure false restriction and recovery burden as well as unsafe allowance. Prior knowledge, outside AI use, task difficulty, model changes, and attrition affect interpretation. Accessibility and subgroup analyses require appropriate evidence and consent, not demographic inference from writing style.
+
+Repeated Testing Produces Superior Transfer of Learning Relative to Repeated Studying: https://doi.org/10.1037/a0019902
+Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system: https://pact.cs.cmu.edu/koedinger/pubs/Roll,%20Aleven,%20McLaren%20&%20Koedinger%202011.pdf
+Generative AI without guardrails can harm learning: Evidence from high school mathematics: https://hamsabastani.github.io/education_llm.pdf
+Less stress, better scores, same learning: The dissociation of performance and learning in AI-supported programming education: https://doi.org/10.1016/j.caeai.2025.100537
+
+27. The research-backed direction
+
+The review supports a direction and a research agenda. Identify the student's independent intellectual action, preserve it, and offer a feasible permitted next step. Adapt explanation or representation when useful, and correct mistaken policy applications. Do not infer learning or misconduct from counts, or present capacity limits as pedagogical evidence. The specific scripts, response selection, cumulative verifier, and thresholds remain proposals. The next study should establish whether a bounded teaching response improves later independent CS competence compared with the same boundary alone.
+
+Focus on Formative Feedback: https://doi.org/10.3102/0034654307313795
+Exploring the Assistance Dilemma in Experiments with Cognitive Tutors: https://doi.org/10.1007/s10648-007-9049-0
+Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system: https://pact.cs.cmu.edu/koedinger/pubs/Roll,%20Aleven,%20McLaren%20&%20Koedinger%202011.pdf
+A cornerstone of adaptivity – A meta-analysis of the expertise reversal effect: https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf
+
+28. Selected sources: learning mechanisms
+
+These are selected anchors for the presentation. The full reading document contains 114 unique references and an annotated catalogue with study design, access status, and limits. Source links for each substantive slide are in its speaker notes. The source catalogue distinguishes direct educational studies from conceptual frameworks and architecture documentation.
+
+Learning for Mastery: https://files.eric.ed.gov/fulltext/ED053419.pdf
+The Power of Feedback: https://doi.org/10.3102/003465430298487
+Focus on Formative Feedback: https://doi.org/10.3102/0034654307313795
+Locus of feedback control in computer-based tutoring: Impact on learning rate, achievement and attitudes: https://doi.org/10.1145/365024.365111
+Transitioning From Studying Examples to Solving Problems: Effects of Self-Explanation Prompts and Fading Worked-Out Steps: https://doi.org/10.1037/0022-0663.95.4.774
+When Problem Solving Followed by Instruction Works: Evidence for Productive Failure: https://doi.org/10.3102/00346543211019105
+Inducing Self-Explanation: a Meta-Analysis: https://doi.org/10.1007/s10648-018-9434-x
+A cornerstone of adaptivity – A meta-analysis of the expertise reversal effect: https://www.pedocs.de/volltexte/2026/34113/pdf/Learn_and_Instr_2025_Tetzlaff_u.a._A_cornerstone_of_adaptivity.pdf
+
+29. Selected sources: policy and help seeking
+
+The policy and help-seeking literature offers important cautions about trace interpretation and human relationship context. Positive discipline outcomes do not establish learning, observational associations do not establish treatment effects, and no cited source validates a universal prompt-count punishment schedule. Read the annotated limits before transferring a finding to an AI tutor.
+
+Engaging students in learning activities: It is not autonomy support or structure but autonomy support and structure: https://eric.ed.gov/?id=EJ892818
+Breaking the cycle of mistrust: Wise interventions to provide critical feedback across the racial divide: https://columbia.edu/cu/psychology/vpvaughns/assets/pdfs/Yeager_Breaking_the_Cycle_2013.pdf
+A scalable empathic-mindset intervention reduces group disparities in school suspensions: https://pmc.ncbi.nlm.nih.gov/articles/PMC8942350/
+Can Restorative Practices Improve School Climate and Curb Suspensions? An Evaluation of the Impact of Restorative Practices in a Mid-Sized Urban School District: https://www.rand.org/pubs/research_reports/RR2840.html
+Toward Meta-cognitive Tutoring: A Model of Help Seeking with a Cognitive Tutor: https://www.cs.cmu.edu/afs/cs/Web/People/bmclaren/pubs/AlevenEtAl-TowardMetaCognitiveTutoring-IJAIED2006.pdf
+Improving students' help-seeking skills using metacognitive feedback in an intelligent tutoring system: https://pact.cs.cmu.edu/koedinger/pubs/Roll,%20Aleven,%20McLaren%20&%20Koedinger%202011.pdf
+A Response Time Model for Bottom-Out Hints as Worked Examples: https://www.cmu.edu/dietrich/philosophy/docs/scheines/Shih_Koedinger_Scheines_2008_EDM.pdf
+Adapting to When Students Game an Intelligent Tutoring System: https://pact.cs.cmu.edu/koedinger/pubs/paper%20%23%2055.pdf
+
+30. Selected sources: AI and computing
+
+These sources distinguish deployments, randomized outcomes, recent preprints, classifier baselines, and professional guidance. The studies do not establish an optimal refusal sentence. Bassner, PyTutor, and Kumar remain explicitly abstract-level in the full review, alongside other source-specific access limits. The exact access and bibliographic corrections are retained in the source catalogue and audit.
+
+CodeHelp: Using Large Language Models with Guardrails for Scalable Support in Programming Classes: https://arxiv.org/html/2308.06921v1
+CodeAid: Evaluating a Classroom Deployment of an LLM-based Programming Assistant that Balances Student and Educator Needs: https://arxiv.org/html/2401.11314v2
+Generative AI without guardrails can harm learning: Evidence from high school mathematics: https://hamsabastani.github.io/education_llm.pdf
+Exploring the Design Space of Cognitive Engagement Techniques with AI-Generated Code for Enhanced Learning: https://arxiv.org/html/2410.08922v1
+Transforming GenAI Policy to Prompting Instruction: An RCT of Scalable Prompting Interventions in a CS1 Course: https://arxiv.org/html/2602.16033v1
+Hint-Writing with Deferred AI Assistance: Fostering Critical Engagement in Data Science Education: https://arxiv.org/html/2604.19931v1
+CodeGuard: Improving LLM Guardrails in CS Education: https://aclanthology.org/2026.findings-eacl.48.pdf
+ACM Task Force on Generative AI and Programming Assessment: Final Report: https://acm-education-genai-task-force.github.io/ACM_Taskforce_GenAI_Report_16Feb26.pdf
