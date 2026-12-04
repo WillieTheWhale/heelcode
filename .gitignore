@@ -34,3 +34,10 @@ logs/
 *.bun-build
 tsconfig.tsbuildinfo
 /artifacts/
+
+# Local research builds and sharing records
+/.research-build/
+/CLAUDE.md
+/output/jev-meeting-demo/workspace/opencode.json
+/output/partner-curriculum-share/drive-sharing-confirmation.jpg
+/output/partner-curriculum-share/share-record.json
